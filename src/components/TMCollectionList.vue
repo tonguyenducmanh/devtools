@@ -23,7 +23,7 @@
         :type="$tmEnum.buttonType.secondary"
         :readOnly="visibleGroups.length === 0"
         :iconClass="
-          allGroupsOpen ? 'tm-node-collapse-icon' : 'tm-node-expand-icon'
+          allGroupsOpen ? 'tm-collapse-all-icon' : 'tm-expand-all-icon'
         "
         v-tooltip="toggleAllLabel"
         @click="toggleAllGroups"
