@@ -1284,6 +1284,7 @@ export default {
       clearAllFiles: "Xoá tất cả",
       clearAllFilesConfirm: "Xoá tất cả file đã nạp? Hành động này không thể hoàn tác.",
       clearAllFilesSuccess: "Đã xoá toàn bộ file",
+      clearAllFilesTooltip: "Xoá tất cả file trong session hiện tại VÀ dọn rác dữ liệu tạm DuckDB trên đĩa (session cũ, parquet, upload, rác temp hệ thống).",
       sidebarOption: {
         help: "Trợ giúp",
         setting: "Cài đặt",
@@ -1301,6 +1302,11 @@ export default {
       noSessionSelected: "Vui lòng chọn session",
       dbInspectHint: "Nhấn F12 để xem chi tiết đối tượng",
       apiReference: "Tài liệu API (dùng AI gen SQL)",
+      cleanJunk: "Dọn rác",
+      cleanJunkTooltip: "Xoá toàn bộ dữ liệu tạm DuckDB (session, sheet parquet, file upload) và rác cũ trong thư mục temp hệ thống. Cũng xoá TẤT CẢ file đã nạp trong session hiện tại (không hỏi xác nhận).",
+      cleanJunkSuccess: "Đã dọn {0} file, {1} thư mục, giải phóng {2}",
+      cleanJunkPartial: "({0} mục không xoá được do bị khoá)",
+      cleanJunkError: "Lỗi dọn rác",
     },
   },
 };

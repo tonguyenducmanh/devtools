@@ -109,7 +109,7 @@ var (
 	embeddedCLIErr   error
 )
 
-// getEmbeddedDuckDBCLI ghi binary DuckDB CLI từ embeddedCLIBinary ra file temp,
+// getEmbeddedDuckDBCLI ghi binary DuckDB CLI từ embeddedCLIBinary ra file trong duckdb_data/bin/,
 // trả về đường dẫn file đã có quyền thực thi.
 func getEmbeddedDuckDBCLI() (string, error) {
 	embeddedCLIOnce.Do(func() {
@@ -118,17 +118,25 @@ func getEmbeddedDuckDBCLI() (string, error) {
 			return
 		}
 
-		cacheDir := filepath.Join(os.TempDir(), "devtools-duckdb")
-		_ = os.MkdirAll(cacheDir, 0755)
+		cacheDir := BinDir()
 
 		ext := ""
 		if runtime.GOOS == "windows" {
 			ext = ".exe"
 		}
 		outPath := filepath.Join(cacheDir, fmt.Sprintf("duckdb-%s%s", runtime.GOOS, runtime.GOARCH)+ext)
-		if err := os.WriteFile(outPath, embeddedCLIBinary, 0755); err != nil {
-			embeddedCLIErr = fmt.Errorf("ghi binary DuckDB CLI thất bại: %w", err)
-			return
+		
+		// Chỉ ghi lại khi file chưa tồn tại hoặc khác kích thước (tránh lỗi ghi đè .exe đang chạy trên Windows)
+		if info, err := os.Stat(outPath); err == nil && info.Size() == int64(len(embeddedCLIBinary)) {
+			embeddedCLICache = outPath
+			tm_common.LogInfo(fmt.Sprintf("DuckDB CLI embedded đã có sẵn: %s", outPath))
+		} else {
+			if err := os.WriteFile(outPath, embeddedCLIBinary, 0755); err != nil {
+				embeddedCLIErr = fmt.Errorf("ghi binary DuckDB CLI thất bại: %w", err)
+				return
+			}
+			embeddedCLICache = outPath
+			tm_common.LogInfo(fmt.Sprintf("Đã giải nén DuckDB CLI embedded: %s", outPath))
 		}
 
 		// Chạy thử CLI 1 lần để phát hiện sớm binary không tương thích CPU
@@ -138,9 +146,6 @@ func getEmbeddedDuckDBCLI() (string, error) {
 			embeddedCLIErr = err
 			return
 		}
-
-		embeddedCLICache = outPath
-		tm_common.LogInfo(fmt.Sprintf("Đã giải nén DuckDB CLI embedded: %s", outPath))
 	})
 	return embeddedCLICache, embeddedCLIErr
 }
@@ -184,6 +189,25 @@ func platformName() string {
 
 // sessionStore giữ toàn bộ session DuckDB, keyed by session_id.
 var sessionStore sync.Map
+
+// sessionStoreLoadByDBFile tìm session theo dbFile (dùng cho cleanup version mismatch).
+func sessionStoreLoadByDBFile(dbFile string) (any, bool) {
+	var found any
+	var ok bool
+	sessionStore.Range(func(key, value any) bool {
+		sess := value.(*duckdbSession)
+		sess.mu.Lock()
+		if sess.dbFile == dbFile {
+			found = value
+			ok = true
+			sess.mu.Unlock()
+			return false
+		}
+		sess.mu.Unlock()
+		return true
+	})
+	return found, ok
+}
 
 // duckdbSession wraps 1 file .duckdb + danh sách file đã nạp.
 type duckdbSession struct {
@@ -240,7 +264,25 @@ func runDuckDB(dbFile, sql string) ([]byte, []byte, error) {
 		if isIllegalInstruction(err2) {
 			return stdout.Bytes(), stderr.Bytes(), &cpuUnsupportedError{msg: duckdbCLICPUHint}
 		}
-		return stdout.Bytes(), stderr.Bytes(), fmt.Errorf("duckdb CLI lỗi: %w (stderr: %s)", err2, string(stderr.Bytes()))
+
+		// Lưới an toàn: nếu stderr chứa lỗi version mismatch (file .duckdb do CLI mới hơn tạo),
+		// xoá file session đó + .wal và trả lỗi tiếng Việt rõ ràng.
+		stderrStr := string(stderr.Bytes())
+		if strings.Contains(stderrStr, "Trying to read a database file with version number") {
+			// Xoá file session và .wal
+			_ = os.Remove(dbFile)
+			_ = os.Remove(dbFile + ".wal")
+			// Xoá danh sách file của session trong bộ nhớ (session vẫn còn trong store)
+			if v, ok := sessionStoreLoadByDBFile(dbFile); ok {
+				sess := v.(*duckdbSession)
+				sess.mu.Lock()
+				sess.files = nil
+				sess.mu.Unlock()
+			}
+			return stdout.Bytes(), stderr.Bytes(), fmt.Errorf("file phiên làm việc được tạo bởi version DuckDB khác đã bị xoá, hãy nạp lại file")
+		}
+
+		return stdout.Bytes(), stderr.Bytes(), fmt.Errorf("duckdb CLI lỗi: %w (stderr: %s)", err2, stderrStr)
 	}
 	return stdout.Bytes(), nil, nil
 }
@@ -263,8 +305,14 @@ func getOrCreateSession(sessionID string) (*duckdbSession, error) {
 		return nil, fmt.Errorf("DuckDB CLI embedded không có sẵn: %w", err)
 	}
 
-	// Tạo file .duckdb duy nhất cho session (trong temp dir)
-	dbFile := filepath.Join(os.TempDir(), fmt.Sprintf("duckdb_session_%s.duckdb", sessionID))
+	// Khởi tạo dọn dẹp dữ liệu cũ (chạy 1 lần per process)
+	initDuckDBDataCleanup()
+
+	// Tạo file .duckdb duy nhất cho session (trong duckdb_data/sessions/, tên có version CLI)
+	dbFile, err := getOrCreateSessionDBFile(sessionID)
+	if err != nil {
+		return nil, err
+	}
 
 	sess := &duckdbSession{dbFile: dbFile}
 	sessionStore.Store(sessionID, sess)
@@ -790,23 +838,37 @@ func DropAllFiles(sessionID string) {
 }
 
 // DropSession xoá session khỏi memory và xóa file .duckdb.
+// Sửa lỗi: xoá file session theo đường dẫn tính từ sessionID kể cả khi session không còn trong bộ nhớ.
 func DropSession(sessionID string) {
+	// Thử lấy session từ store để xoá file tạm của các file đã nạp
 	v, ok := sessionStore.LoadAndDelete(sessionID)
-	if !ok {
-		return
-	}
-	sess := v.(*duckdbSession)
-	sess.mu.Lock()
-	defer sess.mu.Unlock()
-	for _, f := range sess.files {
-		if f.FilePath != "" {
-			_ = os.RemoveAll(f.FilePath)
+	if ok {
+		sess := v.(*duckdbSession)
+		sess.mu.Lock()
+		for _, f := range sess.files {
+			if f.FilePath != "" {
+				_ = os.RemoveAll(f.FilePath)
+			}
 		}
-	}
-	sess.files = nil
-	if sess.dbFile != "" {
-		_ = os.Remove(sess.dbFile)
-		_ = os.Remove(sess.dbFile + ".wal")
+		sess.files = nil
+		dbFile := sess.dbFile
+		sess.mu.Unlock()
+		if dbFile != "" {
+			_ = os.Remove(dbFile)
+			_ = os.Remove(dbFile + ".wal")
+		}
+	} else {
+		// Session không còn trong memory (vd: sau restart daemon), vẫn tính đường dẫn file để xoá.
+		// Cần version CLI để xây đúng tên file. Thử lấy CLI version.
+		cliPath, err := getEmbeddedDuckDBCLI()
+		if err == nil {
+			version, err := getCLIVersion(cliPath)
+			if err == nil {
+				dbFile := sessionFilePath(sessionID, version)
+				_ = os.Remove(dbFile)
+				_ = os.Remove(dbFile + ".wal")
+			}
+		}
 	}
 }
 

@@ -565,5 +565,9 @@ src_backend/tm_core_service/internal/database/duckdb/extensions/*.duckdb_extensi
 src_backend/tm_core_service/internal/database/duckdb/cli/duckdb-*
 src_backend/tm_core_service/internal/database/duckdb/cli/duckdb-*.exe
 
+# DuckDB data directory (session, sheet parquet, upload files) — tạo lúc runtime
+# cạnh file thực thi, KHÔNG commit.
+duckdb_data/
+
 # File test hiệu năng DuckDB (tự sinh, không commit)
 tmp/

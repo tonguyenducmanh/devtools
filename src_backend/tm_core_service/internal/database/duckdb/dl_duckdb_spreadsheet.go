@@ -88,7 +88,7 @@ var (
 )
 
 // getSpreadsheetExtensionPath ghi extension rusty_sheet của platform hiện tại ra
-// file temp (một lần) và trả về đường dẫn tuyệt đối.
+// file trong duckdb_data/bin/ (một lần) và trả về đường dẫn tuyệt đối.
 func getSpreadsheetExtensionPath() (string, error) {
 	spreadsheetExtOnce.Do(func() {
 		platform := platformName()
@@ -105,7 +105,7 @@ func getSpreadsheetExtensionPath() (string, error) {
 			return
 		}
 
-		cacheDir := filepath.Join(os.TempDir(), "devtools-duckdb")
+		cacheDir := BinDir()
 		if err := os.MkdirAll(cacheDir, 0755); err != nil {
 			spreadsheetExtErr = fmt.Errorf("tạo thư mục extension thất bại: %w", err)
 			return
@@ -113,13 +113,19 @@ func getSpreadsheetExtensionPath() (string, error) {
 
 		// DuckDB lấy tên hàm init từ tên file → KHÔNG được đổi tên file này.
 		outPath := filepath.Join(cacheDir, "rusty_sheet.duckdb_extension")
-		if err := os.WriteFile(outPath, data, 0644); err != nil {
-			spreadsheetExtErr = fmt.Errorf("ghi extension rusty_sheet thất bại: %w", err)
-			return
+		
+		// Chỉ ghi lại khi file chưa tồn tại hoặc khác kích thước
+		if info, err := os.Stat(outPath); err == nil && info.Size() == int64(len(data)) {
+			spreadsheetExtPath = outPath
+			tm_common.LogInfo(fmt.Sprintf("Extension rusty_sheet đã có sẵn: %s", outPath))
+		} else {
+			if err := os.WriteFile(outPath, data, 0644); err != nil {
+				spreadsheetExtErr = fmt.Errorf("ghi extension rusty_sheet thất bại: %w", err)
+				return
+			}
+			spreadsheetExtPath = outPath
+			tm_common.LogInfo(fmt.Sprintf("Đã giải nén extension rusty_sheet: %s", outPath))
 		}
-
-		spreadsheetExtPath = outPath
-		tm_common.LogInfo(fmt.Sprintf("Đã giải nén extension rusty_sheet: %s", outPath))
 	})
 	return spreadsheetExtPath, spreadsheetExtErr
 }
@@ -341,7 +347,7 @@ func convertSpreadsheetToStagedSheets(dbFile, srcPath string) ([]stagedSheet, er
 			continue
 		}
 
-		dir, err := os.MkdirTemp("", "duckdb_sheet_*")
+		dir, err := os.MkdirTemp(SheetsDir(), "sheet_*")
 		if err != nil {
 			removeStagedSheets(staged)
 			return nil, fmt.Errorf("tạo thư mục tạm cho sheet '%s' thất bại: %w", sheet.Name, err)

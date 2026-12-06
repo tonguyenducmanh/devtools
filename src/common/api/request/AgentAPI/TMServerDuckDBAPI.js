@@ -70,8 +70,9 @@ class TMServerDuckDBAPI extends TMAgentAPI {
   }
 
   /**
-   * Xoá tất cả file/view trong session DuckDB
+   * Xoá tất cả file/view trong session DuckDB VÀ dọn rác toàn bộ dữ liệu tạm.
    * @param {string} sessionId - ID của session DuckDB
+   * @returns {Promise<Object>} Kết quả: {files_removed, dirs_removed, bytes_freed, failed}
    */
   async dropAllFiles(sessionId) {
     return await this.post("/duckdb/drop_all_files", {

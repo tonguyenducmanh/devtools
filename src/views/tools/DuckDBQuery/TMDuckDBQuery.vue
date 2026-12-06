@@ -320,20 +320,7 @@
               </div>
             </div>
           </div>
-
-          <!-- Nút xoá tất cả: cố định dưới cùng sidebar, không scroll theo danh sách -->
-          <div class="tm-duckdb-clear-all-wrap" v-if="loadedFiles.length > 0">
-            <TMButton
-              class="tm-duckdb-clear-all-btn"
-              :noMargin="true"
-              :isSmallButton="true"
-              :type="$tmEnum.buttonType.secondary"
-              :label="$t('i18nCommon.duckDBQuery.clearAllFiles')"
-              v-tooltip="$t('i18nCommon.duckDBQuery.clearAllFiles')"
-              @click.stop="handleClearAllFiles"
-            />
           </div>
-        </div>
 
         <!-- tab SQL Save: danh sách query đã lưu -->
         <div
@@ -499,6 +486,12 @@ export default {
             label: me.$t("i18nCommon.duckDBQuery.newSession"),
             disabled: false,
             run: me.handleNewSession,
+          },
+          {
+            key: "clearAllFiles",
+            label: me.$t("i18nCommon.duckDBQuery.clearAllFiles"),
+            disabled: false,
+            run: me.handleClearAllFiles,
           },
         ],
         // Nhóm Export: copy/download kết quả
@@ -1160,7 +1153,8 @@ export default {
     },
 
     /**
-     * Xoá tất cả file khỏi session DuckDB
+     * Dọn rác: xoá TẤT CẢ session/file trong memory VÀ dọn sạch dữ liệu tạm trên đĩa.
+     * Gọi 1 API duy nhất (drop_all_files) - backend đã lo hết: drop file + cleanup toàn bộ.
      */
     async handleClearAllFiles() {
       let me = this;
@@ -1174,24 +1168,47 @@ export default {
       try {
         let resp = await me.agentAPI.dropAllFiles(me.currentSessionId);
         if (resp?.data?.success) {
+          let data = resp.data.data || {};
+          let filesRemoved = data.files_removed || 0;
+          let dirsRemoved = data.dirs_removed || 0;
+          let bytesFreed = data.bytes_freed || 0;
+          let failed = data.failed || 0;
+
+          // Xoá loadedFiles (session hiện tại) và reset intellisense
           me.loadedFiles = [];
-          // Reset intellisense cache và nạp lại schema mới nhất (không hiển thị toast trung gian)
           await me.handleDeleteIntellisenseCache(me.currentSessionId, true);
           await me.handleLoadIntellisense(true);
-          me.$tmToast.success(
-            me.$t("i18nCommon.duckDBQuery.clearAllFilesSuccess"),
+
+          let msg = me.$t("i18nCommon.duckDBQuery.cleanJunkSuccess").format(
+            filesRemoved,
+            dirsRemoved,
+            me.formatBytes(bytesFreed),
           );
+          if (failed > 0) {
+            msg += " " + me.$t("i18nCommon.duckDBQuery.cleanJunkPartial").format(failed);
+            me.$tmToast.warning(msg);
+          } else {
+            me.$tmToast.success(msg);
+          }
         } else {
           me.$tmToast.error(
-            resp?.data?.message ||
-              me.$t("i18nCommon.duckDBQuery.dropFileError"),
+            resp?.data?.message || me.$t("i18nCommon.duckDBQuery.cleanJunkError"),
           );
         }
       } catch (err) {
-        me.$tmToast.error(
-          err?.message || me.$t("i18nCommon.duckDBQuery.dropFileError"),
-        );
+        me.$tmToast.error(err?.message || me.$t("i18nCommon.duckDBQuery.cleanJunkError"));
       }
+    },
+
+    /**
+     * Format bytes to human readable string (KB, MB, GB)
+     */
+    formatBytes(bytes) {
+      if (bytes === 0) return "0 B";
+      const k = 1024;
+      const sizes = ["B", "KB", "MB", "GB", "TB"];
+      const i = Math.floor(Math.log(bytes) / Math.log(k));
+      return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + " " + sizes[i];
     },
 
     /**

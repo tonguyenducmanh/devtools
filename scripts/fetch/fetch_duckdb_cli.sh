@@ -40,6 +40,14 @@ download_one() {
   rm -rf "$work"
   mkdir -p "$work"
 
+  # Xoá binary cũ của platform này trước khi tải (tránh nhúng stale binary)
+  if [ "$asset_os" = "windows" ]; then
+    out_name="duckdb-${plat}.exe"
+  else
+    out_name="duckdb-${plat}"
+  fi
+  rm -f "$CLI_DIR/$out_name"
+
   # DuckDB đổi tên asset giữa các nhánh:
   #   1.x: duckdb_cli-<os>-<arch>.gz / .zip   (gz = gzip thuần của binary)
   #   2.x: duckdb-cli-<os>-<arch>.tar.gz
@@ -67,9 +75,9 @@ download_one() {
       *.tar.gz)
         mkdir -p "$work/extract"
         if ! tar -xzf "$dl" -C "$work/extract"; then
-          echo "  FAIL $plat: giải nén tar.gz thất bại (bỏ qua)"
+          echo "  FAIL $plat: giải nén tar.gz thất bại"
           rm -rf "$work"
-          return 0
+          return 1
         fi
         ext_bin=$(find "$work/extract" -type f \( -name "duckdb" -o -name "duckdb.exe" \) | head -1)
         [ -n "$ext_bin" ] && src="$ext_bin"
@@ -77,35 +85,30 @@ download_one() {
       *.zip)
         mkdir -p "$work/extract"
         if ! unzip -oq "$dl" -d "$work/extract"; then
-          echo "  FAIL $plat: giải nén zip thất bại (bỏ qua)"
+          echo "  FAIL $plat: giải nén zip thất bại"
           rm -rf "$work"
-          return 0
+          return 1
         fi
         ext_bin=$(find "$work/extract" -type f \( -name "duckdb" -o -name "duckdb.exe" \) | head -1)
         [ -n "$ext_bin" ] && src="$ext_bin"
         ;;
       *.gz)
         if ! gunzip -c "$dl" > "$work/duckdb"; then
-          echo "  FAIL $plat: giải nén gzip thất bại (bỏ qua)"
+          echo "  FAIL $plat: giải nén gzip thất bại"
           rm -rf "$work"
-          return 0
+          return 1
         fi
         src="$work/duckdb"
         ;;
     esac
 
     if [ -z "$src" ] || [ ! -f "$src" ]; then
-      echo "  FAIL $plat: không tìm thấy binary duckdb trong $asset (bỏ qua)"
+      echo "  FAIL $plat: không tìm thấy binary duckdb trong $asset"
       rm -rf "$work"
-      return 0
+      return 1
     fi
 
     # Đặt tên file embed: duckdb-<plat> hoặc duckdb-<plat>.exe
-    if [ "$asset_os" = "windows" ]; then
-      out_name="duckdb-${plat}.exe"
-    else
-      out_name="duckdb-${plat}"
-    fi
     cp "$src" "$CLI_DIR/$out_name"
     chmod +x "$CLI_DIR/$out_name"
     echo "   OK -> $out_name"
@@ -113,23 +116,38 @@ download_one() {
     return 0
   done
 
-  echo "  FAIL $plat: không tải được binary cho release $RELEASE_VERSION (bỏ qua)"
+  echo "  FAIL $plat: không tải được binary cho release $RELEASE_VERSION"
   rm -rf "$work"
-  return 0
+  return 1
 }
 
 echo "Tải DuckDB CLI ${RELEASE_VERSION} cho tất cả platform..."
 
 # Mỗi dòng: plat os arch
-download_one darwin-amd64 osx amd64
-download_one darwin-arm64 osx arm64
-download_one linux-amd64 linux amd64
-download_one linux-arm64 linux arm64
-download_one windows-amd64 windows amd64
+failed_platforms=""
+for plat_spec in \
+    "darwin-amd64 osx amd64" \
+    "darwin-arm64 osx arm64" \
+    "linux-amd64 linux amd64" \
+    "linux-arm64 linux arm64" \
+    "windows-amd64 windows amd64"; do
+  set -- $plat_spec
+  if ! download_one "$1" "$2" "$3"; then
+    failed_platforms="$failed_platforms $1"
+  fi
+done
 
 echo ""
 echo "Hoàn tất. File CLI binary nằm ở: $CLI_DIR"
 ls -la "$CLI_DIR/"
+
+if [ -n "$failed_platforms" ]; then
+  echo ""
+  echo "CẢNH BÁO: Các platform sau tải thất bại:$failed_platforms"
+  echo "Daemon build sẽ thiếu CLI cho các platform này."
+  exit 1
+fi
+
 echo ""
 echo "Kiểm tra binary của platform đang build (chạy được trên CPU máy này không?):"
 host_os=$(uname -s | tr '[:upper:]' '[:lower:]')

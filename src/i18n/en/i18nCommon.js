@@ -1292,6 +1292,7 @@ export default {
       clearAllFiles: "Clear all",
       clearAllFilesConfirm: "Clear all loaded files? This action cannot be undone.",
       clearAllFilesSuccess: "All files cleared",
+      clearAllFilesTooltip: "Clear all files in current session AND cleanup DuckDB temp data on disk (old sessions, parquet, uploads, legacy OS temp junk).",
       sidebarOption: {
         help: "Help",
         setting: "Settings",
@@ -1309,6 +1310,11 @@ export default {
       noSessionSelected: "Please select a session",
       dbInspectHint: "Press F12 to inspect object",
       apiReference: "API Reference (AI gen SQL)",
+      cleanJunk: "Clean junk",
+      cleanJunkTooltip: "Remove all DuckDB temp data (sessions, sheet parquet, upload files) and legacy junk in OS temp dir. Also deletes ALL loaded files in current session (no confirmation).",
+      cleanJunkSuccess: "Cleaned {0} files, {1} directories, freed {2}",
+      cleanJunkPartial: "({0} items could not be removed due to locks)",
+      cleanJunkError: "Cleanup failed",
     },
   },
 };

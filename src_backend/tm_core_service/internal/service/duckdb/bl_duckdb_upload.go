@@ -1,5 +1,5 @@
 // Package duckdb chứa handler upload file cho DuckDB Query Tool.
-// File được lưu tạm vào OS temp dir và nạp vào session DuckDB dưới dạng view.
+// File được lưu tạm vào duckdb_data/uploads/ và nạp vào session DuckDB dưới dạng view.
 
 package duckdb
 
@@ -80,7 +80,7 @@ func UploadDuckDBFileHandler(w http.ResponseWriter, r *http.Request) {
 
 	// Lưu file tạm
 	fileID := uuid.NewString()
-	tmpDir := os.TempDir()
+	tmpDir := duckdb.UploadsDir()
 	tmpPath := filepath.Join(tmpDir, fmt.Sprintf("duckdb_%s%s", fileID, ext))
 
 	dst, err := os.Create(tmpPath)
@@ -159,10 +159,11 @@ func DropDuckDBFileHandler(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, true, "", nil)
 }
 
-// DropAllDuckDBFilesHandler xoá tất cả file/view trong session DuckDB.
+// DropAllDuckDBFilesHandler xoá tất cả file/view trong session DuckDB VÀ dọn rác toàn bộ dữ liệu tạm.
 //
 // POST /duckdb/drop_all_files
 // Body: { "session_id": "..." }
+// Trả về: {files_removed, dirs_removed, bytes_freed, failed} từ CleanupJunk
 func DropAllDuckDBFilesHandler(w http.ResponseWriter, r *http.Request) {
 	defer func() {
 		if rec := recover(); rec != nil {
@@ -185,7 +186,10 @@ func DropAllDuckDBFilesHandler(w http.ResponseWriter, r *http.Request) {
 
 	duckdb.DropAllFiles(req.SessionID)
 
-	writeJSON(w, true, "", nil)
+	// Dọn rác toàn bộ: xoá session/memory + sessions/, sheets/, uploads/ + rác cũ temp
+	result := duckdb.CleanupJunk()
+
+	writeJSON(w, true, "", result)
 }
 
 // GetSessionFilesHandler trả về danh sách file đã nạp trong session.
