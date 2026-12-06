@@ -429,6 +429,12 @@ func parseJSONRows(stdout []byte) ([]map[string]any, []string, error) {
 // Tất cả câu lệnh liên quan (LOAD ext, CREATE VIEW, DESCRIBE, COUNT) được gộp
 // thành 1 chuỗi SQL để spawn 1 process duy nhất.
 func LoadFile(sessionID, filePath, tableName, fileID, fileName string) ([]fileLoadResult, error) {
+	// File tạm do handler upload ghi ra; nếu biến mất (bị dọn dẹp/xoá ngoài ý muốn)
+	// thì báo lỗi rõ ràng thay vì để lỗi thô "no such file or directory" từ xlrd/Đọc CSV.
+	if _, statErr := os.Stat(filePath); statErr != nil {
+		return nil, fmt.Errorf("không tìm thấy file tạm để nạp (%s): %w", filePath, statErr)
+	}
+
 	sess, err := getOrCreateSession(sessionID)
 	if err != nil {
 		return nil, err

@@ -78,6 +78,14 @@ func UploadDuckDBFileHandler(w http.ResponseWriter, r *http.Request) {
 		tableName = "data"
 	}
 
+	// Chuẩn bị thư mục duckdb_data + chạy dọn dẹp 1 lần per process TRƯỚC khi ghi file tạm.
+	// Nếu để việc dọn dẹp chạy ngầm trong lúc tạo session (như trước đây) thì file vừa
+	// upload sẽ bị xoá ngay trước khi nạp vào DuckDB ở lần upload đầu tiên.
+	if err := duckdb.InitDataDirs(); err != nil {
+		writeJSON(w, false, "Không chuẩn bị được thư mục dữ liệu DuckDB: "+err.Error(), nil)
+		return
+	}
+
 	// Lưu file tạm
 	fileID := uuid.NewString()
 	tmpDir := duckdb.UploadsDir()

@@ -35,10 +35,9 @@ var (
 	duckdbDataRoot     string
 )
 
-// getDuckDBDataRoot trả về thư mục gốc duckdb_data cạnh file thực thi.
+// resolveDuckDBDataRoot trả về thư mục gốc duckdb_data cạnh file thực thi.
 // Tạo thư mục con sessions/, sheets/, uploads/, bin/ nếu chưa có.
-// Panic nếu không xác định được thư mục thực thi hoặc không tạo được thư mục.
-func getDuckDBDataRoot() string {
+func resolveDuckDBDataRoot() (string, error) {
 	duckdbDataRootOnce.Do(func() {
 		if duckdbDataRootOverride != "" {
 			duckdbDataRoot = duckdbDataRootOverride
@@ -59,9 +58,33 @@ func getDuckDBDataRoot() string {
 	})
 
 	if duckdbDataRootErr != nil {
-		panic(duckdbDataRootErr)
+		return "", duckdbDataRootErr
 	}
-	return duckdbDataRoot
+	return duckdbDataRoot, nil
+}
+
+// getDuckDBDataRoot trả về thư mục gốc duckdb_data cạnh file thực thi.
+// Panic nếu không xác định được thư mục thực thi hoặc không tạo được thư mục.
+func getDuckDBDataRoot() string {
+	root, err := resolveDuckDBDataRoot()
+	if err != nil {
+		panic(err)
+	}
+	return root
+}
+
+// InitDataDirs tạo cấu trúc thư mục duckdb_data và dọn dữ liệu cũ đúng 1 lần per process.
+//
+// PHẢI gọi hàm này TRƯỚC khi ghi file tạm vào duckdb_data/uploads/ (vd đầu handler upload).
+// Lý do: lần dọn dẹp đầu tiên xoá sạch uploads/, nếu chạy sau khi file đã được ghi
+// (như trước đây — dọn dẹp nằm trong getOrCreateSession) thì file vừa upload bị xoá
+// ngay trước khi nạp vào DuckDB → "open .../uploads/duckdb_xxx.xls: no such file or directory".
+func InitDataDirs() error {
+	if _, err := resolveDuckDBDataRoot(); err != nil {
+		return err
+	}
+	initDuckDBDataCleanup()
+	return nil
 }
 
 // SetDuckDBDataRootOverride ghi đè thư mục gốc cho test.
@@ -71,6 +94,9 @@ func SetDuckDBDataRootOverride(path string) {
 	duckdbDataRoot = ""
 	duckdbDataRootOnce = sync.Once{}
 	duckdbDataRootErr = nil
+	// Thư mục gốc mới thì phải được dọn dẹp theo đúng 1 lần cho gốc đó
+	// (nếu không, test override sẽ không kiểm chứng được hành vi dọn dẹp).
+	duckdbDataCleanupOnce = sync.Once{}
 }
 
 // DuckDBDataRoot trả về thư mục gốc duckdb_data (dùng cho test/debug).
@@ -153,13 +179,16 @@ func getCLIVersion(cliPath string) (string, error) {
 	return strings.TrimSpace(stdout.String()), nil
 }
 
+// duckdbDataCleanupOnce đảm bảo việc dọn dẹp dữ liệu cũ chỉ chạy 1 lần cho mỗi process.
+// Trước đây Once được khai báo cục bộ trong initDuckDBDataCleanup nên lần nào gọi cũng
+// chạy lại → mỗi session mới đều xoá sạch uploads/ của tất cả session đang sống.
+var duckdbDataCleanupOnce sync.Once
+
 // initDuckDBDataCleanup dọn dẹp dữ liệu cũ khi daemon khởi động (hoặc lần đầu tạo session).
 // Xoá toàn bộ nội dung sessions/, sheets/, uploads/ (session chỉ sống trong memory).
 // Cùng lúc đó dọn 1 lần rác cũ trong os.TempDir() từ các bản trước.
 func initDuckDBDataCleanup() {
-	// Chỉ chạy 1 lần per process
-	once := &sync.Once{}
-	once.Do(func() {
+	duckdbDataCleanupOnce.Do(func() {
 		cleanDuckDBDataDirs()
 		cleanLegacyTempJunk()
 	})

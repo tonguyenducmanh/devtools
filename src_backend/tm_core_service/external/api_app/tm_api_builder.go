@@ -4,6 +4,7 @@ import (
 	"net/http"
 	"tm_config"
 	"tm_core_service/internal/database"
+	"tm_core_service/internal/database/duckdb"
 	"tm_core_service/internal/middleware"
 	"tm_core_service/internal/router"
 	"tm_core_service/internal/service"
@@ -19,6 +20,12 @@ func InitDatabase() {
 func RunAPIApp() {
 	port := tm_config.GetConfigGlobal().APIConfig.Port
 	mockPort := tm_config.GetConfigGlobal().MockAPIConfig.Port
+
+	// Chuẩn bị duckdb_data/ + dọn dữ liệu tạm còn lại của lần chạy trước.
+	// Chỉ cảnh báo nếu thất bại: tool DuckDB sẽ báo lỗi cụ thể khi user thực sự dùng.
+	if err := duckdb.InitDataDirs(); err != nil {
+		tm_common.LogError("Không khởi tạo được thư mục dữ liệu DuckDB: " + err.Error())
+	}
 
 	app := http.NewServeMux()
 
