@@ -915,10 +915,21 @@ export default {
           }
           // Tự động suggest query mẫu từ tất cả bảng đã tải, ngăn cách bởi ;
           if (!me.sqlText?.trim() && infos.length > 0) {
-            const queries = infos.map(
-              (info) =>
-                `SELECT * FROM "${String(info.table_name).replace(/"/g, '""')}" LIMIT 100`,
-            );
+            const queries = infos.map((info) => {
+              const qt = String(info.table_name).replace(/"/g, '""');
+              // Tạo alias theo kiểu intellisense (viết tắt chữ cái đầu, viết thường,
+              // tối đa 4 ký tự, tránh keyword) — vd: list_receeipt → lr
+              let alias =
+                me._generateUniqueAlias &&
+                me._generateUniqueAlias(
+                  info.table_name,
+                  me.sqlText || "",
+                  me._duckdbKeywordSet || new Set(),
+                );
+              if (!alias) alias = info.table_name;
+              alias = String(alias).replace(/"/g, '""');
+              return `SELECT * FROM "${qt}" AS ${alias} LIMIT 100`;
+            });
             me.sqlText = queries.join(";\n") + ";";
           }
           return {
