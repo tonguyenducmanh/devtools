@@ -5,7 +5,7 @@
 #   `src_wasm/pkg/` (wasm đã build, ~58 MB) là GITIGNORED, không nằm trong repo.
 #   Nếu để Cloudflare Pages tự build qua Git integration, Pages chỉ checkout
 #   code → không có `src_wasm/pkg/` → `npm run build` thiếu wasm (Remote Desktop,
-#   .NET Wrapper và Craft tool đều hỏng). Nên build ở máy local rồi đẩy `dist/`.
+#   .NET Wrapper và UltraViewer đều hỏng). Nên build ở máy local rồi đẩy `dist/`.
 #
 # Cách dùng:
 #   ./scripts/deploy/deploy_cloudflare.sh              # build frontend (dùng wasm có sẵn) rồi deploy
@@ -15,7 +15,7 @@
 # Yêu cầu:
 #   - Đã đăng nhập Cloudflare: `npx wrangler login`
 #     hoặc đặt CLOUDFLARE_API_TOKEN (token có quyền "Cloudflare Pages: Edit").
-#   - wasm phải build được từ trước (Rust/wasm-pack, .NET 10, trunk) —
+#   - wasm phải build được từ trước (Rust/wasm-pack, .NET 10) —
 #     xem ./scripts/build/build_wasm.sh.
 set -e
 
@@ -54,13 +54,13 @@ echo "========================================="
 
 # 1. Build lại wasm nếu được yêu cầu
 if [ "$BUILD_WASM" -eq 1 ]; then
-    echo ">>> Build wasm (IronRDP + .NET + craft tool)..."
+    echo ">>> Build wasm (IronRDP + .NET + UltraViewer + Cimbar)..."
     chmod +x ./scripts/build/build_wasm.sh
     ./scripts/build/build_wasm.sh
 fi
 
 # 2. src_wasm/pkg/ là gitignored nên phải kiểm tra trước khi build — thiếu thì
-#    bản deploy sẽ không có Remote Desktop / .NET Wrapper / Craft tools.
+#    bản deploy sẽ không có Remote Desktop / .NET Wrapper / UltraViewer.
 if [ ! -d "$WASM_SRC" ] || [ -z "$(ls -A "$WASM_SRC" 2>/dev/null)" ]; then
     echo "LỖI: $WASM_SRC rỗng." >&2
     echo "      Chạy: ./scripts/build/build_wasm.sh   (hoặc deploy với --build-wasm)" >&2
@@ -82,7 +82,7 @@ fi
 
 # 4b. Chặn file wasm thiếu (vd thư mục `snippets/` của wasm-bindgen bị làm phẳng)
 #     trước khi đẩy lên Pages — nếu không, Pages trả index.html cho đường dẫn
-#     không tồn tại và app Craft chết với lỗi MIME text/html.
+#     không tồn tại và app wasm chết với lỗi MIME text/html.
 echo ">>> Kiểm tra wasm trong dist..."
 if ! command -v go >/dev/null 2>&1; then
     echo "LỖI: cần Go để kiểm tra wasm trong dist/ (cài tại https://go.dev/dl/)." >&2

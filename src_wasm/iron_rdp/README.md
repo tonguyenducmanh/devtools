@@ -38,7 +38,6 @@ src_wasm/
 │   │   ├── rdp_client_bg.wasm
 │   │   └── ...
 │   ├── dotnet/          # Output của .NET Wrapper
-│   └── photocraft/      # Output của PhotoCraft
 └── README.md
 ```
 
@@ -49,7 +48,7 @@ Sau khi build, `vite.config.js` copy folder `src_wasm/pkg/rdp` vào
 `vite-plugin-static-copy` serve cùng đường dẫn này qua middleware.
 
 Vì vậy app **luôn nạp động theo đường dẫn `assets-wasm`** (không cần phân biệt
-dev/prod), giống hệt cách PhotoCraft dùng `assets-wasm-<version>/photocraft`:
+dev/prod):
 
 ```javascript
 const rdpPath = `/assets-wasm-${import.meta.env.PACKAGE_VERSION}/rdp/rdp_client.js`;

@@ -71,23 +71,6 @@ else
     exit 1
 fi
 
-# 3. Build các web app "craft" (Rust → WebAssembly, static site: manifest.json +
-#    js glue + wasm.gz — app nạp thẳng, không qua iframe)
-#    PhotoCraft — Ảnh pixel — trunk
-for CRAFT in photocraft; do
-    CRAFT_MODULE_DIR="$ROOT_DIR/src_wasm/$CRAFT"
-    if [ -d "$CRAFT_MODULE_DIR" ]; then
-        echo "Entering ${CRAFT} Module..."
-        cd "$CRAFT_MODULE_DIR"
-        chmod +x ./build.sh
-        ./build.sh
-        cd "$ROOT_DIR"
-    else
-        echo "Error: ${CRAFT} directory $CRAFT_MODULE_DIR not found!"
-        exit 1
-    fi
-done
-
 echo "========================================="
 echo "ALL WASM BUILDS COMPLETED SUCCESSFULLY!"
 echo "========================================="

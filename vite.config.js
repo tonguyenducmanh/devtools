@@ -21,13 +21,12 @@ const APP_VERSION = process.env.VERSION || packageJson.version;
 //   import { egui_text_agent_activate } from './snippets/eframe-<hash>/inline0.js';
 // Làm phẳng (glob `*` + stripBase) sẽ bỏ mất `snippets/` → trình duyệt tải file
 // không tồn tại, Pages trả index.html (text/html) → "Failed to load module script"
-// rồi "Failed to fetch dynamically imported module" cho cả app Craft.
+// rồi "Failed to fetch dynamically imported module" cho module wasm.
 //
 // Quy ước:
 //   - `src_wasm/<module>/build.sh` xuất ra `src_wasm/pkg/<tên>/`
 //     (tên folder có thể khác tên module, vd iron_rdp → pkg/rdp)
-//   - `src/views/tools/Craft/` dùng `appKey = <tên>` để nạp
-//     `/assets-wasm-<version>/<tên>/index.html`
+//   - Frontend nạp module theo `/assets-wasm-<version>/<tên>/...`
 const WASM_PKG_ROOT = "src_wasm/pkg";
 
 // Số segment của `src_wasm/pkg` — dùng cho `stripBase` của viteStaticCopy.

@@ -4,7 +4,7 @@ DevTools (tên hiển thị **Tools**, repo GitHub `tonguyenducmanh/devtools`) l
 
 - **Frontend (Client):** Vue 3 SPA chạy trên browser (`src/`), có thể host độc lập (Cloudflare Pages) hoặc được daemon phục vụ.
 - **Backend (Daemon/Agent):** Go, 3 module riêng trong `src_backend/` (`tm_config`, `tm_core_service`, `tm_app`). Daemon lo phần cần máy nội bộ: SQLite, RDP over WebSocket, Mock API, PostgreSQL, đọc ghi file.
-- **WASM (`src_wasm/`):** IronRDP (Remote Desktop), .NET Wrapper (C#), web app "craft" PhotoCraft — **wasm đã build KHÔNG commit** (nằm ở `src_wasm/pkg/`, gitignored ~58 MB), KHÔNG dùng git submodule. Cloudflare Pages deploy **thủ công** qua `scripts/deploy/deploy_cloudflare.sh`.
+- **WASM (`src_wasm/`):** IronRDP (Remote Desktop), .NET Wrapper (C#) — **wasm đã build KHÔNG commit** (nằm ở `src_wasm/pkg/`, gitignored ~58 MB), KHÔNG dùng git submodule. Cloudflare Pages deploy **thủ công** qua `scripts/deploy/deploy_cloudflare.sh`.
 
 Quy ước toàn repo: tiền tố frontend `TM*`, backend file `tm_*.go` với tiền tố tầng (`bl_` service, `dl_` database, `rt_` router). Ngôn ngữ giao diện & tài liệu chính là **tiếng Việt**; i18n hỗ trợ `en`/`vi` (fallback `vi`). **Đọc file này trước, rồi `docs/`.**
 
@@ -46,12 +46,11 @@ src_wasm/                       Nguồn WASM
   iron_rdp → pkg/rdp            RDP client (Rust, wasm-pack)
   ultraviewer → pkg/ultraviewer UltraViewer client (Rust, wasm-pack) — xem Luật 14
   dotnet_wrapper → pkg/dotnet   .NET 10 browser-wasm (AppBundle/_framework)
-  photocraft → pkg/photocraft    Static site PhotoCraft (trunk, wasm nén gzip)
 scripts/
   build/          build_all.sh, build_wasm.sh, build_web_for_daemon.sh, build_api.sh, build_daemon.sh
   fetch/          fetch_all.sh (ĐIỂM VÀO DUY NHẤT: mọi dependency, cờ --fresh), fetch_wasm_sources.sh, fetch_duckdb_cli.sh, fetch_duckdb_extensions.sh
   deploy/         deploy_cloudflare.sh
-  utils/          tm_version.sh, git_pull_if_repo.sh, wasm_dist_common.sh, patch_wasm_dist.go, check_wasm_dist.go,
+  utils/          tm_version.sh, git_pull_if_repo.sh, check_wasm_dist.go,
                   check_wasm_imports.go, extract_go_embed.go, extract_wasm_from_binary.sh
   maintenance/    remove_all_db_file.sh, remove_old_tag.sh
 vite.config.js                  Build frontend; viteStaticCopy wasm → dist/assets-wasm-<VERSION>/…;
@@ -106,7 +105,7 @@ wrangler.jsonc                  Cloudflare Pages config (project `devtools`, out
     - **Vì vậy `scripts/fetch/fetch_duckdb_cli.sh` ghim version `v1.5.6`** (bản cuối nhánh 1.x, baseline x86-64-v2 → chạy được trên mọi CPU phổ thông). **KHÔNG** đổi sang "latest release" — sẽ âm thầm làm hỏng toàn bộ máy CPU cũ.
     - Backend đã có chốt an toàn: `dl_duckdb_session.go` probe CLI (`--version`) lúc giải nén và nhận diện SIGILL → trả về thông điệp tiếng Việt rõ ràng thay vì lỗi thô. **Đừng bỏ probe này.**
     - Nâng version lên 2.x chỉ khi chắc chắn mọi máy đích đều có AVX2 (hoặc upstream đã hạ baseline).
-21. **WASM đã build có thể lấy lại từ binary release, không cần toolchain.** `src_wasm/pkg/` gitignored (~26 MB) nên clone mới không có; build lại thì cài Rust + wasm-pack + .NET SDK + trunk (rất nặng). Nhưng daemon release nhúng `dist/` qua `//go:embed all:dist` → dùng `scripts/utils/extract_wasm_from_binary.sh <binary>` để trích ra `src_wasm/pkg/` (khớp 100% bản release, không cần mạng/toolchain). Nền tảng là `scripts/utils/extract_go_embed.go` (Go standard library `debug/elf`/`debug/macho`/`debug/pe` + `archive/tar`/`archive/zip` nên chạy được trên macOS/Linux/Windows, không cần `readelf`/`tar`/`unzip`/Python; chỉ đọc cấu trúc `embed.FS`: `FS{files *[]file}`, `file{name, data string, hash[16]}` — stride **48** byte, `data` là `string` 16 byte chứ không phải `[]byte` 24 byte).
+21. **WASM đã build có thể lấy lại từ binary release, không cần toolchain.** `src_wasm/pkg/` gitignored (~26 MB) nên clone mới không có; build lại thì cài Rust + wasm-pack + .NET SDK (rất nặng). Nhưng daemon release nhúng `dist/` qua `//go:embed all:dist` → dùng `scripts/utils/extract_wasm_from_binary.sh <binary>` để trích ra `src_wasm/pkg/` (khớp 100% bản release, không cần mạng/toolchain). Nền tảng là `scripts/utils/extract_go_embed.go` (Go standard library `debug/elf`/`debug/macho`/`debug/pe` + `archive/tar`/`archive/zip` nên chạy được trên macOS/Linux/Windows, không cần `readelf`/`tar`/`unzip`/Python; chỉ đọc cấu trúc `embed.FS`: `FS{files *[]file}`, `file{name, data string, hash[16]}` — stride **48** byte, `data` là `string` 16 byte chứ không phải `[]byte` 24 byte).
 22. **Đọc bảng tính cho DuckDB: `rusty_sheet` + chia lô, KHÔNG dùng thư viện Go.** Tool DuckDB Query nạp `.xlsx/.ods` bằng extension `rusty_sheet` (nhúng sẵn, xem `internal/database/duckdb/dl_duckdb_spreadsheet.go`), convert từng sheet sang parquet tạm rồi `CREATE VIEW` trên parquet đó. `.csv` đọc thẳng bằng `read_csv_auto`, `.xls` vẫn dùng `xlrd-go`.
     - **Tuyệt đối không quay lại `go-ods`/`excelize`.** Chúng nạp TOÀN BỘ bảng tính vào RAM (ODS 1 triệu dòng × 10 cột ≈ **8,4 GB RSS**, 25 s) và — bug gốc của tool — coi dòng sentinel cuối sheet của LibreOffice/Excel (`table:number-rows-repeated="1048576"` + ô `<text:p/>`) là dòng có dữ liệu → nở ra 1.048.576 dòng × 1024 cột ⇒ tràn RAM, treo máy user (3 sheet × 1000 dòng là đủ chết). Test hồi quy: `dl_duckdb_spreadsheet_test.go` (`TestSpreadsheetSentinelNotExpanded`, `TestSpreadsheetBandsKeepRowsAfterBlank`).
     - **Luôn đọc theo lô dòng, không "một phát".** Extension materialize cả `range` trong RAM (~115 byte/ô) nên đọc nguyên sheet lớn sẽ ngốn GB. Đọc `range='A2:J888889'`, `'A888890:J1777778'`, … mỗi lô tối đa `spreadsheetBandCellBudget` (~8 triệu ô ≈ 900 MB) rồi ghép bằng `read_parquet([...])`. Đo thật (sheet 1 triệu dòng × 30 cột): chia 4 lô → 30 s / **688 MB**, đọc 1 lượt → 11 s / **2.066 MB**. Máy yếu là ưu tiên, đổi lại chậm hơn là có chủ ý.
@@ -144,7 +143,7 @@ cd ../tm_core_service && go build ./... && go vet ./... && go test ./...   # có
 cd ../tm_app && go build ./...
 
 # WASM (CHỈ khi đụng src_wasm)
-./scripts/build/build_wasm.sh                       # build rdp + ultraviewer + dotnet + craft tool
+./scripts/build/build_wasm.sh                       # build rdp + ultraviewer + dotnet + cimbar
 npm run build                                 # build lại vì viteStaticCopy lấy từ pkg/
 
 # Không có toolchain? Lấy wasm từ bản daemon release đã có sẵn (Luật 21):
@@ -177,7 +176,7 @@ cd src_wasm/ultraviewer && cargo build --target wasm32-unknown-unknown --lib
 
 - Không chạy `npm run build` hay `go build` đồng thời vào cùng cache build (`dist/`, module Go) — chờ nhau, đừng sửa file artifact của nhau.
 - Mỗi agent chỉ sửa file mình được giao. File dùng chung (`TMToolConfigs.js`, `TMDialogUtil.js`, `i18n/*`, `internal/router/*`, `go.mod`) sửa tối thiểu, đọc lại trước khi sửa.
-- Không build lại wasm nếu không cần (tốn thời gian: Rust/.NET/trunk).
+- Không build lại wasm nếu không cần (tốn thời gian: Rust/.NET).
 - Dev server: mỗi agent dùng port riêng nếu cần (`npm run dev -- --port 5180`).
 
 ## 7. Theo dõi ở đâu

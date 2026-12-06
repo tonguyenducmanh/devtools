@@ -5,7 +5,7 @@
 // Vì sao cần
 // ----------
 // `src_wasm/pkg/` là thư mục gitignored (~26 MB wasm đã build) nên clone mới
-// KHÔNG có, và muốn build lại wasm thì phải cài cả Rust/wasm-pack/.NET/trunk
+// KHÔNG có, và muốn build lại wasm thì phải cài cả Rust/wasm-pack/.NET
 // (nặng, chậm). Nhưng daemon release nhúng `dist/` qua `//go:embed all:dist`
 // trong `internal/web/bl_web.go`, nên đọc thẳng embed.FS ra là lấy lại được
 // đúng wasm đã build sẵn — không cần toolchain, không cần mạng.

@@ -3,7 +3,7 @@
   //
   // Repo KHÔNG commit src_wasm/pkg/ (wasm đã build, ~58 MB) nên Cloudflare
   // KHÔNG thể tự build: Pages build command chỉ chạy `npm run build` và sẽ
-  // thiếu wasm. Vì vậy quy trình là build ở máy local (có Rust/.NET/trunk)
+  // thiếu wasm. Vì vậy quy trình là build ở máy local (có Rust/.NET)
   // rồi đẩy thẳng thư mục `dist/` lên Pages bằng `wrangler pages deploy`.
   //
   //   ./scripts/deploy_cloudflare.sh              # deploy thường

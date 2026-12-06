@@ -4,7 +4,7 @@
 
 - **Node.js** ≥ 22 (npm) cho frontend (Vite 8 / rolldown).
 - **Go 1.25+** cho backend (3 module dùng `go 1.25.x`; route kiểu method-pattern của Go 1.22+).
-- **Không bắt buộc hàng ngày:** Rust + wasm-pack (IronRDP, UltraViewer), .NET 10 SDK (dotnet_wrapper), trunk (PhotoCraft) — chỉ cần khi **build lại wasm**.
+- **Không bắt buộc hàng ngày:** Rust + wasm-pack (IronRDP, UltraViewer), .NET 10 SDK (dotnet_wrapper) — chỉ cần khi **build lại wasm**.
 
 ## 1. Chạy frontend (dev)
 
@@ -27,7 +27,7 @@ Script tự tìm root, chạy idempotent và **tự kiểm tra đầu ra** (báo
 Lưu ý dev-only:
 
 - WASM được phục vụ qua **middleware của viteStaticCopy** ở đúng đường dẫn prod:
-  `/assets-wasm-<version>/rdp/…`, `/assets-wasm-<version>/ultraviewer/…`, `…/photocraft/manifest.json`, `…/dotnet.js`. Không cần build wasm cho dev **trừ khi** `src_wasm/pkg/*` đang trống (clone mới sẽ trống vì `src_wasm/pkg/` là gitignored — chạy `./scripts/build/build_wasm.sh` một lần).
+  `/assets-wasm-<version>/rdp/…`, `/assets-wasm-<version>/ultraviewer/…`, `…/dotnet.js`. Không cần build wasm cho dev **trừ khi** `src_wasm/pkg/*` đang trống (clone mới sẽ trống vì `src_wasm/pkg/` là gitignored — chạy `./scripts/build/build_wasm.sh` một lần).
 - Alias: `@` → `src`, `@wasm` → `src_wasm`.
 - Agent URL mặc định `http://localhost:7777` (`src/cfg/config.js`). Tool cần agent sẽ lỗi "agent not found" nếu daemon chưa chạy.
 
@@ -80,22 +80,19 @@ Script lần lượt build:
 1. **IronRDP** → `src_wasm/pkg/rdp/` (wasm-pack `--target web`)
 2. **UltraViewer** → `src_wasm/pkg/ultraviewer/` (wasm-pack `--target web`, không cần external repo)
 3. **.NET Wrapper** → `src_wasm/pkg/dotnet/` (dotnet publish browser-wasm, copy `_framework`)
-4. **PhotoCraft** → `src_wasm/pkg/photocraft/` (trunk build external_repo)
 
 Trong mỗi `build.sh`, source được lấy từ `src_wasm/<tên>/external_repo/` (clone on-demand bởi `scripts/fetch/fetch_wasm_sources.sh`, gitignored) và được `scripts/utils/git_pull_if_repo.sh` cập nhật **về nhánh mặc định** rồi `git pull origin` trước khi build. Sau khi build wasm, **bắt buộc chạy lại `npm run build`** vì viteStaticCopy lấy từ `src_wasm/pkg/`.
 
-> **Nén wasm (các craft tool):** wasm luôn được nén gzip thành `_bg.wasm.gz`; phía app giải nén bằng `DecompressionStream` trước khi gọi `init()`, còn `index.html` (trang chạy độc lập để debug) được patch cùng logic đó. Lý do: Cloudflare Pages/Workers chặn file > 25 MiB/file (PhotoCraft gốc ~27 MB), và nén giúp tải nhanh hơn nhiều. Logic này **dùng chung** ở `scripts/utils/wasm_dist_common.sh` + `scripts/utils/patch_wasm_dist.go` — đừng copy vào từng `build.sh` và đừng xoá bước nén.
-
 ### Lấy wasm từ bản release (không cần toolchain)
 
-`src_wasm/pkg/` là gitignored nên clone mới không có. Nếu **không muốn cài** Rust/wasm-pack/.NET/trunk (rất nặng), có thể lấy lại wasm đã build sẵn từ một bản daemon release — binary Go nhúng `dist/` qua `//go:embed all:dist`, đọc thẳng cấu trúc embed.FS ra là được:
+`src_wasm/pkg/` là gitignored nên clone mới không có. Nếu **không muốn cài** Rust/wasm-pack/.NET (rất nặng), có thể lấy lại wasm đã build sẵn từ một bản daemon release — binary Go nhúng `dist/` qua `//go:embed all:dist`, đọc thẳng cấu trúc embed.FS ra là được:
 
 ```bash
 ./scripts/utils/extract_wasm_from_binary.sh ./out/dev-tool-linux-22.0.4
 ./scripts/utils/extract_wasm_from_binary.sh /path/to/dev-tool-linux-22.0.4.tar.gz
 ```
 
-Script tự suy ra version từ tên file, giải nén archive nếu cần, rồi ghi ra `src_wasm/pkg/<rdp|ultraviewer|dotnet|cimbar|photocraft>/` — **khớp 100%** với bản release đó. Sau đó chạy `npm run build` như bình thường.
+Script tự suy ra version từ tên file, giải nén archive nếu cần, rồi ghi ra `src_wasm/pkg/<rdp|ultraviewer|dotnet|cimbar>/` — **khớp 100%** với bản release đó. Sau đó chạy `npm run build` như bình thường.
 
 Công cụ nền tảng là `scripts/utils/extract_go_embed.go` — viết bằng Go standard library (`debug/elf`/`debug/macho`/`debug/pe`, `archive/tar`/`archive/zip`) nên chạy được trên **macOS, Linux và Windows** (Git Bash/WSL) mà không cần `readelf`, `tar`, `unzip` hay Python; chỉ cần Go (backend đã bắt buộc có). Dùng được với mọi prefix, ví dụ trích cả frontend:
 
@@ -122,7 +119,7 @@ Trên Windows không có `sh`, chạy thẳng Go: `go run scripts/utils/extract_
 
 Frontend được host ở project Cloudflare Pages **`devtools`** (cấu hình: `wrangler.jsonc`, output `dist/`).
 
-> **KHÔNG bật Git integration cho Cloudflare Pages.** `src_wasm/pkg/` là gitignored nên Pages checkout code sẽ không có wasm → bản deploy hỏng Remote Desktop, .NET Wrapper và 4 tool Craft. Phải build ở máy local rồi đẩy `dist/`.
+> **KHÔNG bật Git integration cho Cloudflare Pages.** `src_wasm/pkg/` là gitignored nên Pages checkout code sẽ không có wasm → bản deploy hỏng Remote Desktop, .NET Wrapper, UltraViewer và Cimbar. Phải build ở máy local rồi đẩy `dist/`.
 
 ```bash
 npx wrangler login                              # 1 lần

@@ -3,7 +3,7 @@
 // Vì sao cần: wasm-bindgen sinh thêm thư mục `snippets/<crate>-<hash>/` và file
 // glue (ES module) import thẳng đường dẫn tương đối tới đó:
 //
-//	import { egui_text_agent_activate } from './snippets/eframe-<hash>/inline0.js';
+//	import { example } from './snippets/<crate>-<hash>/inline0.js';
 //
 // Nếu `viteStaticCopy` làm phẳng thư mục (glob `*`) thì file snippet không được
 // copy vào `dist/`. Lúc chạy, Cloudflare Pages trả `index.html` (text/html) cho
@@ -23,7 +23,6 @@
 package main
 
 import (
-	"encoding/json"
 	"fmt"
 	"os"
 	"path/filepath"
@@ -76,47 +75,6 @@ func checkImports(gluePath string, problems *[]string) {
 	}
 }
 
-// checkCraftApp kiểm tra app craft nạp qua manifest.json: glue + wasm + mọi
-// import của glue.
-func checkCraftApp(appDir string, problems *[]string) {
-	manifestPath := filepath.Join(appDir, "manifest.json")
-	data, err := os.ReadFile(manifestPath)
-	if err != nil {
-		*problems = append(*problems, fmt.Sprintf("%s: không đọc được manifest (%v)", manifestPath, err))
-		return
-	}
-
-	var manifest struct {
-		Glue string `json:"glue"`
-		Wasm string `json:"wasm"`
-	}
-	if err := json.Unmarshal(data, &manifest); err != nil {
-		*problems = append(*problems, fmt.Sprintf("%s: không đọc được manifest (%v)", manifestPath, err))
-		return
-	}
-
-	glue := filepath.Join(appDir, manifest.Glue)
-	wasm := filepath.Join(appDir, manifest.Wasm)
-	items := []struct{ label, value, path string }{
-		{"glue", manifest.Glue, glue},
-		{"wasm", manifest.Wasm, wasm},
-	}
-	for _, item := range items {
-		if item.value == "" {
-			*problems = append(*problems, fmt.Sprintf(
-				"%s: manifest thiếu khoá '%s'", manifestPath, item.label))
-			continue
-		}
-		if info, err := os.Stat(item.path); err != nil || info.IsDir() {
-			*problems = append(*problems, fmt.Sprintf(
-				"%s: %s %s không tồn tại", manifestPath, item.label, filepath.Base(item.path)))
-		}
-	}
-	if info, err := os.Stat(glue); err == nil && !info.IsDir() {
-		checkImports(glue, problems)
-	}
-}
-
 func main() {
 	if len(os.Args) != 2 {
 		fmt.Fprintln(os.Stderr, "usage: check_wasm_dist.go <dist-dir>")
@@ -162,8 +120,10 @@ func main() {
 			}
 			appDir := filepath.Join(root, app.Name())
 			appCount++
-			if _, err := os.Stat(filepath.Join(appDir, "manifest.json")); err == nil {
-				checkCraftApp(appDir, &problems)
+			jsFiles, _ := filepath.Glob(filepath.Join(appDir, "*.js"))
+			sort.Strings(jsFiles)
+			for _, js := range jsFiles {
+				checkImports(js, &problems)
 			}
 		}
 

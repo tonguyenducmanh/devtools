@@ -4,8 +4,8 @@
 # Vì sao cần?
 # ------------
 # `src_wasm/pkg/` là thư mục gitignored (~26 MB wasm đã build) nên clone mới
-# KHÔNG có. Muốn build lại wasm thì phải cài cả Rust + wasm-pack + .NET SDK +
-# trunk (nặng, chậm, tốn nhiều thời gian).
+# KHÔNG có. Muốn build lại wasm thì phải cài cả Rust + wasm-pack + .NET SDK
+# (nặng, chậm, tốn nhiều thời gian).
 #
 # Nhưng nếu đã có sẵn 1 bản daemon release (binary Go nhúng `dist/` qua
 # //go:embed all:dist), ta lấy lại ĐÚNG wasm đã build sẵn trong đó — không
@@ -25,7 +25,7 @@
 #   ./scripts/utils/extract_wasm_from_binary.sh ./out/dev-tool-linux-22.0.4.tar.gz
 #   ./scripts/utils/extract_wasm_from_binary.sh ./out/dev-tool-window-22.0.4.exe.zip 22.0.4
 #
-# Kết quả: src_wasm/pkg/<rdp|ultraviewer|dotnet|cimbar|photocraft>/...
+# Kết quả: src_wasm/pkg/<rdp|ultraviewer|dotnet|cimbar>/...
 # (đúng cấu trúc viteStaticCopy mong đợi khi copy sang
 #  dist/assets-wasm-<version>/<tên>/)
 #

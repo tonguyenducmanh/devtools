@@ -17,7 +17,7 @@ if [ "${TM_FETCH_ALL:-0}" = "1" ]; then
     ./scripts/fetch/fetch_all.sh
 fi
 
-# 1. Build WASM (IronRDP, UltraViewer, .NET Wrapper, PhotoCraft)
+# 1. Build WASM (IronRDP, UltraViewer, .NET Wrapper, Cimbar)
 # chmod 777 ./scripts/build/build_wasm.sh
 # ./scripts/build/build_wasm.sh
 

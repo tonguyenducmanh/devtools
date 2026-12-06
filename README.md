@@ -23,7 +23,7 @@ Dự án này cung cấp một bộ sưu tập các công cụ hữu ích dành 
 
 ### 1. Clone
 
-Dự án này **không dùng Git Submodules** và **không commit file wasm đã build**: thư mục `src_wasm/pkg/` (wasm build xong, ~58 MB) nằm trong `.gitignore` nên repo clone về rất nhẹ. Vì vậy Cloudflare Pages **không tự build được** — deploy được làm **thủ công** bằng [`scripts/deploy/deploy_cloudflare.sh`](scripts/deploy/deploy_cloudflare.sh) (build local rồi `wrangler pages deploy`). Source của các dự án ngoài (IronRDP, PhotoCraft) chỉ được clone **khi bạn muốn build lại wasm**:
+Dự án này **không dùng Git Submodules** và **không commit file wasm đã build**: thư mục `src_wasm/pkg/` (wasm build xong, ~58 MB) nằm trong `.gitignore` nên repo clone về rất nhẹ. Vì vậy Cloudflare Pages **không tự build được** — deploy được làm **thủ công** bằng [`scripts/deploy/deploy_cloudflare.sh`](scripts/deploy/deploy_cloudflare.sh) (build local rồi `wrangler pages deploy`). Source của dự án ngoài (IronRDP) chỉ được clone **khi bạn muốn build lại wasm**:
 
 ```bash
 git clone https://github.com/tonguyenducmanh/devtools.git
@@ -92,7 +92,6 @@ Thư mục dưới đây chứa nhiều công cụ được viết bằng các n
 - **IronRDP** (`src_wasm/iron_rdp`): client RDP (Rust) → `src_wasm/pkg/rdp/`
 - **UltraViewer** (`src_wasm/ultraviewer`): client UltraViewer (Rust) → `src_wasm/pkg/ultraviewer/` — xem [`src_wasm/ultraviewer/README.md`](src_wasm/ultraviewer/README.md)
 - **.NET Wrapper** (`src_wasm/dotnet_wrapper`): wrapper C# (.NET 10) → `src_wasm/pkg/dotnet/`
-- **PhotoCraft** (`src_wasm/photocraft`): trình chỉnh sửa ảnh (Rust, trunk) → `src_wasm/pkg/photocraft/`
 
 ### Ghi nhận nguồn
 
@@ -112,7 +111,7 @@ chmod 777 ./scripts/build/build_wasm.sh
 ./scripts/build/build_wasm.sh
 ```
 
-Script tự clone nguồn external repo (IronRDP, PhotoCraft) về `src_wasm/<tên>/external_repo/` nếu chưa có (không dùng git submodule) rồi build. Nếu chỉ muốn lấy nguồn mà chưa build, dùng lệnh fetch tổng hợp ở mục [Cài đặt](#cài-đặt):
+Script tự clone nguồn external repo (IronRDP) về `src_wasm/<tên>/external_repo/` nếu chưa có (không dùng git submodule) rồi build. Nếu chỉ muốn lấy nguồn mà chưa build, dùng lệnh fetch tổng hợp ở mục [Cài đặt](#cài-đặt):
 
 ```bash
 ./scripts/fetch/fetch_all.sh          # kèm npm/Go/DuckDB/cimbar
@@ -126,23 +125,6 @@ Script tự clone nguồn external repo (IronRDP, PhotoCraft) về `src_wasm/<t�
 > helper tự quay về nhánh mặc định rồi mới pull. Pull/checkout lỗi chỉ cảnh báo
 > rồi vẫn tiếp tục build.
 
-### Tool "craft" (PhotoCraft)
-
-Tool này ở sidebar chỉ làm đúng 1 việc: tải wasm về và load lên toàn màn hình (wasm app hoàn chỉnh, egui + WebGPU/WebGL2). `TMCraftApp.vue` **không** nạp `index.html` trong iframe mà render thẳng một `<canvas>`, rồi tự fetch `manifest.json` → giải nén wasm → `import()` glue → `init()`. Rust tra canvas bằng `getElementById` với id cố định nên `src/common/TMCraftCanvas.js` shim lại hàm này để trả đúng canvas của từng tab. File wasm luôn được `build.sh` nén gzip thành `_bg.wasm.gz` (vừa để dưới giới hạn **25 MiB/file của Cloudflare Pages**, vừa để tải nhanh hơn) và được giải nén ngay trong JS bằng `DecompressionStream` khi tải. Vì `src_wasm/pkg/` là gitignored, **phải build wasm trước** khi `npm run build` nếu muốn bản build có đủ PhotoCraft (thiếu thì `vite` chỉ cảnh báo và bỏ qua folder đó, tool sẽ không load được):
-
-```bash
-# Cách 1: build riêng một tool
-chmod +x ./src_wasm/photocraft/build.sh
-./src_wasm/photocraft/build.sh
-
-# Cách 2: build toàn bộ wasm (IronRDP + .NET + craft tool)
-chmod 777 ./scripts/build/build_wasm.sh
-./scripts/build/build_wasm.sh
-```
-
-Phần nén wasm + patch `index.html` là logic **dùng chung** cho các tool craft, nằm trong
-`scripts/utils/wasm_dist_common.sh` và `scripts/utils/patch_wasm_dist.go`.
-
 Chi tiết từng tool: [src_wasm/README.md](src_wasm/README.md).
 
 ## Deploy lên Cloudflare Pages (thủ công)
@@ -153,7 +135,7 @@ Frontend được host trên Cloudflare Pages dưới tên project **`devtools`*
 > ⚠️ **KHÔNG bật Git integration cho Cloudflare Pages.** Repo không chứa
 > `src_wasm/pkg/` (wasm đã build, ~58 MB — gitignored), nên Cloudflare chỉ
 > checkout code sẽ **không có wasm** và bản deploy sẽ hỏng Remote Desktop,
-> .NET Wrapper cùng tool Craft. Phải **build ở máy local rồi đẩy `dist/`**.
+> .NET Wrapper, UltraViewer và Cimbar. Phải **build ở máy local rồi đẩy `dist/`**.
 
 Đăng nhập Cloudflare (1 lần):
 

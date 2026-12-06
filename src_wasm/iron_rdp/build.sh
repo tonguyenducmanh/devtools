@@ -28,7 +28,7 @@ fi
 . "$PROJECT_ROOT/scripts/utils/git_pull_if_repo.sh"
 
 EXTERNAL_DIR="$SCRIPT_DIR/external_repo"
-# Xuất riêng vào pkg/rdp để tách khỏi dotnet/ và photocraft/ (không còn nằm lẫn
+# Xuất riêng vào pkg/rdp để tách khỏi dotnet/ (không còn nằm lẫn
 # ở gốc pkg). vite.config.js copy nguyên folder này sang assets-wasm-<version>/rdp.
 OUTPUT_DIR="$(dirname "$SCRIPT_DIR")/pkg/rdp"
 

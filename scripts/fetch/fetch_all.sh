@@ -8,7 +8,7 @@
 #
 # --fresh xoá:
 #   - node_modules/
-#   - src_wasm/iron_rdp/external_repo/ + src_wasm/photocraft/external_repo/
+#   - src_wasm/iron_rdp/external_repo/
 #   - TOÀN BỘ src_wasm/pkg/ (kể cả wasm đã build — muốn "clone mới hoàn toàn")
 #   - binary DuckDB CLI trong .../duckdb/cli/ (giữ lại .gitkeep)
 #   - *.duckdb_extension trong .../duckdb/extensions/ (giữ lại .gitkeep)
@@ -21,10 +21,10 @@
 #   # hoặc không có toolchain: ./scripts/utils/extract_wasm_from_binary.sh <binary release>
 #   npm run build   (hoặc ./build_all.sh)
 #
-# 6 bước (chỉ FETCH, KHÔNG build toolchain Rust/.NET/trunk):
+# 6 bước (chỉ FETCH, KHÔNG build toolchain Rust/.NET):
 #   1. npm ci theo package-lock.json (rơi về npm install nếu thiếu lock)
 #   2. go mod download cho 3 module: tm_config, tm_core_service, tm_app
-#   3. clone/cập nhật 2 repo nguồn wasm (IronRDP, PhotoCraft) về nhánh mặc định
+#   3. clone/cập nhật repo nguồn wasm IronRDP về nhánh mặc định
 #   4. DuckDB CLI v1.5.6 cho 5 platform (ghim version — lý do xem fetch_duckdb_cli.sh)
 #   5. DuckDB extension rusty_sheet v0.4.2 cho 5 platform
 #   6. cimbar wasm dựng sẵn v0.6.8 (verify checksum) -> src_wasm/pkg/cimbar/
@@ -53,7 +53,6 @@ done
 
 NODE_MODULES="$ROOT_DIR/node_modules"
 RDP_EXTERNAL="$ROOT_DIR/src_wasm/iron_rdp/external_repo"
-PHOTOCRAFT_EXTERNAL="$ROOT_DIR/src_wasm/photocraft/external_repo"
 WASM_PKG_DIR="$ROOT_DIR/src_wasm/pkg"
 CIMBAR_DIR="$WASM_PKG_DIR/cimbar"
 DUCKDB_CLI_DIR="$ROOT_DIR/src_backend/tm_core_service/internal/database/duckdb/cli"
@@ -66,8 +65,8 @@ section() {
 
 if [ "$FRESH" -eq 1 ]; then
     section "--fresh: xoá đồ cũ trước khi fetch lại"
-    echo "  node_modules/ + 2 external_repo/ + src_wasm/pkg/ (toàn bộ wasm đã build)"
-    rm -rf "$NODE_MODULES" "$RDP_EXTERNAL" "$PHOTOCRAFT_EXTERNAL" "$WASM_PKG_DIR"
+    echo "  node_modules/ + external_repo/ + src_wasm/pkg/ (toàn bộ wasm đã build)"
+    rm -rf "$NODE_MODULES" "$RDP_EXTERNAL" "$WASM_PKG_DIR"
     echo "  binary DuckDB CLI + extension (giữ .gitkeep)"
     rm -f "$DUCKDB_CLI_DIR"/duckdb-* "$DUCKDB_EXT_DIR"/*.duckdb_extension
     echo "  Giữ nguyên: Go module cache, dist/, out/, internal/web/dist/"
@@ -108,7 +107,7 @@ fi
 "$ROOT_DIR/scripts/fetch/fetch_wasm_sources.sh"
 # Riêng script này luôn cập nhật về nhánh mặc định, kể cả khi repo đã có sẵn.
 . "$ROOT_DIR/scripts/utils/git_pull_if_repo.sh"
-for dir in "$RDP_EXTERNAL" "$PHOTOCRAFT_EXTERNAL"; do
+for dir in "$RDP_EXTERNAL"; do
     if [ -d "$dir" ]; then
         tm_git_pull_if_repo "$dir"
     else
@@ -155,7 +154,6 @@ check_dir() {
 
 check_dir "$NODE_MODULES"
 check_dir "$RDP_EXTERNAL"
-check_dir "$PHOTOCRAFT_EXTERNAL"
 for plat in darwin-amd64 darwin-arm64 linux-amd64 linux-arm64; do
     check_file "$DUCKDB_CLI_DIR/duckdb-$plat"
 done

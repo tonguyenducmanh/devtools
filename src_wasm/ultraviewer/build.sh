@@ -7,7 +7,7 @@
 set -e
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-# Xuất riêng vào pkg/ultraviewer để tách khỏi dotnet/ rdp/ photocraft/
+# Xuất riêng vào pkg/ultraviewer để tách khỏi dotnet/ rdp/
 # (vite.config.js copy nguyên folder này sang assets-wasm-<version>/ultraviewer).
 OUTPUT_DIR="$(dirname "$SCRIPT_DIR")/pkg/ultraviewer"
 

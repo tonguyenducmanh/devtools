@@ -290,23 +290,6 @@ export const sidebarConfig = [
   },
   {
     type: "group",
-    groupKey: "image",
-    groupTitleKey: "i18nCommon.group.Image",
-    children: [
-      {
-        name: "TMPhotoCraft",
-        component: () => import("@/views/tools/Craft/TMPhotoCraft.vue"),
-        meta: {
-          titleKey: "i18nCommon.feature.PhotoCraft",
-          // App vẽ canvas → không padding, và có dữ liệu tạm chưa lưu → hỏi khi đóng
-          contentFlush: true,
-          confirmOnClose: true,
-        },
-      },
-    ],
-  },
-  {
-    type: "group",
     groupKey: "ai",
     groupTitleKey: "i18nCommon.group.ArtificialIntelligence",
     children: [
