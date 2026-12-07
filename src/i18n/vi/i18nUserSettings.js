@@ -18,7 +18,7 @@ export default {
       appFont: "Font chữ ứng dụng",
     },
     appFont: {
-      default: "Mặc định (monospace)",
+      default: "Mặc định (Be Vietnam Pro)",
       inter: "Inter",
       "segoe-ui": "Segoe UI",
       arial: "Arial",
