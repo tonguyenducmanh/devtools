@@ -331,7 +331,7 @@ export default {
           theme: me.monacoThemeName,
           fontSize: 16,
           fontFamily:
-            'ui-monospace, "Fira Code", Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace',
+            '"Meslo LG", ui-monospace, "Fira Code", Monaco, Consolas, "Liberation Mono", "Courier New", monospace',
           readOnly: me.effectiveReadOnly,
           automaticLayout: true,
           "semanticHighlighting.enabled": true,
@@ -708,7 +708,7 @@ export default {
       padding: 0 var(--padding);
       gap: var(--padding);
       font-size: var(--font-size-medium-rare);
-      font-family: "Consolas", "Monaco", monospace;
+      font-family: "Meslo LG", "Consolas", "Monaco", monospace;
       user-select: none;
       box-sizing: border-box;
       width: 100%;
@@ -745,7 +745,7 @@ export default {
       padding: 0 var(--padding);
       gap: var(--padding);
       font-size: var(--font-size-medium-rare);
-      font-family: "Consolas", "Monaco", monospace;
+      font-family: "Meslo LG", "Consolas", "Monaco", monospace;
       user-select: none;
       pointer-events: none;
       box-sizing: border-box;
@@ -813,7 +813,7 @@ export default {
     background-color: var(--bg-thirt-color);
     color: var(--text-primary-color);
     font-size: var(--font-size-medium);
-    font-family: "Consolas", "Monaco", "Courier New", monospace;
+    font-family: "Meslo LG", "Consolas", "Monaco", "Courier New", monospace;
     line-height: 1.5;
   }
 

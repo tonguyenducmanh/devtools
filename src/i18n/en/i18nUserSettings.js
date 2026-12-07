@@ -18,7 +18,7 @@ export default {
       appFont: "App font",
     },
     appFont: {
-      default: "Default (Be Vietnam Pro)",
+      default: "Meslo LG",
       inter: "Inter",
       "segoe-ui": "Segoe UI",
       arial: "Arial",

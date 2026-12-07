@@ -1,0 +1,10 @@
+Meslo LG
+========
+
+Nguồn: https://github.com/andreberg/Meslo-Font
+Tải về: Meslo-Font v1.2.1 — biến thể Meslo LG M (line gap medium).
+Tác giả: André Berg (customized từ Menlo / Bitstream Vera Sans Mono).
+Giấy phép: Apache License 2.0 — http://www.apache.org/licenses/LICENSE-2.0
+
+Các file .ttf trong thư mục này là file GỐC tải về, không subset, không chỉnh
+sửa (MesloLGM-Regular/Bold/Italic/BoldItalic.ttf).

@@ -302,9 +302,9 @@ export default {
 
 .tm-sidebar {
   position: relative;
-  width: 180px;
-  min-width: 180px;
-  max-width: 180px;
+  width: 190px;
+  min-width: 190px;
+  max-width: 190px;
   height: 100%;
   background-color: var(--bg-main-color);
   display: flex;

@@ -215,7 +215,7 @@ class TMEnum {
     georgia: 'Georgia, "Times New Roman", serif',
     times: '"Times New Roman", Times, serif',
     courier: '"Courier New", Courier, monospace',
-    monospace: "ui-monospace, Menlo, Monaco, Consolas, monospace",
+    monospace: '"Meslo LG", ui-monospace, Menlo, Monaco, Consolas, monospace',
   };
   /**
    * danh sách font chữ của app, dùng chung cho form thiết lập nên thêm font
