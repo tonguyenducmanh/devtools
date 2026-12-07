@@ -1,24 +1,50 @@
 <template>
   <!-- Trigger vô hình ở mép trái, fixed riêng không bị ảnh hưởng bởi transform -->
-  <div v-if="zenMode" class="tm-sidebar-zen-trigger" :class="zenTriggerClass"
-    @mouseenter="onZenMouseEnter" @mouseleave="onZenMouseLeave"></div>
-  <div class="tm-sidebar-container" :class="containerClass" v-click-outside="closeFlyout">
-    <div v-if="showSideBar || zenMode" class="tm-sidebar" :class="sidebarClass"
-      @mouseenter="onZenMouseEnter" @mouseleave="onZenMouseLeave">
+  <div
+    v-if="zenMode"
+    class="tm-sidebar-zen-trigger"
+    :class="zenTriggerClass"
+    @mouseenter="onZenMouseEnter"
+    @mouseleave="onZenMouseLeave"
+  ></div>
+  <div
+    class="tm-sidebar-container"
+    :class="containerClass"
+    v-click-outside="closeFlyout"
+  >
+    <div
+      v-if="showSideBar || zenMode"
+      class="tm-sidebar"
+      :class="sidebarClass"
+      @mouseenter="onZenMouseEnter"
+      @mouseleave="onZenMouseLeave"
+    >
       <div class="tm-tool-group">
         <template v-for="(item, index) in sidebarItems" :key="index">
           <!-- Group item: hover → flyout -->
-          <div v-if="item.type === 'group'" class="tm-sidebar-item" :class="{
-            'tm-sidebar-item--active': activeKeyFlyOut === item.groupKey,
-          }" @mouseenter="openFlyout(item.groupKey, $event)" @mouseleave="scheduleCloseFlyout()">
-            <div class="flex no-select tm-item-content" @click="onOpenGroup(item)">
+          <div
+            v-if="item.type === 'group'"
+            class="tm-sidebar-item"
+            :class="{
+              'tm-sidebar-item--active': activeKeyFlyOut === item.groupKey,
+            }"
+            @mouseenter="openFlyout(item.groupKey, $event)"
+            @mouseleave="scheduleCloseFlyout()"
+          >
+            <div
+              class="flex no-select tm-item-content"
+              @click="onOpenGroup(item)"
+            >
               <span>{{ $t(item.groupTitleKey) }}</span>
             </div>
           </div>
 
           <!-- Standalone route item: link + nút pin -->
           <div v-else class="tm-sidebar-item tm-sidebar-item--route">
-            <div class="no-select tm-item-content flex" @click="onOpenRouteTab(item.route)">
+            <div
+              class="no-select tm-item-content flex"
+              @click="onOpenRouteTab(item.route)"
+            >
               <span>{{ $t(item.route.meta.titleKey) }}</span>
             </div>
           </div>
@@ -26,17 +52,37 @@
       </div>
     </div>
 
-    <TMToggleArea v-if="!zenMode" :collapsed="!showSideBar" :edge="toggleEdge" :align="toggleAlign"
-      v-tooltip="showSideBar
-        ? $t('i18nCommon.sidebar.hide')
-        : $t('i18nCommon.sidebar.show')
-      " @toggle="toggleSidebar" />
+    <TMToggleArea
+      v-if="!zenMode"
+      :collapsed="!showSideBar"
+      :edge="toggleEdge"
+      :align="toggleAlign"
+      v-tooltip="
+        showSideBar
+          ? $t('i18nCommon.sidebar.hide')
+          : $t('i18nCommon.sidebar.show')
+      "
+      @toggle="toggleSidebar"
+    />
 
     <!-- Flyout: mở theo hướng còn chỗ (mặc định sang phải, tự lật nếu sát mép) -->
-    <TMFlyoutPanel :show="!!activeKeyFlyOut" :anchorElFlyout="anchorElFlyout" :placement="flyoutPlacement"
-      panelClass="tm-sidebar-group-flyout" @mouseenter="cancelCloseFlyOut" @mouseleave="scheduleCloseFlyout()">
-      <div v-for="row in sidebarFlyoutRows" :key="row.child.meta.titleKey" class="no-select tm-sidebar-flyout-row">
-        <div class="tm-sidebar-flyout-item" @click="onOpenGroupChildTab(row.item, row.child)">
+    <TMFlyoutPanel
+      :show="!!activeKeyFlyOut"
+      :anchorElFlyout="anchorElFlyout"
+      :placement="flyoutPlacement"
+      panelClass="tm-sidebar-group-flyout"
+      @mouseenter="cancelCloseFlyOut"
+      @mouseleave="scheduleCloseFlyout()"
+    >
+      <div
+        v-for="row in sidebarFlyoutRows"
+        :key="row.child.meta.titleKey"
+        class="no-select tm-sidebar-flyout-row"
+      >
+        <div
+          class="tm-sidebar-flyout-item"
+          @click="onOpenGroupChildTab(row.item, row.child)"
+        >
           {{ $t(row.child.meta.titleKey) }}
         </div>
       </div>
@@ -256,9 +302,9 @@ export default {
 
 .tm-sidebar {
   position: relative;
-  width: 210px;
-  min-width: 210px;
-  max-width: 210px;
+  width: 180px;
+  min-width: 180px;
+  max-width: 180px;
   height: 100%;
   background-color: var(--bg-main-color);
   display: flex;
