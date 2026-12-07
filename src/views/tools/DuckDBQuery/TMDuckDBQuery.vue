@@ -1025,7 +1025,7 @@ export default {
           // Reset intellisense cache và nạp lại schema mới nhất (không hiển thị toast trung gian)
           await me.handleDeleteIntellisenseCache(me.currentSessionId, true);
           await me.handleLoadIntellisense(true);
-          me.$tmToast.success(me.$t("i18nCommon.duckDBQuery.dropFileSuccess"));
+          me.$tmToast.success(me.$t("i18nCommon.toastMessage.success"));
         } else {
           me.$tmToast.error(
             resp?.data?.message ||
@@ -1169,9 +1169,6 @@ export default {
         let resp = await me.agentAPI.dropAllFiles(me.currentSessionId);
         if (resp?.data?.success) {
           let data = resp.data.data || {};
-          let filesRemoved = data.files_removed || 0;
-          let dirsRemoved = data.dirs_removed || 0;
-          let bytesFreed = data.bytes_freed || 0;
           let failed = data.failed || 0;
 
           // Xoá loadedFiles (session hiện tại) và reset intellisense
@@ -1179,16 +1176,12 @@ export default {
           await me.handleDeleteIntellisenseCache(me.currentSessionId, true);
           await me.handleLoadIntellisense(true);
 
-          let msg = me.$t("i18nCommon.duckDBQuery.cleanJunkSuccess").format(
-            filesRemoved,
-            dirsRemoved,
-            me.formatBytes(bytesFreed),
-          );
           if (failed > 0) {
-            msg += " " + me.$t("i18nCommon.duckDBQuery.cleanJunkPartial").format(failed);
-            me.$tmToast.warning(msg);
+            me.$tmToast.warning(
+              me.$t("i18nCommon.duckDBQuery.cleanJunkPartial").format(failed),
+            );
           } else {
-            me.$tmToast.success(msg);
+            me.$tmToast.success(me.$t("i18nCommon.toastMessage.success"));
           }
         } else {
           me.$tmToast.error(
@@ -1198,17 +1191,6 @@ export default {
       } catch (err) {
         me.$tmToast.error(err?.message || me.$t("i18nCommon.duckDBQuery.cleanJunkError"));
       }
-    },
-
-    /**
-     * Format bytes to human readable string (KB, MB, GB)
-     */
-    formatBytes(bytes) {
-      if (bytes === 0) return "0 B";
-      const k = 1024;
-      const sizes = ["B", "KB", "MB", "GB", "TB"];
-      const i = Math.floor(Math.log(bytes) / Math.log(k));
-      return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + " " + sizes[i];
     },
 
     /**

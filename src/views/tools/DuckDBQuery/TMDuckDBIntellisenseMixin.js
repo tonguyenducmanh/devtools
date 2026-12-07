@@ -299,9 +299,7 @@ export default {
         }
 
         if (!silent) {
-          me.$tmToast.success(
-            me.$t("i18nCommon.duckDBQuery.deleteIntellisenseCacheSuccess"),
-          );
+          me.$tmToast.success(me.$t("i18nCommon.toastMessage.success"));
         }
         return true;
       } catch (error) {
