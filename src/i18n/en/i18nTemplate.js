@@ -1,5 +1,8 @@
 export default {
   i18nTemplate: {
+    template: "Template",
+    search_template: "Search template",
+    no_template_found: "No template found",
     apiTesting: {
       "1_SQLTablePaging": "Query table with paging",
       "2_DemoRequestPromode": "Call a single API",
@@ -36,10 +39,7 @@ export default {
       query_kill_process: "Find and Kill Process",
       query_function_refcursor: "Get Function Refcursor",
       select_template: "Select template",
-      search_template: "Search template",
-      no_template_found: "No template found",
       sql_code: "SQL Code",
-      template: "Template",
       query_delete_history_by_trigger: "Track Delete History",
       get_all_index_definition: "Get Table Indexes",
       kill_all_session: "Kill All Sessions",
@@ -65,9 +65,6 @@ export default {
       dashed_gradient_border: "Dashed gradient border",
       gradient_border: "Gradient border",
       gradient_button: "Gradient button",
-      search_template: "Search template",
-      no_template_found: "No template found",
-      template: "Template",
     },
   },
 };

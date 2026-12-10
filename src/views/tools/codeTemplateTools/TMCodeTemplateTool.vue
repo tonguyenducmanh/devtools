@@ -64,7 +64,7 @@
             <TMInput
               :noMargin="true"
               v-model="templateFilter"
-              :placeHolder="$t(tKey('search_template'))"
+              :placeHolder="$t('i18nTemplate.search_template')"
             />
           </div>
 
@@ -85,7 +85,7 @@
               </div>
             </div>
             <div v-if="filteredTemplates.length === 0" class="no-template">
-              {{ $t(tKey("no_template_found")) }}
+              {{ $t("i18nTemplate.no_template_found") }}
             </div>
           </div>
         </div>
@@ -150,7 +150,7 @@ export default {
       let options = [];
       options.push({
         value: this.$tmEnum.CodeTemplateSidebarOption.Template,
-        label: this.$t(this.tKey("template")),
+        label: this.$t("i18nTemplate.template"),
         icon: "tm-folder-icon",
       });
       options.push({
@@ -176,9 +176,7 @@ export default {
         : { width: `${size}%` };
     },
     selectedTemplate() {
-      return this.templates.find(
-        (t) => t.key === this.selectedTemplateKey,
-      );
+      return this.templates.find((t) => t.key === this.selectedTemplateKey);
     },
     filteredTemplates() {
       let me = this;
@@ -237,15 +235,15 @@ export default {
   data() {
     return {
       keyCacheLayout:
-        this.cacheLayoutKey || this.$tmEnum.cacheConfig.CodeTemplateConfigLayout,
+        this.cacheLayoutKey ||
+        this.$tmEnum.cacheConfig.CodeTemplateConfigLayout,
       templates: [],
       templateFilter: "",
       selectedTemplateKey: "",
       currentCode: "",
       currentConfigLayout: {
         isShowSidebar: true,
-        currentSidebarOption:
-          this.$tmEnum.CodeTemplateSidebarOption.Template,
+        currentSidebarOption: this.$tmEnum.CodeTemplateSidebarOption.Template,
         enableHighlight: true,
         wrapText: true,
         splitHorizontal: true,

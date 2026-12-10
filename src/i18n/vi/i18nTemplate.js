@@ -1,5 +1,8 @@
 export default {
   i18nTemplate: {
+    template: "Template",
+    search_template: "Tìm template",
+    no_template_found: "Không tìm thấy template",
     apiTesting: {
       "1_SQLTablePaging": "Query bảng với paging",
       "2_DemoRequestPromode": "Gọi 1 api đơn giản",
@@ -36,10 +39,7 @@ export default {
       query_kill_process: "Tìm và kill process",
       query_function_refcursor: "Chạy function refcursor",
       select_template: "Chọn template",
-      search_template: "Tìm template",
-      no_template_found: "Không tìm thấy template",
       sql_code: "Mã SQL",
-      template: "Template",
       query_delete_history_by_trigger: "Theo dõi lịch sử xóa",
       get_all_index_definition: "Xem danh sách index",
       kill_all_session: "Đóng toàn bộ session",
@@ -64,9 +64,6 @@ export default {
       dashed_gradient_border: "Viền nét đứt gradient",
       gradient_border: "Viền gradient",
       gradient_button: "Button gradient",
-      search_template: "Tìm template",
-      no_template_found: "Không tìm thấy template",
-      template: "Template",
     },
   },
 };
