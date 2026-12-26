@@ -1200,3 +1200,107 @@ fn switching_monitors_changes_the_visible_region() {
     assert!(session.set_monitor(9));
     assert_eq!(session.selected_monitor(), 0);
 }
+
+/// Phiên đã đi qua đăng ký → tra cứu (đang chờ máy đối tác chấp nhận).
+fn looked_up_session() -> (Session, Rc<RefCell<MockState>>, Rc<RefCell<Recorder>>) {
+    let state = Rc::new(RefCell::new(MockState::default()));
+    let recorder = Rc::new(RefCell::new(Recorder::default()));
+    let options = ConnectOptions {
+        partner_id: "123456789".into(),
+        password: "secret".into(),
+        device_identity: "A".repeat(32),
+        device_password: "12345678".into(),
+        ..Default::default()
+    };
+    let mut session = Session::new(
+        Box::new(MockRelay { state: state.clone() }),
+        Box::new(ObserverProxy { recorder: recorder.clone() }),
+        options,
+    )
+    .expect("tạo phiên thất bại");
+    session.start(0.0).expect("mở phiên thất bại");
+    pump(&mut session, &state);
+    push_data(&state, CHANNEL_COMMAND, &system_envelope(b"3:443:00111222333:203.0.113.7::0:ping-list:-1:17/10/2026:relay.example:opaque-token", false));
+    pump(&mut session, &state);
+    let correlation = lookup_correlation(&last_command_text(&state));
+    let reply = format!("8:1:192.0.2.9:unused:203.0.113.9:54000:5900:5901:TmFtZQ==:55100:unused:198.51.100.2:-1:123:relay.example:x:x:x:x:x:secret:direct-info:{correlation}");
+    push_data(&state, CHANNEL_COMMAND, &system_envelope(reply.as_bytes(), false));
+    pump(&mut session, &state);
+    (session, state, recorder)
+}
+
+fn connect_screen(session: &mut Session, state: &Rc<RefCell<MockState>>) {
+    push_data(state, CHANNEL_PEER, &peer_frame(&init_payload(8, 4)));
+    pump(session, state);
+    assert!(session.is_connected());
+}
+
+#[test]
+fn security_check_is_explained() {
+    let (_, state, _) = looked_up_session();
+    drop(state);
+    let state = Rc::new(RefCell::new(MockState::default()));
+    let recorder = Rc::new(RefCell::new(Recorder::default()));
+    let options = ConnectOptions {
+        partner_id: "123456789".into(),
+        password: "secret".into(),
+        device_identity: "A".repeat(32),
+        device_password: "12345678".into(),
+        ..Default::default()
+    };
+    let mut session = Session::new(
+        Box::new(MockRelay { state: state.clone() }),
+        Box::new(ObserverProxy { recorder: recorder.clone() }),
+        options,
+    )
+    .unwrap();
+    session.start(0.0).unwrap();
+    pump(&mut session, &state);
+    push_data(&state, CHANNEL_COMMAND, &system_envelope(b"60:abc:def", false));
+    pump(&mut session, &state);
+    assert!(recorder.borrow().closed[0].contains("security check"));
+}
+
+#[test]
+fn losing_the_command_channel_after_lookup_keeps_the_session() {
+    let (mut session, state, recorder) = looked_up_session();
+    connect_screen(&mut session, &state);
+    session.handle(SessionEvent::Closed { channel: CHANNEL_COMMAND, message: "gone".into() }, 2_000.0);
+    assert!(session.is_connected());
+    assert!(recorder.borrow().closed.is_empty());
+}
+
+#[test]
+fn approval_wait_is_sixty_seconds() {
+    let (mut session, _state, recorder) = looked_up_session();
+    session.tick(40_000.0);
+    assert!(recorder.borrow().closed.is_empty());
+    session.tick(62_000.0);
+    assert_eq!(recorder.borrow().closed.len(), 1);
+}
+
+#[test]
+fn silent_partner_is_refreshed_then_dropped() {
+    let (mut session, state, recorder) = looked_up_session();
+    connect_screen(&mut session, &state);
+    for second in (2..=45).map(|s| s as f64 * 1_000.0) {
+        session.tick(second);
+    }
+    assert!(recorder.borrow().status.iter().any(|s| s.contains("not responding")));
+    assert!(recorder.borrow().closed.is_empty());
+    for second in (46..=90).map(|s| s as f64 * 1_000.0) {
+        session.tick(second);
+    }
+    assert_eq!(recorder.borrow().closed.len(), 1);
+}
+
+#[test]
+fn damaged_frames_never_end_the_session() {
+    let (mut session, state, recorder) = looked_up_session();
+    for _ in 0..5 {
+        connect_screen(&mut session, &state);
+        push_data(&state, CHANNEL_PEER, &peer_frame(&encode_multipart(&[&[1u8][..], b"bad"])));
+        pump(&mut session, &state);
+    }
+    assert!(recorder.borrow().closed.is_empty());
+}

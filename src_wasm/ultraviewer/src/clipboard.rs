@@ -28,9 +28,12 @@ pub fn viewer_to_host(text: &str) -> Result<Outbound> {
     if utf16.is_empty() {
         return Ok(Outbound { payload: utf16le(LEGACY_PREFIX), format_flag: true });
     }
-    // Windows' command 5 IPC keeps only the first field.
+    // Lệnh 5 của Windows chỉ đọc trường đầu → văn bản chứa "|||" phải đi bằng
+    // lệnh 33 (giống MacViewer). Không có bộ nén zstd nên đóng khung "raw".
     if text.contains("|||") {
-        return Err("legacy clipboard text cannot contain |||".into());
+        let mut payload = format!("33|||{}|||", utf16.len()).into_bytes();
+        payload.extend(raw_zstd_frame(&utf16));
+        return Ok(Outbound { payload, format_flag: false });
     }
     let mut payload = utf16le(LEGACY_PREFIX);
     payload.extend(utf16);
@@ -137,6 +140,21 @@ fn decode_legacy_viewer_text(text: &str) -> Result<String> {
     Ok(content.into())
 }
 
+/// Frame zstd hợp lệ chỉ gồm các block không nén (mỗi block tối đa 128 KiB).
+fn raw_zstd_frame(data: &[u8]) -> Vec<u8> {
+    // Magic + descriptor (single segment, content size 4 byte).
+    let mut out = vec![0x28, 0xb5, 0x2f, 0xfd, 0xa0];
+    out.extend((data.len() as u32).to_le_bytes());
+    let mut blocks = data.chunks(128 * 1024).peekable();
+    while let Some(block) = blocks.next() {
+        let last = u32::from(blocks.peek().is_none());
+        let header = (block.len() as u32) << 3 | last;
+        out.extend(&header.to_le_bytes()[..3]);
+        out.extend(block);
+    }
+    out
+}
+
 fn encode_text(text: &str) -> Result<Vec<u8>> {
     if text.encode_utf16().count() > MAX_TEXT_BYTES / 2 {
         return Err("clipboard text too large".into());
@@ -203,8 +221,12 @@ mod tests {
         let v = viewer_to_host(&text).unwrap();
         assert!(v.format_flag && v.payload.starts_with(&[0x35, 0, 0x7c, 0]));
         assert_eq!(decode_viewer_to_host(&v.payload, true).unwrap(), text);
-        // Văn bản có "|||" bị từ chối ở hướng gửi.
-        assert!(viewer_to_host(&TEXT).is_err());
+        // Văn bản có "|||" đi bằng lệnh 33.
+        for text in [TEXT.to_string(), "a|||b".repeat(30_000)] {
+            let v = viewer_to_host(&text).unwrap();
+            assert!(!v.format_flag);
+            assert_eq!(decode_viewer_to_host(&v.payload, false).unwrap(), text);
+        }
         // Bản build này không nén được (chỉ làm viewer) nên không có phần host.
         assert!(host_to_viewer(&text).is_err());
     }
@@ -216,7 +238,6 @@ mod tests {
         assert_eq!(&v.payload[..8], [0x35, 0, 0x7c, 0, 0x7c, 0, 0x7c, 0]);
         assert_eq!(decode_viewer_to_host(&v.payload, true).unwrap(), "A🙂\r\n\t中");
         assert_eq!(decode_normalized_viewer_to_host("5|||A🙂\r\n\t中".as_bytes()).unwrap(), "A🙂\r\n\t中");
-        assert!(viewer_to_host("left|||right").is_err());
         assert_eq!(decode_normalized_viewer_to_host(b"5|||left|||right").unwrap(), "left|||right");
         let e = viewer_to_host("").unwrap();
         assert!(e.format_flag);

@@ -103,6 +103,7 @@
               @mousedown="onCanvasMousedown"
               @mouseup="onCanvasMouseup"
               @mouseleave="onCanvasMouseleave"
+              @blur="onCanvasMouseleave"
               @wheel.prevent="onCanvasWheel"
               @contextmenu.prevent="onCanvasContextmenu"
             ></canvas>
@@ -487,6 +488,12 @@ export default {
     },
   },
 
+  created() {
+    // Input đang chờ clipboard gửi xong (null = không chờ). Không khai báo
+    // trong data() để Vue không bọc proxy (cần so sánh đúng tham chiếu).
+    this.heldInput = null;
+  },
+
   async mounted() {
     // Nạp profile đã lưu: danh tính thiết bị, tên hiển thị, ID + mật khẩu
     // máy đối tác.
@@ -645,6 +652,8 @@ export default {
           // Lưu profile (ID + mật khẩu + tên + danh tính) để lần sau khỏi nhập.
           me.saveProfile();
           me.isDirectRoute = client.is_direct_route();
+          // Áp dụng tuỳ chọn đồng bộ clipboard đã lưu cho phiên mới.
+          client.set_clipboard_sharing(me.currentConfigLayout.clipboardSync);
           if (me.isDirectRoute) {
             me.addLog(
               me.$t("i18nCommon.ultraViewer.connectedDirect"),
@@ -1099,25 +1108,59 @@ export default {
       this.client.pointer_move(x, y);
     },
 
+    /**
+     * Gửi input tới máy đối tác. Đang chờ gửi clipboard để dán thì xếp hàng,
+     * tránh phím/chuột đến sau vượt lên trước lệnh dán (gây kẹt Ctrl).
+     */
+    sendInput(action) {
+      if (!this.client) return;
+      if (this.heldInput) {
+        this.heldInput.push(action);
+        return;
+      }
+      action(this.client);
+    },
+
+    isMacPlatform() {
+      return /Mac/i.test(navigator.platform);
+    },
+
+    /**
+     * Trạng thái phím bổ trợ theo thứ tự tham số của client.modifiers().
+     * Trên macOS thì Cmd được gửi thành Ctrl (không phải phím Windows).
+     */
+    readModifiers(e) {
+      const isMac = this.isMacPlatform();
+      return [
+        e.shiftKey,
+        e.ctrlKey || (isMac && e.metaKey),
+        e.altKey,
+        !isMac && e.metaKey,
+        e.getModifierState?.("CapsLock") ?? false,
+      ];
+    },
+
     onCanvasMousedown(e) {
       if (!this.client || !this.isConnected || !this.controlEnabled) return;
       e.preventDefault();
       this.$refs.uvCanvas?.focus();
       const { x, y } = this.toRemotePoint(e);
-      this.client.pointer_button(this.remapMouseButton(e.button), true, x, y);
+      const button = this.remapMouseButton(e.button);
+      this.sendInput((client) => client.pointer_button(button, true, x, y));
     },
 
     onCanvasMouseup(e) {
       if (!this.client || !this.isConnected || !this.controlEnabled) return;
       e.preventDefault();
       const { x, y } = this.toRemotePoint(e);
-      this.client.pointer_button(this.remapMouseButton(e.button), false, x, y);
+      const button = this.remapMouseButton(e.button);
+      this.sendInput((client) => client.pointer_button(button, false, x, y));
     },
 
     onCanvasMouseleave() {
-      // Nhả toàn bộ phím khi rời khỏi vùng màn hình.
-      if (this.client && this.isConnected) {
-        this.client.release_input();
+      // Nhả toàn bộ phím khi rời khỏi vùng màn hình hoặc mất focus.
+      if (this.isConnected) {
+        this.sendInput((client) => client.release_input());
       }
     },
 
@@ -1126,7 +1169,7 @@ export default {
       e.preventDefault();
       // 1 bước lăn chuột = 120 đơn vị, giống cách UltraViewer quy đổi.
       const lines = -e.deltaY / 120;
-      this.client.wheel(lines);
+      this.sendInput((client) => client.wheel(lines));
     },
 
     onCanvasKeydown(e) {
@@ -1134,54 +1177,84 @@ export default {
       e.preventDefault();
       e.stopPropagation();
 
-      // Ctrl+V / Cmd+V: đồng bộ clipboard sang máy đối tác trước khi gõ.
-      if ((e.ctrlKey || e.metaKey) && e.code === "KeyV") {
-        this.syncClipboardToRemoteAndPaste();
+      const code = e.code;
+      const text = e.key?.length === 1 ? e.key : null;
+      const modifiers = this.readModifiers(e);
+
+      // Ctrl+V / Cmd+V khi bật đồng bộ: gửi clipboard xong mới gửi phím V.
+      if (
+        code === "KeyV" &&
+        (e.ctrlKey || e.metaKey) &&
+        this.currentConfigLayout.clipboardSync &&
+        !this.heldInput
+      ) {
+        this.pasteWithClipboard((client) => {
+          // Ctrl phải được nhấn trước V.
+          client.modifiers(...modifiers);
+          client.key("KeyV", true, null);
+          client.key("KeyV", false, null);
+        });
         return;
       }
-      this.client.key(e.code, true, e.key?.length === 1 ? e.key : null);
-      this.sendModifiers(e);
+
+      // macOS không bắn keyup cho phím bấm kèm Cmd → nhả ngay.
+      const releaseNow =
+        this.isMacPlatform() && e.metaKey && !code.startsWith("Meta");
+      this.sendInput((client) => {
+        client.key(code, true, text);
+        client.modifiers(...modifiers);
+        if (releaseNow) client.key(code, false, null);
+      });
     },
 
     onCanvasKeyup(e) {
       if (!this.client || !this.isConnected || !this.controlEnabled) return;
       e.preventDefault();
       e.stopPropagation();
-      this.client.key(e.code, false, null);
-      this.sendModifiers(e);
+      const code = e.code;
+      const modifiers = this.readModifiers(e);
+      this.sendInput((client) => {
+        client.key(code, false, null);
+        client.modifiers(...modifiers);
+      });
     },
 
     onCanvasContextmenu(e) {
       e.preventDefault();
     },
 
-    sendModifiers(e) {
-      this.client?.modifiers(
-        e.shiftKey,
-        e.ctrlKey,
-        e.altKey,
-        e.metaKey,
-        e.getModifierState?.("CapsLock") ?? false,
-      );
-    },
-
-    async syncClipboardToRemoteAndPaste() {
+    /**
+     * Đọc clipboard máy này, gửi sang máy đối tác rồi mới thực hiện lệnh dán
+     * và các input đến trong lúc chờ. Chờ tối đa 1 giây để không treo phím.
+     */
+    async pasteWithClipboard(paste) {
       let me = this;
+      const client = me.client;
+      const held = [paste];
+      me.heldInput = held;
+      let timer;
       try {
-        const text = await navigator.clipboard.readText();
-        if (text && me.client) {
-          me.client.send_clipboard(text);
+        const text = await Promise.race([
+          navigator.clipboard.readText(),
+          new Promise((_, reject) => {
+            timer = setTimeout(() => reject(new Error("timeout")), 1000);
+          }),
+        ]);
+        if (text && me.client === client) {
+          client.send_clipboard(text);
         }
       } catch (err) {
         me.addLog(
           `${me.$t("i18nCommon.ultraViewer.clipboardReadFailed")}: ${me.formatError(err)}`,
           "warn",
         );
-      }
-      // Vẫn gửi phím V để máy đối tác dán nội dung vừa đồng bộ.
-      if (me.client) {
-        me.client.key("KeyV", true, null);
-        me.client.key("KeyV", false, null);
+      } finally {
+        clearTimeout(timer);
+        me.heldInput = null;
+        // Phiên đã đổi/ngắt trong lúc chờ thì bỏ hàng đợi.
+        if (me.client === client) {
+          held.forEach((action) => action(client));
+        }
       }
     },
   },

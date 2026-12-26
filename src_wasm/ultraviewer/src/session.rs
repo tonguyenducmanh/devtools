@@ -37,6 +37,14 @@ pub const COMMAND_PORT: u16 = 443;
 pub const DEFAULT_RELAY_HOST: &str = "functions3.ultraviewer.net";
 /// Thời gian tối đa để đăng ký/tra cứu/nhận màn hình (giống `armDeadline`).
 pub const LOGIN_TIMEOUT_MS: f64 = 20_000.0;
+/// Login đầu tiên phải chờ người ngồi ở máy đối tác bấm chấp nhận.
+pub const APPROVAL_TIMEOUT_MS: f64 = 60_000.0;
+/// Khoảng cách tối thiểu giữa 2 lần xin lại màn hình do lỗi giải mã.
+pub const DAMAGE_REFRESH_INTERVAL_MS: f64 = 10_000.0;
+/// Máy đối tác im lặng quá lâu → thử làm mới; vẫn im thì kết thúc phiên
+/// (RelayStallWatchdog.swift).
+pub const STALL_SILENCE_MS: f64 = 30_000.0;
+pub const STALL_RECOVERY_MS: f64 = 30_000.0;
 /// Chu kỳ heartbeat (giống `sendHeartbeat`).
 pub const HEARTBEAT_MS: f64 = 10_000.0;
 /// Thời gian tối đa chờ máy đối tác kết nối thẳng vào listener LAN (15 giây,
@@ -131,6 +139,16 @@ enum PeerSource {
 
 /// Phiên xem màn hình.
 pub struct Session {
+    /// Thời điểm của event/tick gần nhất.
+    now: f64,
+    /// Kênh command đã đóng sau khi tra cứu xong (không ảnh hưởng phiên).
+    command_lost: bool,
+    last_damage_refresh: Option<f64>,
+    /// Theo dõi máy đối tác còn phản hồi hay không.
+    peer_activity: bool,
+    last_peer_activity: f64,
+    unanswered_pings: u32,
+    stall_deadline: Option<f64>,
     relay: Box<dyn Relay>,
     observer: Box<dyn SessionObserver>,
     options: ConnectOptions,
@@ -147,7 +165,6 @@ pub struct Session {
     view_only: bool,
     active: bool,
     accepted: bool,
-    refreshes: u32,
     encoder: input::Encoder,
     readers: HashMap<u8, FrameReader>,
     deadline: Option<f64>,
@@ -250,7 +267,6 @@ impl Session {
             view_only: false,
             active: false,
             accepted: false,
-            refreshes: 0,
             encoder: input::Encoder::new(false),
             readers: HashMap::new(),
             deadline: None,
@@ -268,6 +284,13 @@ impl Session {
             monitors: Vec::new(),
             monitor_index: 0,
             control_enabled: true,
+            now: 0.0,
+            command_lost: false,
+            last_damage_refresh: None,
+            peer_activity: false,
+            last_peer_activity: 0.0,
+            unanswered_pings: 0,
+            stall_deadline: None,
             pending_pointer: None,
             last_pointer_sent: 0.0,
             display_quality: DEFAULT_DISPLAY_QUALITY,
@@ -500,6 +523,7 @@ impl Session {
         if self.closed {
             return;
         }
+        self.now = now;
         match event {
             SessionEvent::Opened { channel } => self.on_opened(channel, now),
             SessionEvent::OpenFailed { channel, message } => {
@@ -517,6 +541,13 @@ impl Session {
                 if channel == CHANNEL_PEER && self.direct_route {
                     return;
                 }
+                // Sau khi tra cứu xong phiên chạy trên kênh relay/LAN, mất
+                // kênh command (ID server) không được làm đứt phiên.
+                if channel == CHANNEL_COMMAND && self.phase == Phase::Connecting {
+                    self.command_lost = true;
+                    self.relay.close(CHANNEL_COMMAND);
+                    return;
+                }
                 self.fail(&message);
             }
             SessionEvent::Data { channel, bytes } => self.on_data(channel, &bytes, now),
@@ -531,6 +562,11 @@ impl Session {
 
     /// Kiểm tra deadline + heartbeat (gọi định kỳ).
     pub fn tick(&mut self, now: f64) {
+        if self.closed {
+            return;
+        }
+        self.now = now;
+        self.check_stall(now);
         if self.closed {
             return;
         }
@@ -561,6 +597,43 @@ impl Session {
             self.next_heartbeat = now + HEARTBEAT_MS;
             self.send_heartbeat();
         }
+    }
+
+    /// Phát hiện máy đối tác bị treo dù kết nối vẫn mở. Chỉ tính là im lặng
+    /// khi đã gửi vài ping không được trả lời, để tab chạy nền (timer bị
+    /// trình duyệt bóp) không bị ngắt oan.
+    fn check_stall(&mut self, now: f64) {
+        if std::mem::take(&mut self.peer_activity) {
+            self.last_peer_activity = now;
+            self.unanswered_pings = 0;
+            self.stall_deadline = None;
+            return;
+        }
+        if let Some(deadline) = self.stall_deadline {
+            if now >= deadline {
+                self.fail("The partner computer stopped responding.");
+            }
+        } else if self.active && self.unanswered_pings >= 3 && now - self.last_peer_activity >= STALL_SILENCE_MS {
+            self.stall_deadline = Some(now + STALL_RECOVERY_MS);
+            self.observer.status("The remote screen is not responding. Refreshing…");
+            self.refresh_screen();
+        }
+    }
+
+    /// Đăng nhập lại để máy đối tác gửi toàn bộ màn hình.
+    fn refresh_screen(&mut self) {
+        self.active = false;
+        self.screen = None;
+        self.send_login(-1, true);
+    }
+
+    fn refresh_after_damage(&mut self) {
+        if self.last_damage_refresh.is_some_and(|t| self.now - t < DAMAGE_REFRESH_INTERVAL_MS) {
+            return;
+        }
+        self.last_damage_refresh = Some(self.now);
+        self.observer.status("Refreshing the remote screen…");
+        self.refresh_screen();
     }
 
     /// Ngắt phiên (báo cho máy đối tác trước khi đóng).
@@ -639,7 +712,7 @@ impl Session {
                 if !self.direct_login_sent {
                     self.send_login(0, false);
                 }
-                self.deadline = Some(now + LOGIN_TIMEOUT_MS);
+                self.deadline = Some(now + APPROVAL_TIMEOUT_MS);
             }
             _ => {}
         }
@@ -802,6 +875,11 @@ impl Session {
                 return;
             }
         };
+        // Lệnh 60: ID server yêu cầu kiểm tra bảo mật (captcha).
+        if self.phase == Phase::Registering && (payload == b"60" || payload.starts_with(b"60:")) {
+            self.fail("UltraViewer is asking for a security check, which this web viewer cannot show. Wait a while and try again.");
+            return;
+        }
         if self.phase == Phase::Registering && payload.starts_with(b"3:") {
             let reply = match messages::parse_registration_reply(&payload) {
                 Ok(r) => r,
@@ -886,7 +964,7 @@ impl Session {
         self.peer_ip = peer.public_ip;
         self.peer_port = peer.target_port;
         self.phase = Phase::Connecting;
-        self.deadline = Some(now + LOGIN_TIMEOUT_MS);
+        self.deadline = Some(now + APPROVAL_TIMEOUT_MS);
         self.observer.status("Connecting to the partner computer…");
         // Relay được giao trả về địa chỉ IP nhưng chứng thư TLS lại theo tên
         // miền (*.ultraviewer.net) — phải dùng hostname để kiểm tra chứng thư,
@@ -1007,6 +1085,7 @@ impl Session {
         if self.received_commands.len() < 256 {
             self.received_commands.push(command);
         }
+        self.peer_activity = true;
         let active = self.active;
         match command {
             0 => self.initialize(parts, source),
@@ -1164,7 +1243,10 @@ impl Session {
     fn frame(&mut self, parts: &[&[u8]]) {
         self.payload_bytes += parts.get(2).map(|p| p.len() as u64).unwrap_or(0);
         let applied = match self.screen.as_mut() {
-            Some(renderer) => renderer.apply(parts),
+            Some(renderer) => {
+                let skipped = renderer.skipped_atlases();
+                renderer.apply(parts).map(|()| renderer.skipped_atlases() != skipped)
+            }
             None => return,
         };
         self.frames_applied += 1;
@@ -1172,19 +1254,15 @@ impl Session {
         // không dồn frame cũ vào hàng đợi.
         self.send_peer(b"18");
         match applied {
-            Ok(()) => self.observer.frame(),
-            Err(e) => {
-                // Cache hỏng thì phải xin lại toàn bộ màn hình.
-                if self.refreshes >= 2 {
-                    self.fail(&format!("The remote screen could not be decoded: {e}"));
-                    return;
+            Ok(skipped) => {
+                self.observer.frame();
+                // Atlas bị bỏ qua để lại ô cũ → xin vẽ lại.
+                if skipped {
+                    self.refresh_after_damage();
                 }
-                self.refreshes += 1;
-                self.active = false;
-                self.screen = None;
-                self.observer.status("Refreshing the remote screen…");
-                self.send_login(-1, true);
             }
+            // Cache hỏng thì xin lại toàn bộ màn hình, tối đa 10 giây 1 lần.
+            Err(_) => self.refresh_after_damage(),
         }
     }
 
@@ -1285,12 +1363,13 @@ impl Session {
 
     fn send_heartbeat(&mut self) {
         self.heartbeat_ticks += 1;
+        self.unanswered_pings = self.unanswered_pings.saturating_add(1);
         // Keepalive của relay: system envelope "ping" (không mã hoá).
         // Tham khảo daemon: src_backend/tm_core_service/internal/service/bl_ultraviewer_relay.go
         // Heartbeat hiện được di chuyển sang Go để không phụ thuộc timer bị throttle của trình duyệt
         self.send_frame(CHANNEL_PEER, &relay_keepalive_envelope());
         self.send_peer(b"20");
-        if self.heartbeat_ticks % 6 == 0 {
+        if self.heartbeat_ticks % 6 == 0 && !self.command_lost {
             // frmMain.tmPingServer: ASCII "2" đã mã hoá, chu kỳ 60 giây.
             let ct = CommandCipher::server().encrypt(b"2");
             self.send_frame(CHANNEL_COMMAND, &system_envelope(&ct, true));
@@ -1500,6 +1579,9 @@ impl Session {
         if !self.active {
             return Err("The remote session is not connected.".into());
         }
+        if !self.clipboard_allowed {
+            return Err("Clipboard sharing is turned off.".into());
+        }
         let out = clipboard::viewer_to_host(text)?;
         self.send_peer_flagged(out.format_flag, &out.payload);
         Ok(())
@@ -1561,7 +1643,10 @@ fn static_code(code: &str) -> Option<&'static str> {
 
 fn lookup_status_text(status: i32) -> String {
     match status {
-        0 => "The partner ID is not online.".into(),
+        0 | 11 => "The partner computer is not running UltraViewer or is not connected to the internet.".into(),
+        3 => "UltraViewer does not recognise this partner ID.".into(),
+        5 => "The partner uses a newer UltraViewer version than this app supports.".into(),
+        8 | 10 => "UltraViewer refused the connection because of the partner's license.".into(),
         _ => format!("UltraViewer declined the partner lookup (code {status})."),
     }
 }
