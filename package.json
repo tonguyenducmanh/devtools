@@ -1,7 +1,7 @@
 {
   "name": "dev-tool",
   "productName": "dev-tool",
-  "version": "1.22474487139",
+  "version": "26.12.26",
   "description": "tool tomanh",
   "main": ".vite/build/main.js",
   "scripts": {
