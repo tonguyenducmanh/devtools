@@ -13,7 +13,13 @@
               v-tooltip="$t('i18nCommon.ultraViewer.screenshot')"
               class="flex toolbar-btn"
               :class="{ 'toolbar-btn-disabled': !isConnected }"
-              @click="takeScreenshot('uvCanvas', 'i18nCommon.ultraViewer.screenshotSaved', 'i18nCommon.ultraViewer.screenshotFailed')"
+              @click="
+                takeScreenshot(
+                  'uvCanvas',
+                  'i18nCommon.ultraViewer.screenshotSaved',
+                  'i18nCommon.ultraViewer.screenshotFailed',
+                )
+              "
             >
               <span class="tm-icon tm-camera-icon"></span>
             </div>
@@ -21,7 +27,14 @@
               v-tooltip="$t('i18nCommon.ultraViewer.copyFrame')"
               class="flex toolbar-btn"
               :class="{ 'toolbar-btn-disabled': !isConnected }"
-              @click="copyCurrentFrame('uvCanvas', 'i18nCommon.ultraViewer.copyFrame', 'i18nCommon.ultraViewer.frameCopied', 'i18nCommon.ultraViewer.copyFrameFailed')"
+              @click="
+                copyCurrentFrame(
+                  'uvCanvas',
+                  'i18nCommon.ultraViewer.copyFrame',
+                  'i18nCommon.ultraViewer.frameCopied',
+                  'i18nCommon.ultraViewer.copyFrameFailed',
+                )
+              "
             >
               <span class="tm-icon tm-copy-icon"></span>
             </div>
@@ -352,7 +365,7 @@ export default {
         isShowSidebar: true,
         currentSidebarOption: this.$tmEnum.RemoteDesktopSidebarOption.Help,
         showLog: false,
-        clipboardSync: false,
+        clipboardSync: true,
         // Cho phép dùng đường LAN trực tiếp khi 2 máy cùng mạng.
         allowDirect: false,
         // Hiển thị con trỏ máy tính (mượt, 60-144fps không trễ như IronRDP).
@@ -987,7 +1000,10 @@ export default {
         case "progress":
           if (entry) {
             entry.file.transferred = event.transferred;
-            if (entry.file.status === "offer" || entry.file.status === "waiting") {
+            if (
+              entry.file.status === "offer" ||
+              entry.file.status === "waiting"
+            ) {
               entry.file.status = "transferring";
             }
           }
