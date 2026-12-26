@@ -6,7 +6,7 @@
     'tm-button-icon': iconClass,
     'tm-button-small': isSmallButton,
   }" :disabled="readOnly" :style="borderRadiusStyle">
-    <span v-if="iconClass" class="tm-icon" :class="iconClass"></span>
+    <TMIcon v-if="iconClass" :icon="iconClass" />
     <span v-else>
       {{ label.capitalize() }}
     </span>

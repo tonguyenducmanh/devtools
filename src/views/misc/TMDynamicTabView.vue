@@ -46,16 +46,14 @@ support cùng 1 tính năng được phép hiển thị thành nhiều lần
             </span>
 
             <button class="flex tm-tab-quick-btn">
-              <span
-                class="tm-icon tm-dupplicate-icon"
+              <TMIcon
+                icon="tm-dupplicate-icon"
                 v-tooltip="$t('i18nCommon.tabManager.duplicateTab')"
-                @click.stop="duplicateTab(tab.id)"
-              ></span>
-              <span
-                class="tm-icon tm-close-icon"
+                @click.stop="duplicateTab(tab.id)" />
+              <TMIcon
+                icon="tm-close-icon"
                 v-tooltip="$t('i18nCommon.tabManager.closeTab')"
-                @click.stop="onCloseTab(tab.id)"
-              ></span>
+                @click.stop="onCloseTab(tab.id)" />
             </button>
           </div>
 
@@ -78,7 +76,7 @@ support cùng 1 tính năng được phép hiển thị thành nhiều lần
           @click="onExitTabMode"
           v-tooltip="$t('i18nCommon.tabManager.closeAllTabs')"
         >
-          <span class="tm-icon tm-close-icon"> </span>
+          <TMIcon icon="tm-close-icon" />
         </button>
       </div>
     </Transition>
@@ -103,7 +101,7 @@ support cùng 1 tính năng được phép hiển thị thành nhiều lần
           @click="pinZenToolbar"
           v-tooltip="$t('i18nCommon.remoteDesktop.pin')"
         >
-          <span class="tm-icon tm-pin-icon"></span>
+          <TMIcon icon="tm-pin-icon" />
         </div>
         <div
           v-else
@@ -111,7 +109,7 @@ support cùng 1 tính năng được phép hiển thị thành nhiều lần
           @click="unpinZenToolbar"
           v-tooltip="$t('i18nCommon.remoteDesktop.unpin')"
         >
-          <span class="tm-icon tm-unpin-icon"></span>
+          <TMIcon icon="tm-unpin-icon" />
         </div>
         <div
           class="flex toolbar-btn"
@@ -133,7 +131,7 @@ support cùng 1 tính năng được phép hiển thị thành nhiều lần
           @click="exitZenMode"
           v-tooltip="$t('i18nCommon.tmheader.exitZenMode')"
         >
-          <span class="tm-icon tm-center-icon"></span>
+          <TMIcon icon="tm-center-icon" />
         </div>
       </div>
 
@@ -967,7 +965,7 @@ export default {
     }
 
     .tm-icon {
-      background-color: var(--selected-item-text-color);
+      color: var(--selected-item-text-color);
     }
   }
 
@@ -1067,7 +1065,7 @@ export default {
     background-color 0.15s ease;
 
   .tm-icon {
-    background-color: var(--text-color);
+    color: var(--text-color);
   }
 }
 
@@ -1117,7 +1115,7 @@ export default {
     color 0.15s ease;
 
   .tm-icon {
-    background-color: var(--text-color);
+    color: var(--text-color);
   }
 
   &:hover {
@@ -1125,7 +1123,7 @@ export default {
     color: var(--selected-item-text-color);
 
     .tm-icon {
-      background-color: var(--selected-item-text-color);
+      color: var(--selected-item-text-color);
     }
   }
 }

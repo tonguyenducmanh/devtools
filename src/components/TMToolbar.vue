@@ -46,7 +46,7 @@
               @click.stop="toggleDropdown(item.key)"
               v-tooltip="resolveLabel(item)"
             >
-              <span v-if="item.icon" class="tm-icon" :class="item.icon"></span>
+              <TMIcon v-if="item.icon" :icon="item.icon" />
               <span v-if="item.text" class="tm-toolbar-btn-text">{{
                 item.text
               }}</span>
@@ -64,12 +64,10 @@
                 :class="{ 'tm-toolbar-dropdown-item-danger': opt.danger }"
                 @click="onDropdownItemClick(item, opt)"
               >
-                <span
+                <TMIcon
                   v-if="opt.icon"
-                  class="tm-icon"
-                  :class="opt.icon"
-                  style="margin-right: 6px"
-                ></span>
+                  :icon="opt.icon"
+                  style="margin-right: 6px" />
                 {{ opt.label }}
               </div>
             </div>
@@ -90,7 +88,7 @@
             @click="onItemClick(item)"
             v-tooltip="resolveLabel(item)"
           >
-            <span v-if="item.icon" class="tm-icon" :class="item.icon"></span>
+            <TMIcon v-if="item.icon" :icon="item.icon" />
             <span v-if="item.text" class="tm-toolbar-btn-text">{{
               item.text
             }}</span>

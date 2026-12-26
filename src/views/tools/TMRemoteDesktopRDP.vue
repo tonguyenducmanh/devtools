@@ -21,14 +21,14 @@
               :class="{ 'toolbar-btn-disabled': !isConnected, 'toolbar-btn-active': isConnected && !controlEnabled }"
               @click="toggleControl"
             >
-              <span class="tm-icon tm-command-code-icon"></span>
+              <TMIcon icon="tm-command-code-icon" />
             </div>
             <div
               v-tooltip="$t('i18nCommon.remoteDesktop.screenshot')"
               class="flex toolbar-btn"
               @click="takeScreenshot('rdpCanvas', 'i18nCommon.remoteDesktop.screenshotSaved', 'i18nCommon.remoteDesktop.screenshotFailed')"
             >
-              <span class="tm-icon tm-camera-icon"></span>
+              <TMIcon icon="tm-camera-icon" />
             </div>
             <div
               v-tooltip="$t('i18nCommon.remoteDesktop.copyFrame')"
@@ -36,7 +36,7 @@
               @click="copyCurrentFrame('rdpCanvas', 'i18nCommon.remoteDesktop.copyFrame', 'i18nCommon.remoteDesktop.frameCopied', 'i18nCommon.remoteDesktop.copyFrameFailed')"
               :class="{ 'toolbar-btn-disabled': !isConnected }"
             >
-              <span class="tm-icon tm-copy-icon"></span>
+              <TMIcon icon="tm-copy-icon" />
             </div>
             <div
               v-tooltip="$t('i18nCommon.remoteDesktop.ctrlAltDel')"
@@ -44,7 +44,7 @@
               @click="sendCtrlAltDel"
               :class="{ 'toolbar-btn-disabled': !isConnected }"
             >
-              <span class="tm-icon tm-command-code-icon"></span>
+              <TMIcon icon="tm-command-code-icon" />
             </div>
             <div
               v-tooltip="$t('i18nCommon.remoteDesktop.sendFilesToRemote')"
@@ -66,7 +66,7 @@
               @click="openReceiveFilesDialog"
               :class="{ 'toolbar-btn-disabled': !isConnected }"
             >
-              <span class="tm-icon tm-download-icon"></span>
+              <TMIcon icon="tm-download-icon" />
               <span v-if="incomingFiles.length > 0" class="tm-file-badge">{{
                 incomingFiles.length
               }}</span>
@@ -80,7 +80,7 @@
                 class="flex toolbar-btn"
                 @click="handleConnect"
               >
-                <span class="tm-icon tm-connect-icon"></span>
+                <TMIcon icon="tm-connect-icon" />
               </div>
               <div
                 v-else
@@ -88,7 +88,7 @@
                 class="flex toolbar-btn"
                 @click="handleDisconnect"
               >
-                <span class="tm-icon tm-disconnect-icon"></span>
+                <TMIcon icon="tm-disconnect-icon" />
               </div>
             </div>
           </template>

@@ -14,9 +14,7 @@
       <div class="tm-slide-item" :class="{ 'tm-slide-item-selected': isSelected(option) }"
         v-for="(option, index) in options" :key="index" :ref="(el) => setItemRef(el, index)"
         @click="changeSlideVal(option.value)">
-        <div v-if="showIcon" class="tm-icon" :class="{
-          [option.icon]: option.icon,
-        }" v-tooltip="option.label"></div>
+        <TMIcon tag="div" v-if="showIcon" :icon="option.icon" v-tooltip="option.label" />
         <span v-else>{{ option.label }}</span>
       </div>
     </div>
@@ -323,7 +321,7 @@ export default {
 }
 
 .tm-slide-item-selected .tm-icon {
-  background-color: var(--selected-item-text-color);
+  color: var(--selected-item-text-color);
 }
 
 .tm-slide-background {

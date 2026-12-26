@@ -20,7 +20,7 @@
           v-tooltip="getFileTooltip(file)"
           @click="downloadFile(idx)"
         >
-          <div class="tm-icon tm-download-icon"></div>
+          <TMIcon tag="div" icon="tm-download-icon" />
           <div class="flex-one tm-remote-files-info">
             <div class="text-nowrap">
               {{ file.path ? file.path + "\\" + file.name : file.name }}
@@ -48,7 +48,7 @@
             v-tooltip="$t('i18nCommon.remoteDesktop.removeFile')"
             @click.stop="removeFile(idx)"
           >
-            <div class="tm-icon tm-close-icon"></div>
+            <TMIcon tag="div" icon="tm-close-icon" />
           </button>
         </div>
       </div>

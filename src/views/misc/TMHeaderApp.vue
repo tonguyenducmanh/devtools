@@ -2,7 +2,7 @@
   <div class="flex tm-header-container" v-click-outside="closeFlyout">
     <div class="tm-app-name">
       <div class="tm-app-brand" @click="reloadAppFunc">
-        <div class="tm-logo tm-logo-tool-app"></div>
+        <div class="tm-logo" v-html="toolLogo"></div>
         <!-- Khi danh sách công cụ đang đặt ở header thì menu "Công cụ" nằm ngay
              cạnh logo, hiện thêm app name ("Tools") sẽ thành lặp ý -->
         <div v-if="!toolsInHeader" class="tm-app-title">
@@ -96,6 +96,8 @@ import TMTipsMixin from "@/mixins/TMTipsMixin.js";
 import { getSidebarItems } from "@/stores/TMToolConfigs.js";
 import { appState } from "@/stores/TMAppState.js";
 
+import toolLogo from "@/assets/logos/tool-app.svg?raw";
+
 export default {
   name: "TMHeaderApp",
   components: { TMFlyoutPanel },
@@ -122,6 +124,7 @@ export default {
   },
   data() {
     return {
+      toolLogo,
       logoItems: [],
       savedTheme: null,
       themeItems: this.$tmEnum.monacoThemeList,
@@ -422,7 +425,6 @@ export default {
     this.logoItems = [
       {
         key: "tool",
-        logoClass: "tm-logo-tool-app",
         label: window.__env?.appName ?? "Tools",
         action: () => this.openOtherApp(window.location.href),
       },

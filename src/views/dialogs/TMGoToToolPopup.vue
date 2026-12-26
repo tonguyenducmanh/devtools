@@ -2,7 +2,7 @@
   <TMPopup :visible="true" :showHeader="false" @close="handleClose">
     <div class="flex flex-col tm-search-modal" @click.stop>
       <div class="tm-search-input-container">
-        <div class="tm-icon tm-search-icon"></div>
+        <TMIcon tag="div" icon="tm-search-icon" />
         <input
           ref="searchInput"
           v-model="searchQuery"
@@ -12,7 +12,7 @@
           @keydown="handleKeydown"
         />
         <button class="tm-search-close" @click="handleClose">
-          <div class="tm-icon tm-close-icon"></div>
+          <TMIcon tag="div" icon="tm-close-icon" />
         </button>
       </div>
 

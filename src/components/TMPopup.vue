@@ -34,14 +34,12 @@
               "
               @click="toggleFullscreen"
             >
-              <div
-                class="tm-icon"
-                :class="
+              <TMIcon tag="div"
+                :icon="
                   isFullscreen
                     ? 'tm-exit-full-screen-icon'
                     : 'tm-full-screen-icon'
-                "
-              ></div>
+                " />
             </button>
             <button
               v-if="showCloseHeaderIcon"
@@ -49,7 +47,7 @@
               v-tooltip="$t('i18nCommon.popup.close')"
               @click="emitClose"
             >
-              <div class="tm-icon tm-close-icon"></div>
+              <TMIcon tag="div" icon="tm-close-icon" />
             </button>
           </div>
         </div>

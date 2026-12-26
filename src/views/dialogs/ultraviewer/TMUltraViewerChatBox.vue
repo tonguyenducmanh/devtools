@@ -17,7 +17,7 @@
         <div class="tm-chat-bubble" v-tooltip="entry.time">
           <template v-if="entry.file">
             <div class="tm-chat-file-name">
-              <span class="tm-icon tm-upload-icon"></span>
+              <TMIcon icon="tm-upload-icon" />
               <span class="tm-chat-text">{{ entry.file.name }}</span>
             </div>
             <div class="tm-chat-file-size">

@@ -12,12 +12,11 @@
             @keyup.enter="handleSelectFirst"
           />
         </div>
-        <div
-          class="tm-icon tm-close-icon tm-collection-picker-clear"
+        <TMIcon tag="div"
+          icon="tm-close-icon" class="tm-collection-picker-clear"
           v-if="searchQuery"
           v-tooltip="clearFilterLabel"
-          @click="clearSearch"
-        ></div>
+          @click="clearSearch" />
       </div>
 
       <!-- chưa có group nào khớp tìm kiếm -->

@@ -11,8 +11,8 @@
         <div class="tm-history-filter-input">
           <TMInput v-model="keyword.value" :placeHolder="$t('i18nCommon.history.filterPlaceholder')" :noMargin="true" />
         </div>
-        <div v-if="keywords.length > 1" class="tm-icon tm-close-icon" v-tooltip="$t('i18nCommon.apiTesting.delete')"
-          @click="removeKeyword(index)"></div>
+        <TMIcon tag="div" v-if="keywords.length > 1" icon="tm-close-icon" v-tooltip="$t('i18nCommon.apiTesting.delete')"
+          @click="removeKeyword(index)" />
       </div>
     </div>
 
@@ -26,8 +26,8 @@
                 item.textContent }}</span>
             </div>
 
-            <div class="tm-icon tm-close-icon" v-tooltip="$t('i18nCommon.apiTesting.delete')"
-              @click.stop.prevent="deleteHistoryItem(item.historyId)"></div>
+            <TMIcon tag="div" icon="tm-close-icon" v-tooltip="$t('i18nCommon.apiTesting.delete')"
+              @click.stop.prevent="deleteHistoryItem(item.historyId)" />
           </div>
         </template>
       </div>

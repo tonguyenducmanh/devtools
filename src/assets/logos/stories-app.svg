@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="20 0 20 20" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2" aria-hidden="true" focusable="false">
+    <g transform="matrix(1,0,0,1,19.875,-0)">
+        <g transform="matrix(0.011143,0,0,0.010571,5.804,5.077429)">
+            <path
+                d="M1274,-153L1274,1037C1274,1191.536 1154.97,1317 1008.359,1317L-210.359,1317C-356.97,1317 -476,1191.536 -476,1037L-476,-153C-476,-307.536 -356.97,-433 -210.359,-433L1008.359,-433C1154.97,-433 1274,-307.536 1274,-153Z" />
+        </g>
+        <g transform="matrix(0.007443,0,0,0.007061,-7.775407,5.656222)">
+            <text x="1697.828px" y="1347.237px"
+                style="font-family:'ArialRoundedMTBold', 'Arial Rounded MT Bold', sans-serif;font-size:2144.324px;fill:white;">S</text>
+        </g>
+    </g>
+</svg>

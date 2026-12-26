@@ -38,11 +38,10 @@
           }}</span>
           <!-- nút xoá cache gợi ý của database này (chỉ hiện khi hover) -->
           <span class="tm-clone-item-delete-btn">
-            <div
-              class="tm-icon tm-close-icon"
+            <TMIcon tag="div"
+              icon="tm-close-icon"
               v-tooltip="$t('i18nCommon.postgreSQLQuery.deleteIntellisenseCacheTooltip')"
-              @click.stop="deleteIntellisenseCache(conn)"
-            ></div>
+              @click.stop="deleteIntellisenseCache(conn)" />
           </span>
         </div>
       </div>

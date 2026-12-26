@@ -290,14 +290,13 @@
                     {{ group.sheets.length }}
                   </div>
                 </div>
-                <span
+                <TMIcon
                   :noMargin="true"
                   :isSmallButton="true"
                   :type="$tmEnum.buttonType.secondary"
-                  class="tm-icon tm-close-icon"
+                  icon="tm-close-icon"
                   v-tooltip="$t('i18nCommon.duckDBQuery.dropFile')"
-                  @click.stop="handleDropFile(group)"
-                />
+                  @click.stop="handleDropFile(group)" />
               </div>
 
               <!-- Các sheet/view trong file -->

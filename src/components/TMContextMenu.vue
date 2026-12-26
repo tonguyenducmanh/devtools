@@ -14,11 +14,9 @@
           class="tm-ctx-item"
           @click="handleClick(item)"
         >
-          <span
+          <TMIcon
             v-if="item.icon"
-            class="tm-ctx-icon tm-icon"
-            :class="item.icon"
-          />
+            :icon="item.icon" class="tm-ctx-icon" />
           {{ item.label }}
         </button>
       </div>
@@ -35,6 +33,8 @@
 </template>
 
 <script>
+// menu được mount bằng createApp riêng nên không dùng được component global
+import TMIcon from "@/components/TMIcon.vue";
 import { reactive, computed, ref, nextTick } from "vue";
 
 // Khoảng cách tối thiểu giữa mép menu và mép màn hình
@@ -50,6 +50,7 @@ export const contextMenuState = reactive({
 
 export default {
   name: "TMContextMenu",
+  components: { TMIcon },
 
   setup() {
     const menuRef = ref(null);

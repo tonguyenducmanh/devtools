@@ -21,7 +21,7 @@
                 )
               "
             >
-              <span class="tm-icon tm-camera-icon"></span>
+              <TMIcon icon="tm-camera-icon" />
             </div>
             <div
               v-tooltip="$t('i18nCommon.ultraViewer.copyFrame')"
@@ -36,7 +36,7 @@
                 )
               "
             >
-              <span class="tm-icon tm-copy-icon"></span>
+              <TMIcon icon="tm-copy-icon" />
             </div>
             <!-- Màn hình của máy đối tác: luôn hiện, chỉ chuyển được khi
                  máy đối tác có nhiều hơn 1 màn hình -->
@@ -46,7 +46,7 @@
               :class="{ 'toolbar-btn-disabled': monitorCount <= 1 }"
               @click="switchMonitor"
             >
-              <span class="tm-icon tm-monitor-icon"></span>
+              <TMIcon icon="tm-monitor-icon" />
             </div>
             <div
               v-tooltip="
@@ -58,7 +58,7 @@
               :class="{ 'toolbar-btn-disabled': !isConnected }"
               @click="toggleControl"
             >
-              <span class="tm-icon tm-command-code-icon"></span>
+              <TMIcon icon="tm-command-code-icon" />
             </div>
             <!-- Chat: mở popup nổi (không che màn hình) để vẫn xem/thao tác
                  màn hình từ xa được trong lúc chat. Ở chế độ fullscreen thì
@@ -69,7 +69,7 @@
               :class="{ 'toolbar-btn-active': isChatPopupOpen }"
               @click="toggleChatPopup"
             >
-              <span class="tm-icon tm-chat-icon"></span>
+              <TMIcon icon="tm-chat-icon" />
             </div>
           </template>
           <template #toolbar-right>
@@ -80,7 +80,7 @@
                 class="flex toolbar-btn"
                 @click="handleConnect"
               >
-                <span class="tm-icon tm-connect-icon"></span>
+                <TMIcon icon="tm-connect-icon" />
               </div>
               <div
                 v-else
@@ -88,7 +88,7 @@
                 class="flex toolbar-btn"
                 @click="handleDisconnect"
               >
-                <span class="tm-icon tm-disconnect-icon"></span>
+                <TMIcon icon="tm-disconnect-icon" />
               </div>
             </div>
           </template>

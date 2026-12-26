@@ -15,7 +15,7 @@
         v-tooltip="$t('i18nCommon.apiTesting.copyAIDocs')"
         @click="handleCopyContent"
       >
-        <div class="tm-icon tm-copy-icon"></div>
+        <TMIcon tag="div" icon="tm-copy-icon" />
       </button>
     </template>
     <div class="tm-preview-editor">

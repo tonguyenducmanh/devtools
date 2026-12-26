@@ -4,6 +4,7 @@ import App from "@/App.vue";
 import cache from "@/common/cache/TMCache.js";
 import tmEnum from "@/common/TMEnum.js";
 import tmUtility from "@/common/TMUtility.js";
+import TMIcon from "@/components/TMIcon.vue";
 import TMButton from "@/components/TMButton.vue";
 import TMTextEditor from "@/components/TMTextEditor.vue";
 import TMLoading from "@/components/TMLoading.vue";
@@ -43,6 +44,7 @@ import "@/common/plugin/TMMonacoEditor.js";
   currentApp.config.globalProperties.$tmEventBus = tmEventbus;
 
   // add 1 vài component global
+  currentApp.component("TMIcon", TMIcon);
   currentApp.component("TMButton", TMButton);
   currentApp.component("TMTextEditor", TMTextEditor);
   currentApp.component("TMLoading", TMLoading);

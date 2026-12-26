@@ -13,19 +13,19 @@
       @mousedown="onToolbarMouseDown"
     >
       <div v-tooltip="!isDragging ? $t('i18nCommon.tmfulltab.dragToolbar') : ''" class="flex toolbar-btn toolbar-drag-handle">
-        <span class="tm-icon tm-drag-icon"></span>
+        <TMIcon icon="tm-drag-icon" />
       </div>
       <template v-if="!hidePin">
         <template v-if="isToolbarPinned && !hasCustomPosition">
           <div v-tooltip="unpinTooltip || $t('i18nCommon.remoteDesktop.unpin')" class="flex toolbar-btn"
             @click.stop="unpinToolbar">
-            <span class="tm-icon tm-unpin-icon"></span>
+            <TMIcon icon="tm-unpin-icon" />
           </div>
         </template>
         <template v-else>
           <div v-tooltip="pinTooltip || $t('i18nCommon.remoteDesktop.pin')" class="flex toolbar-btn"
             @click.stop="pinToolbar">
-            <span class="tm-icon tm-pin-icon"></span>
+            <TMIcon icon="tm-pin-icon" />
           </div>
         </template>
       </template>
@@ -35,13 +35,13 @@
         <template v-if="modelValue">
           <div v-tooltip="exitFullScreenTooltip || $t('i18nCommon.remoteDesktop.closeFullTab')" class="flex toolbar-btn"
             @click.stop="toggleFullScreen">
-            <span class="tm-icon tm-exit-full-screen-icon"></span>
+            <TMIcon icon="tm-exit-full-screen-icon" />
           </div>
         </template>
         <template v-else>
           <div v-tooltip="fullScreenTooltip || $t('i18nCommon.remoteDesktop.fullTab')" class="flex toolbar-btn"
             @click.stop="toggleFullScreen">
-            <span class="tm-icon tm-full-screen-icon"></span>
+            <TMIcon icon="tm-full-screen-icon" />
           </div>
         </template>
         <slot name="toolbar-right"></slot>

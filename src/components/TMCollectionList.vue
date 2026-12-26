@@ -38,12 +38,11 @@
             @keyup.esc="clearFilter"
           />
         </div>
-        <div
-          class="tm-icon tm-close-icon tm-collection-filter-clear"
+        <TMIcon tag="div"
+          icon="tm-close-icon" class="tm-collection-filter-clear"
           v-if="searchInput"
           v-tooltip="clearFilterLabel"
-          @click="clearFilter"
-        ></div>
+          @click="clearFilter" />
       </div>
     </div>
 
@@ -100,11 +99,10 @@
           </div>
           <!-- nhóm ảo "Ungrouped" không được sửa/xoá, menu của nó chỉ có Thêm item -->
           <div class="flex tm-collection-edit-btn">
-            <div
-              class="tm-icon tm-menu-icon"
+            <TMIcon tag="div"
+              icon="tm-menu-icon"
               v-tooltip="actionsLabel"
-              @click.stop="openGroupMenu($event, group)"
-            ></div>
+              @click.stop="openGroupMenu($event, group)" />
           </div>
         </div>
 
@@ -124,11 +122,10 @@
               <div v-tooltip="getItemName(item)">{{ getItemName(item) }}</div>
             </span>
             <span class="tm-collection-item-edit-btn">
-              <div
-                class="tm-icon tm-menu-icon"
+              <TMIcon tag="div"
+                icon="tm-menu-icon"
                 v-tooltip="actionsLabel"
-                @click.stop="openItemMenu($event, item)"
-              ></div>
+                @click.stop="openItemMenu($event, item)" />
             </span>
           </div>
         </div>
