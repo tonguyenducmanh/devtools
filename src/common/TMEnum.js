@@ -139,28 +139,6 @@ class TMEnum {
     Setting: 2,
   };
   /**
-   * Hình nền của màn welcome. Trước đây gọi là loại loading nhưng TMLoading
-   * chỉ còn spinner, các ảnh này chuyển thành nền cho màn welcome
-   */
-  welcomeBackground = {
-    Normal: "normal",
-    Avatar: "avatar",
-  };
-  /**
-   * danh sách hình nền welcome, dùng chung cho cả form thiết lập và menu
-   * giao diện trên header nên thêm loại mới chỉ sửa ở đây
-   */
-  welcomeBackgroundList = [
-    {
-      labelKey: "i18nUserSettings.welcomeBackground.Normal",
-      value: "normal",
-    },
-    {
-      labelKey: "i18nUserSettings.welcomeBackground.Avatar",
-      value: "avatar",
-    },
-  ];
-  /**
    * Vị trí hiển thị danh sách công cụ: trên header, ở sidebar bên trái
    * hay bên phải
    */
@@ -171,7 +149,7 @@ class TMEnum {
   };
   /**
    * danh sách vị trí hiển thị danh sách công cụ, dùng chung cho cả form thiết
-   * lập và menu giao diện trên header nên thêm vị trí mới chỉ sửa ở đây
+   * lập và menu header nên thêm vị trí mới chỉ sửa ở đây
    */
   sideBarMenuPositionList = [
     {
@@ -268,29 +246,6 @@ class TMEnum {
     { label: "Synthwave84", value: "synthwave84" },
     { label: "Tokyo Night", value: "tokyo-night" },
     { label: "Dracula", value: "dracula" },
-  ];
-  // danh sách hiệu ứng nền
-  backgroundEffectList = [
-    {
-      labelKey: "i18nUserSettings.backgroundEffect.off",
-      value: "off",
-    },
-    {
-      labelKey: "i18nUserSettings.backgroundEffect.shuffle",
-      value: "shuffle",
-    },
-    {
-      labelKey: "i18nUserSettings.backgroundEffect.gridLines",
-      value: "gridLines",
-    },
-    {
-      labelKey: "i18nUserSettings.backgroundEffect.particleShape",
-      value: "particleShape",
-    },
-    {
-      labelKey: "i18nUserSettings.backgroundEffect.neonWave",
-      value: "neonWave",
-    },
   ];
   // danh sách hiệu ứng chuột
   cursorEffectList = [

@@ -94,10 +94,6 @@
           </template>
 
           <div class="rdp-canvas-container">
-            <TMDynamicBackgroundEffect
-              :class="{ 'tm-dynamic-effect-canvas': isHideEffectBackground }"
-            />
-
             <canvas
               ref="rdpCanvas"
               class="rdp-canvas"
@@ -251,7 +247,6 @@ import TMToolBase from "@/views/tools/base/TMToolBase.vue";
 import TMSubSidebar from "@/components/TMSubSidebar.vue";
 import TMRemoteDesktopRDPHelp from "@/views/helps/TMRemoteDesktopRDPHelp.vue";
 import TMServerRDPAPI from "@/common/api/request/AgentAPI/TMServerRDPAPI.js";
-import TMDynamicBackgroundEffect from "@/views/backgroundEffect/TMDynamicBackgroundEffect.vue";
 import TMFullTabWrapper from "@/components/TMFullTabWrapper.vue";
 import TMDialogUtil, { TMDialogEnum } from "@/common/TMDialogUtil.js";
 import TMCollectionList from "@/components/TMCollectionList.vue";
@@ -299,7 +294,6 @@ export default {
     TMSubSidebar,
     TMCollectionList,
     TMRemoteDesktopRDPHelp,
-    TMDynamicBackgroundEffect,
     TMFullTabWrapper,
   },
 
@@ -316,7 +310,6 @@ export default {
         lowBandwidthMode: false,
         sendBrowserTimezone: true,
       },
-      isHideEffectBackground: false,
       host: "",
       username: "",
       password: "",
@@ -795,7 +788,6 @@ export default {
         this.canvasWidth = ds.width;
         this.canvasHeight = ds.height;
         this.isConnected = true;
-        this.isHideEffectBackground = true;
         this.isConnecting = false;
 
         this.addLog(
@@ -1662,9 +1654,5 @@ export default {
   padding: 0 var(--padding);
   width: 100%;
   box-sizing: border-box;
-}
-
-.tm-dynamic-effect-canvas {
-  display: none;
 }
 </style>

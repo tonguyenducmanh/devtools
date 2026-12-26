@@ -128,7 +128,6 @@ export default {
       logoItems: [],
       savedTheme: null,
       themeItems: this.$tmEnum.monacoThemeList,
-      savedBackgroundEffect: null,
       savedCursorEffect: null,
       activeSubKey: null,
       subAnchorEl: null,
@@ -227,25 +226,11 @@ export default {
             onChildClick: (value) => this.applyTheme(value),
           },
           {
-            key: "backgroundEffect",
-            labelKey: "i18nCommon.tmheader.backgroundEffects",
-            tooltipKey: "i18nCommon.tmheader.backgroundEffectTooltip",
-            children: this.backgroundEffectItems,
-            onChildClick: (value) => this.applyBackgroundEffect(value),
-          },
-          {
             key: "cursorEffect",
             labelKey: "i18nCommon.tmheader.cursorEffects",
             tooltipKey: "i18nCommon.tmheader.cursorEffectTooltip",
             children: this.cursorEffectItems,
             onChildClick: (value) => this.applyCursorEffect(value),
-          },
-          {
-            key: "welcomeBackground",
-            labelKey: "i18nCommon.tmheader.welcomeBackgrounds",
-            tooltipKey: "i18nCommon.tmheader.welcomeBackgroundTooltip",
-            children: this.welcomeBackgroundItems,
-            onChildClick: (value) => this.applyWelcomeBackground(value),
           },
           {
             key: "sideBarMenuPosition",
@@ -372,20 +357,8 @@ export default {
         showAgreement: this.showAgreementPopup,
       };
     },
-    backgroundEffectItems() {
-      return this.$tmEnum.backgroundEffectList.map((item) => ({
-        label: this.$t(item.labelKey),
-        value: item.value,
-      }));
-    },
     cursorEffectItems() {
       return this.$tmEnum.cursorEffectList.map((item) => ({
-        label: this.$t(item.labelKey),
-        value: item.value,
-      }));
-    },
-    welcomeBackgroundItems() {
-      return this.$tmEnum.welcomeBackgroundList.map((item) => ({
         label: this.$t(item.labelKey),
         value: item.value,
       }));
@@ -438,8 +411,6 @@ export default {
   methods: {
     async loadCurrentTheme() {
       this.savedTheme = await this.$tmUtility.getUserSettings("theme");
-      this.savedBackgroundEffect =
-        (await this.$tmUtility.getUserSettings("backgroundEffect")) ?? "off";
       this.savedCursorEffect =
         (await this.$tmUtility.getUserSettings("cursorEffect")) ?? "off";
     },
@@ -475,30 +446,11 @@ export default {
       await this.$tmUtility.saveUserSettings("theme", themeName);
       this.closeFlyout();
     },
-    async applyBackgroundEffect(effectValue) {
-      this.savedBackgroundEffect = effectValue;
-      await this.$tmUtility.saveUserSettings("backgroundEffect", effectValue);
-      // Áp dụng tức thì cho mọi background effect đang mount
-      eventBus.emit(TMEnumEventBus.backgroundEffectChanged, effectValue);
-      this.closeFlyout();
-    },
     async applyCursorEffect(effectValue) {
       this.savedCursorEffect = effectValue;
       await this.$tmUtility.saveUserSettings("cursorEffect", effectValue);
       // Áp dụng tức thì cho hiệu ứng chuột đang mount
       eventBus.emit(TMEnumEventBus.cursorEffectChanged, effectValue);
-      this.closeFlyout();
-    },
-    /**
-     * Hình nền màn welcome: áp dụng tức thì cho màn welcome đang mở, không
-     * cần khởi động lại app
-     */
-    async applyWelcomeBackground(backgroundValue) {
-      await this.$tmUtility.saveUserSettings(
-        "welcomeBackground",
-        backgroundValue,
-      );
-      eventBus.emit(TMEnumEventBus.welcomeBackgroundChanged, backgroundValue);
       this.closeFlyout();
     },
     openSub(type, event) {

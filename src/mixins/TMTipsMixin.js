@@ -1,9 +1,6 @@
 /**
- * Logic chung cho danh sách tip hướng dẫn dùng app (i18nTip.list):
- * - màn welcome chỉ xoay từng tip để quảng bá, người dùng không có cách đọc hết,
- *   nên có thêm popup xem toàn bộ tip
- * - popup xem toàn bộ dùng ở cả màn welcome và menu trợ giúp trên header, vì
- *   màn welcome chỉ hiện khi chưa mở tab nào
+ * Logic chung cho danh sách tip hướng dẫn dùng app (i18nTip.list), dùng cho
+ * popup xem toàn bộ tip mở từ menu trợ giúp trên header
  */
 import TMDialogUtil, { TMDialogEnum } from "@/common/TMDialogUtil.js";
 

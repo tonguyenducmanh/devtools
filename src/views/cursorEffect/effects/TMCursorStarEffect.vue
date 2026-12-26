@@ -3,7 +3,7 @@
 </template>
 
 <script>
-import { getThemeEffectColors } from "@/views/backgroundEffect/helpers/TMThemeEffectColors.js";
+import { getThemeEffectColors } from "@/views/cursorEffect/helpers/TMThemeEffectColors.js";
 
 export default {
   name: "TMCursorStarEffect",

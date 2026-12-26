@@ -52,7 +52,6 @@
           </div>
           <!-- màn hình chờ nếu chưa có kết quả -->
           <div class="tm-pg-result-empty" v-else-if="!hasQueryResults">
-            <TMDynamicBackgroundEffect />
           </div>
           <!-- kết quả query (list danh sách bên trái + preview bên phải) -->
           <div v-else class="flex tm-pg-result-body">
@@ -81,7 +80,6 @@
               </div>
               <!-- hiển thị số dòng bị ảnh hưởng (INSERT/UPDATE/DELETE) -->
               <div v-if="activeQueryResult && !activeQueryResult.is_select" class="flex tm-pg-result-affected">
-                <TMDynamicBackgroundEffect />
                 <span class="tm-effected-text">
                   {{ $t("i18nCommon.postgreSQLQuery.rowsAffected") }}:
                   {{ activeQueryResult.rows_affected || 0 }}
@@ -187,7 +185,6 @@ import TMPostgreSQLIntellisenseMixin from "./TMPostgreSQLIntellisenseMixin.js";
 import { registerPgsqlFormatProvider } from "@/monarch/pgsql/pgsqlFormatProvider.js";
 import { TMShortcutActionEnum } from "@/common/TMShortcutAction.js";
 import TMDatabaseConnectionMixin from "@/mixins/TMDatabaseConnectionMixin.js";
-import TMDynamicBackgroundEffect from "@/views/backgroundEffect/TMDynamicBackgroundEffect.vue";
 import TMDotNetWasmMixin from "@/mixins/TMDotNetWasmMixin.js";
 import TMFlyoutPanel from "@/components/TMFlyoutPanel.vue";
 import { useFlyout } from "@/common/plugin/TMUseFlyout.js";
@@ -210,7 +207,6 @@ export default {
     TMCollectionList,
     TMPostgreSQLQueryHelp,
     TMHistorySidebar,
-    TMDynamicBackgroundEffect,
     TMFlyoutPanel,
   },
 

@@ -94,10 +94,6 @@
           </template>
 
           <div class="tm-uv-canvas-container">
-            <TMDynamicBackgroundEffect
-              :class="{ 'tm-uv-hide-effect': isHideEffectBackground }"
-            />
-
             <canvas
               ref="uvCanvas"
               class="tm-uv-canvas"
@@ -321,7 +317,6 @@ import { reactive } from "vue";
 import TMToolBase from "@/views/tools/base/TMToolBase.vue";
 import TMSubSidebar from "@/components/TMSubSidebar.vue";
 import TMRemoteDesktopUltraViewerHelp from "@/views/helps/TMRemoteDesktopUltraViewerHelp.vue";
-import TMDynamicBackgroundEffect from "@/views/backgroundEffect/TMDynamicBackgroundEffect.vue";
 import TMFullTabWrapper from "@/components/TMFullTabWrapper.vue";
 import TMButton from "@/components/TMButton.vue";
 import TMCheckbox from "@/components/TMCheckbox.vue";
@@ -350,7 +345,6 @@ export default {
   components: {
     TMSubSidebar,
     TMRemoteDesktopUltraViewerHelp,
-    TMDynamicBackgroundEffect,
     TMFullTabWrapper,
     TMButton,
     TMCheckbox,
@@ -371,7 +365,6 @@ export default {
         // Hiển thị con trỏ máy tính (mượt, 60-144fps không trễ như IronRDP).
         showLocalCursor: false,
       },
-      isHideEffectBackground: false,
       isFullTab: false,
       isConnected: false,
       isConnecting: false,
@@ -656,7 +649,6 @@ export default {
         client.on_connected((width, height) => {
           me.isConnected = true;
           me.isConnecting = false;
-          me.isHideEffectBackground = true;
           me.monitorCount = client.monitor_count();
           me.selectedMonitor = 0;
           me.canvasWidth = width;
@@ -710,7 +702,6 @@ export default {
         client.on_closed((message) => {
           me.isConnected = false;
           me.isConnecting = false;
-          me.isHideEffectBackground = false;
           me.isViewOnly = false;
           me.isDirectRoute = false;
           me.client = null;
@@ -776,7 +767,6 @@ export default {
       me.client = null;
       me.isConnected = false;
       me.isConnecting = false;
-      me.isHideEffectBackground = false;
       me.isViewOnly = false;
       me.chatState.isTyping = false;
       me.isDirectRoute = false;
@@ -1336,11 +1326,6 @@ export default {
   max-height: 100%;
   object-fit: contain;
   pointer-events: none;
-}
-
-/* Ẩn hiệu ứng nền động khi đã có màn hình từ xa */
-.tm-uv-hide-effect {
-  display: none;
 }
 
 /* Trạng thái đang bật của một nút trên thanh công cụ */

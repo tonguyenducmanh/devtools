@@ -11,12 +11,6 @@ export const TMEnumEventBus = {
   // Theme changed (preview or apply)
   themeChanged: "themeChanged",
 
-  // Background effect changed (apply)
-  backgroundEffectChanged: "backgroundEffectChanged",
-
   // Cursor effect changed (apply)
   cursorEffectChanged: "cursorEffectChanged",
-
-  // Welcome background changed (apply)
-  welcomeBackgroundChanged: "welcomeBackgroundChanged",
 };

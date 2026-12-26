@@ -107,12 +107,6 @@ export const TMCacheConfig = {
     ExpireTime: 0,
     Note: "cache cấu hình layout tool text manipulation",
   },
-  WelcomeLayout: {
-    KeyFormat: "WelcomeLayout",
-    CacheLevel: tmEnum.cacheType.local,
-    ExpireTime: 0,
-    Note: "cache cấu hình layout WelcomeLayout",
-  },
   TextCompressConfigLayout: {
     KeyFormat: "TextCompressConfigLayout",
     CacheLevel: tmEnum.cacheType.local,

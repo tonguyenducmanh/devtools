@@ -23,29 +23,11 @@
           />
         </div>
         <div class="flex user-setting-item">
-          <div>{{ $t("i18nUserSettings.settings.backgroundEffect") }}</div>
-          <TMComboBox
-            :width="200"
-            v-model="currentUserSetting.backgroundEffect"
-            :options="backgroundEffectOption"
-            :noMargin="true"
-          />
-        </div>
-        <div class="flex user-setting-item">
           <div>{{ $t("i18nUserSettings.settings.cursorEffect") }}</div>
           <TMComboBox
             :width="200"
             v-model="currentUserSetting.cursorEffect"
             :options="cursorEffectOption"
-            :noMargin="true"
-          />
-        </div>
-        <div class="flex user-setting-item">
-          <div>{{ $t("i18nUserSettings.settings.welcomeBackground") }}</div>
-          <TMComboBox
-            :width="200"
-            v-model="currentUserSetting.welcomeBackground"
-            :options="welcomeBackgroundOption"
             :noMargin="true"
           />
         </div>
@@ -124,18 +106,6 @@ export default {
     };
   },
   computed: {
-    welcomeBackgroundOption() {
-      return this.$tmEnum.welcomeBackgroundList.map((item) => ({
-        label: this.$t(item.labelKey),
-        value: item.value,
-      }));
-    },
-    backgroundEffectOption() {
-      return this.$tmEnum.backgroundEffectList.map((item) => ({
-        label: this.$t(item.labelKey),
-        value: item.value,
-      }));
-    },
     cursorEffectOption() {
       return this.$tmEnum.cursorEffectList.map((item) => ({
         label: this.$t(item.labelKey),

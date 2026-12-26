@@ -13,8 +13,6 @@ export default {
       sideBarMenuPosition: "Tool list position",
       cursorTrail: "Cursor trail effect",
       cursorEffect: "Cursor effect",
-      welcomeBackground: "Welcome screen background",
-      backgroundEffect: "Background effect",
       appFont: "App font",
     },
     appFont: {
@@ -33,17 +31,6 @@ export default {
       header: "Top bar",
       sidebar: "Left",
       right: "Right",
-    },
-    welcomeBackground: {
-      Normal: "No image",
-      Avatar: "Avatar",
-    },
-    backgroundEffect: {
-      off: "Off",
-      shuffle: "Rotate (Random)",
-      gridLines: "Grid Lines",
-      particleShape: "Particle Shape",
-      neonWave: "Neon Wave",
     },
     cursorEffect: {
       off: "Off",

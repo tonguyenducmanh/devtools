@@ -30,7 +30,7 @@ Frontend không nhúng "trái tim" logic nặng; những việc cần máy nội
 
 - `TMAgentAPI` — `getBaseUrl()` đọc `window.__tmAPI?.automation?.agentURL`; `heathCheck()` (GET `/`).
 - `TMServerTestingAPI` — test API (exec, parallel, import batch, file ops).
-- `TMServerMockAPI`, `TMServerPostgreSQLAPI`, `TMServerRDPAPI`, `TMServerAppDataMiner`, `TMTerminalAPI`.
+- `TMServerMockAPI`, `TMServerPostgreSQLAPI`, `TMServerRDPAPI`, `TMServerAppDataMiner`.
 
 ### Cầu nối global
 

@@ -15,7 +15,5 @@ export function getUserSettingDefault() {
     // danh sách công cụ hiển thị ở sidebar hay ở header
     sideBarMenuPosition: tmEnum.sideBarMenuPosition.Sidebar,
     cursorEffect: "off",
-    backgroundEffect: "off",
-    welcomeBackground: tmEnum.welcomeBackground.Normal,
   };
 }

@@ -13,8 +13,6 @@ export default {
       sideBarMenuPosition: "Vị trí hiển thị danh sách công cụ",
       cursorTrail: "Hiệu ứng đuôi chuột",
       cursorEffect: "Hiệu ứng chuột",
-      welcomeBackground: "Hình nền màn welcome",
-      backgroundEffect: "Hiệu ứng nền",
       appFont: "Font chữ ứng dụng",
     },
     appFont: {
@@ -33,17 +31,6 @@ export default {
       header: "Thanh trên cùng",
       sidebar: "Bên trái",
       right: "Bên phải",
-    },
-    welcomeBackground: {
-      Normal: "Không dùng ảnh",
-      Avatar: "Ảnh đại diện",
-    },
-    backgroundEffect: {
-      off: "Tắt",
-      shuffle: "Luân phiên (Ngẫu nhiên)",
-      gridLines: "Lưới",
-      particleShape: "Hạt chuyển động",
-      neonWave: "Sóng neon",
     },
     cursorEffect: {
       off: "Tắt",

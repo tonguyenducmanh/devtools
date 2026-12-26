@@ -59,7 +59,6 @@
 
           <!-- màn hình chờ: chưa có bảng nào để hiển thị -->
           <div v-else class="result-empty">
-            <TMDynamicBackgroundEffect />
             <span>{{ $t("i18nCommon.jsonToExcel.emptyTable") }}</span>
           </div>
         </div>
@@ -187,7 +186,6 @@ import TMSubSidebar from "@/components/TMSubSidebar.vue";
 import TMHistorySidebar from "@/components/TMHistorySidebar.vue";
 import TMToolBase from "@/views/tools/base/TMToolBase.vue";
 import TMJSONToExcelHelp from "@/views/helps/TMJSONToExcelHelp.vue";
-import TMDynamicBackgroundEffect from "@/views/backgroundEffect/TMDynamicBackgroundEffect.vue";
 import { writeExcelToClipboard } from "@/common/TMExcelClipboardUtil.js";
 
 export default {
@@ -197,7 +195,6 @@ export default {
     TMSubSidebar,
     TMHistorySidebar,
     TMJSONToExcelHelp,
-    TMDynamicBackgroundEffect,
   },
 
   computed: {

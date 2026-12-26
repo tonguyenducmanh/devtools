@@ -109,7 +109,6 @@
           </div>
           <!-- màn hình chờ nếu chưa có kết quả -->
           <div class="tm-pg-result-empty" v-else-if="!hasQueryResults">
-            <TMDynamicBackgroundEffect />
           </div>
           <!-- kết quả query (list danh sách bên trái + preview bên phải) -->
           <div v-else class="flex tm-pg-result-body">
@@ -167,7 +166,6 @@
                 v-if="activeQueryResult && !activeQueryResult.is_select"
                 class="flex tm-pg-result-affected"
               >
-                <TMDynamicBackgroundEffect />
                 <span class="tm-effected-text">
                   {{ $t("i18nCommon.duckDBQuery.rowsAffected") }}:
                   {{ activeQueryResult.rows_affected || 0 }}
@@ -353,7 +351,6 @@ import TMToolBase from "@/views/tools/base/TMToolBase.vue";
 import TMDuckDBQueryHelp from "@/views/helps/TMDuckDBQueryHelp.vue";
 import TMServerDuckDBAPI from "@/common/api/request/AgentAPI/TMServerDuckDBAPI.js";
 import TMHistorySidebar from "@/components/TMHistorySidebar.vue";
-import TMDynamicBackgroundEffect from "@/views/backgroundEffect/TMDynamicBackgroundEffect.vue";
 import TMFlyoutPanel from "@/components/TMFlyoutPanel.vue";
 import { useFlyout } from "@/common/plugin/TMUseFlyout.js";
 import TMDuckDBIntellisenseMixin from "./TMDuckDBIntellisenseMixin.js";
@@ -371,7 +368,6 @@ export default {
     TMSubSidebar,
     TMDuckDBQueryHelp,
     TMHistorySidebar,
-    TMDynamicBackgroundEffect,
     TMFlyoutPanel,
   },
 
