@@ -22,6 +22,12 @@ export default {
     PowerShellTemplate: {
       PullCodeFromRepo: "pull code multi repo",
     },
+    ubuntuTemplate: {
+      vmware_keep_host_keys: "Keep Super and Print Screen on host",
+    },
+    macOSTemplate: {
+      delete_empty_folders: "Recursively delete empty folders",
+    },
     gitTemplate: {
       reset_to_commit: "Rollback to a commit",
       undo_last_commit: "Undo last commit",

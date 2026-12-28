@@ -598,6 +598,19 @@ export default {
       let lines = [];
       lines.push("# Automation Script Reference");
       lines.push("");
+      lines.push("## Execution context");
+      lines.push("");
+      lines.push(
+        "- Your code is already wrapped inside an async function. Write `await` directly at the top level.",
+      );
+      lines.push(
+        "- Do NOT create a `main()` function or an async IIFE such as `(async () => { ... })()`.",
+      );
+      lines.push("- Use `return` to output the final result.");
+      lines.push(
+        "- The functions below are already available. Do not import or redeclare them.",
+      );
+      lines.push("");
       lines.push("Available functions:");
       lines.push("");
       API_ITEMS.forEach((item) => {

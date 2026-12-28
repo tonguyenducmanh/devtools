@@ -22,6 +22,12 @@ export default {
     PowerShellTemplate: {
       PullCodeFromRepo: "pull code từ nhiều repo",
     },
+    ubuntuTemplate: {
+      vmware_keep_host_keys: "Giữ phím Super, Print Screen cho máy thật",
+    },
+    macOSTemplate: {
+      delete_empty_folders: "Xóa đệ quy folder trống",
+    },
     gitTemplate: {
       reset_to_commit: "Rollback về 1 commit",
       undo_last_commit: "Undo commit gần nhất",

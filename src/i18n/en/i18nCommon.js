@@ -239,6 +239,8 @@ export default {
       CSharpTemplate: "C# template",
       JavaScriptTemplate: "JavaScript template",
       PowerShellTemplate: "PowerShell template",
+      UbuntuTemplate: "Ubuntu template",
+      MacOSTemplate: "macOS template",
       GitTemplate: "Git template",
       AutomationTemplate: "Automation template",
       SCSSTemplate: "SCSS template",

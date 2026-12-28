@@ -1,0 +1,258 @@
+diff --git a/src/i18n/en/i18nCommon.js b/src/i18n/en/i18nCommon.js
+index d56e7db..aede0c5 100644
+--- a/src/i18n/en/i18nCommon.js
++++ b/src/i18n/en/i18nCommon.js
+@@ -239,6 +239,8 @@ export default {
+       CSharpTemplate: "C# template",
+       JavaScriptTemplate: "JavaScript template",
+       PowerShellTemplate: "PowerShell template",
++      UbuntuTemplate: "Ubuntu template",
++      MacOSTemplate: "macOS template",
+       GitTemplate: "Git template",
+       AutomationTemplate: "Automation template",
+       SCSSTemplate: "SCSS template",
+diff --git a/src/i18n/en/i18nTemplate.js b/src/i18n/en/i18nTemplate.js
+index 79ee9bd..ced0d07 100644
+--- a/src/i18n/en/i18nTemplate.js
++++ b/src/i18n/en/i18nTemplate.js
+@@ -22,6 +22,12 @@ export default {
+     PowerShellTemplate: {
+       PullCodeFromRepo: "pull code multi repo",
+     },
++    ubuntuTemplate: {
++      vmware_keep_host_keys: "Keep Super and Print Screen on host",
++    },
++    macOSTemplate: {
++      delete_empty_folders: "Recursively delete empty folders",
++    },
+     gitTemplate: {
+       reset_to_commit: "Rollback to a commit",
+       undo_last_commit: "Undo last commit",
+diff --git a/src/i18n/vi/i18nCommon.js b/src/i18n/vi/i18nCommon.js
+index 61375b6..f97916a 100644
+--- a/src/i18n/vi/i18nCommon.js
++++ b/src/i18n/vi/i18nCommon.js
+@@ -240,6 +240,8 @@ export default {
+       CSharpTemplate: "Code mẫu C#",
+       JavaScriptTemplate: "Code mẫu JavaScript",
+       PowerShellTemplate: "Code mẫu PowerShell",
++      UbuntuTemplate: "Code mẫu Ubuntu",
++      MacOSTemplate: "Code mẫu macOS",
+       GitTemplate: "Code mẫu Git",
+       AutomationTemplate: "Code mẫu tự động hóa",
+       SCSSTemplate: "Code mẫu SCSS",
+diff --git a/src/i18n/vi/i18nTemplate.js b/src/i18n/vi/i18nTemplate.js
+index 99d920a..ea7a547 100644
+--- a/src/i18n/vi/i18nTemplate.js
++++ b/src/i18n/vi/i18nTemplate.js
+@@ -22,6 +22,12 @@ export default {
+     PowerShellTemplate: {
+       PullCodeFromRepo: "pull code từ nhiều repo",
+     },
++    ubuntuTemplate: {
++      vmware_keep_host_keys: "Giữ phím Super, Print Screen cho máy thật",
++    },
++    macOSTemplate: {
++      delete_empty_folders: "Xóa đệ quy folder trống",
++    },
+     gitTemplate: {
+       reset_to_commit: "Rollback về 1 commit",
+       undo_last_commit: "Undo commit gần nhất",
+diff --git a/src/stores/TMToolConfigs.js b/src/stores/TMToolConfigs.js
+index 6181325..f4f4cd1 100644
+--- a/src/stores/TMToolConfigs.js
++++ b/src/stores/TMToolConfigs.js
+@@ -274,6 +274,18 @@ export const sidebarConfig = [
+           import("@/views/tools/codeTemplateTools/TMCodeTemplatePowerShell.vue"),
+         meta: { titleKey: "i18nCommon.feature.PowerShellTemplate" },
+       },
++      {
++        name: "ubuntutemplate",
++        component: () =>
++          import("@/views/tools/codeTemplateTools/TMCodeTemplateUbuntu.vue"),
++        meta: { titleKey: "i18nCommon.feature.UbuntuTemplate" },
++      },
++      {
++        name: "macostemplate",
++        component: () =>
++          import("@/views/tools/codeTemplateTools/TMCodeTemplateMacOS.vue"),
++        meta: { titleKey: "i18nCommon.feature.MacOSTemplate" },
++      },
+       {
+         name: "gittemplate",
+         component: () =>
+diff --git a/src/templates/macos/delete_empty_folders.sh b/src/templates/macos/delete_empty_folders.sh
+new file mode 100644
+index 0000000..7800989
+--- /dev/null
++++ b/src/templates/macos/delete_empty_folders.sh
+@@ -0,0 +1,12 @@
++# Xóa đệ quy các folder trống bên trong TARGET (giữ lại chính TARGET).
++# Folder chỉ chứa .DS_Store cũng được coi là trống.
++# Cảnh báo: xóa thẳng, không qua Thùng rác.
++
++TARGET=""   # điền đường dẫn, ví dụ: "$HOME/Downloads/test"
++
++if [ -d "$TARGET" ]; then
++  find "$TARGET" -name .DS_Store -type f ! -path '*/.git/*' -delete
++  find "$TARGET" -mindepth 1 -type d -empty ! -path '*/.git/*' -print -delete
++else
++  echo "Hãy điền TARGET là một thư mục hợp lệ"
++fi
+diff --git a/src/templates/macos/templates.js b/src/templates/macos/templates.js
+new file mode 100644
+index 0000000..98b31d7
+--- /dev/null
++++ b/src/templates/macos/templates.js
+@@ -0,0 +1,15 @@
++// cấu hình import shell script từ file raw
++const codeModules = import.meta.glob("./*.sh", {
++  query: "?raw",
++  import: "default",
++  eager: true,
++});
++
++const templates = Object.entries(codeModules).map(([path, code]) => {
++  const key = path.split("/").pop().replace(".sh", "");
++  let labelKey = `i18nTemplate.macOSTemplate.${key}`;
++
++  return { key, labelKey, code };
++});
++
++export default templates;
+diff --git a/src/templates/ubuntu/templates.js b/src/templates/ubuntu/templates.js
+new file mode 100644
+index 0000000..ac6c64d
+--- /dev/null
++++ b/src/templates/ubuntu/templates.js
+@@ -0,0 +1,15 @@
++// cấu hình import shell script từ file raw
++const codeModules = import.meta.glob("./*.sh", {
++  query: "?raw",
++  import: "default",
++  eager: true,
++});
++
++const templates = Object.entries(codeModules).map(([path, code]) => {
++  const key = path.split("/").pop().replace(".sh", "");
++  let labelKey = `i18nTemplate.ubuntuTemplate.${key}`;
++
++  return { key, labelKey, code };
++});
++
++export default templates;
+diff --git a/src/templates/ubuntu/vmware_keep_host_keys.sh b/src/templates/ubuntu/vmware_keep_host_keys.sh
+new file mode 100644
+index 0000000..3a1b102
+--- /dev/null
++++ b/src/templates/ubuntu/vmware_keep_host_keys.sh
+@@ -0,0 +1,11 @@
++# Không cho VMware/Omnissa Horizon Client gửi phím Windows và Print Screen vào máy ảo,
++# để Ubuntu bên ngoài nhận được (phím Super, chụp màn hình).
++# 0x15b: Windows trái | 0x15c: Windows phải | 0x137: Print Screen
++# Lưu ý: ghi đè file view-keycombos-config nếu đã có.
++# Chạy xong thì thoát hẳn Horizon Client rồi mở lại.
++
++D=/etc/vmware
++[ -d /usr/lib/omnissa ] && D=/etc/omnissa
++
++sudo mkdir -p "$D"
++printf '0x15b\n0x15c\n0x137\n' | sudo tee "$D/view-keycombos-config"
+diff --git a/src/views/tools/APITesting/TMAutomation.vue b/src/views/tools/APITesting/TMAutomation.vue
+index 240ad3e..842cc37 100644
+--- a/src/views/tools/APITesting/TMAutomation.vue
++++ b/src/views/tools/APITesting/TMAutomation.vue
+@@ -598,6 +598,19 @@ export default {
+       let lines = [];
+       lines.push("# Automation Script Reference");
+       lines.push("");
++      lines.push("## Execution context");
++      lines.push("");
++      lines.push(
++        "- Your code is already wrapped inside an async function. Write `await` directly at the top level.",
++      );
++      lines.push(
++        "- Do NOT create a `main()` function or an async IIFE such as `(async () => { ... })()`.",
++      );
++      lines.push("- Use `return` to output the final result.");
++      lines.push(
++        "- The functions below are already available. Do not import or redeclare them.",
++      );
++      lines.push("");
+       lines.push("Available functions:");
+       lines.push("");
+       API_ITEMS.forEach((item) => {
+diff --git a/src/views/tools/codeTemplateTools/TMCodeTemplateMacOS.vue b/src/views/tools/codeTemplateTools/TMCodeTemplateMacOS.vue
+new file mode 100644
+index 0000000..ad4e236
+--- /dev/null
++++ b/src/views/tools/codeTemplateTools/TMCodeTemplateMacOS.vue
+@@ -0,0 +1,31 @@
++<template>
++  <TMCodeTemplateTool
++    :language="'shell'"
++    :templatesFull="getTemplate()"
++    :i18nNamespace="'i18nTemplate.macOSTemplate'"
++  ></TMCodeTemplateTool>
++</template>
++
++<script>
++import TMCodeTemplateTool from "@/views/tools/codeTemplateTools/TMCodeTemplateTool.vue";
++import TMToolBase from "@/views/tools/base/TMToolBase.vue";
++import templates from "@/templates/macos/templates.js";
++
++export default {
++  extends: TMToolBase,
++  name: "TMCodeTemplateMacOS",
++  components: { TMCodeTemplateTool },
++  created() {},
++  computed: {},
++  methods: {
++    getTemplate() {
++      return templates || [];
++    },
++  },
++  data() {
++    return {};
++  },
++};
++</script>
++
++<style scoped lang="scss"></style>
+diff --git a/src/views/tools/codeTemplateTools/TMCodeTemplateUbuntu.vue b/src/views/tools/codeTemplateTools/TMCodeTemplateUbuntu.vue
+new file mode 100644
+index 0000000..5ad2d58
+--- /dev/null
++++ b/src/views/tools/codeTemplateTools/TMCodeTemplateUbuntu.vue
+@@ -0,0 +1,31 @@
++<template>
++  <TMCodeTemplateTool
++    :language="'shell'"
++    :templatesFull="getTemplate()"
++    :i18nNamespace="'i18nTemplate.ubuntuTemplate'"
++  ></TMCodeTemplateTool>
++</template>
++
++<script>
++import TMCodeTemplateTool from "@/views/tools/codeTemplateTools/TMCodeTemplateTool.vue";
++import TMToolBase from "@/views/tools/base/TMToolBase.vue";
++import templates from "@/templates/ubuntu/templates.js";
++
++export default {
++  extends: TMToolBase,
++  name: "TMCodeTemplateUbuntu",
++  components: { TMCodeTemplateTool },
++  created() {},
++  computed: {},
++  methods: {
++    getTemplate() {
++      return templates || [];
++    },
++  },
++  data() {
++    return {};
++  },
++};
++</script>
++
++<style scoped lang="scss"></style>

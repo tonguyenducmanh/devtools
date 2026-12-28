@@ -275,6 +275,18 @@ export const sidebarConfig = [
         meta: { titleKey: "i18nCommon.feature.PowerShellTemplate" },
       },
       {
+        name: "ubuntutemplate",
+        component: () =>
+          import("@/views/tools/codeTemplateTools/TMCodeTemplateUbuntu.vue"),
+        meta: { titleKey: "i18nCommon.feature.UbuntuTemplate" },
+      },
+      {
+        name: "macostemplate",
+        component: () =>
+          import("@/views/tools/codeTemplateTools/TMCodeTemplateMacOS.vue"),
+        meta: { titleKey: "i18nCommon.feature.MacOSTemplate" },
+      },
+      {
         name: "gittemplate",
         component: () =>
           import("@/views/tools/codeTemplateTools/TMCodeTemplateGit.vue"),

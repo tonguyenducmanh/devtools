@@ -240,6 +240,8 @@ export default {
       CSharpTemplate: "Code mẫu C#",
       JavaScriptTemplate: "Code mẫu JavaScript",
       PowerShellTemplate: "Code mẫu PowerShell",
+      UbuntuTemplate: "Code mẫu Ubuntu",
+      MacOSTemplate: "Code mẫu macOS",
       GitTemplate: "Code mẫu Git",
       AutomationTemplate: "Code mẫu tự động hóa",
       SCSSTemplate: "Code mẫu SCSS",
