@@ -55,11 +55,15 @@
 
 <script>
 import toolLogo from "@/assets/logos/tool-app.svg?raw";
+import {
+  askCheeseStickBot,
+  loadCheeseStickBot,
+} from "@/common/chatbot/TMCheeseStickBot.js";
 
 /**
  * Thời gian "giả vờ suy nghĩ" trước khi trả lời (ms)
  */
-const REPLY_DELAY = 2000;
+const REPLY_DELAY = 600;
 /**
  * Tốc độ hiện dần từng chữ của câu trả lời (ms mỗi chữ)
  */
@@ -71,22 +75,17 @@ export default {
     return {
       toolLogo,
       question: "",
-      // câu hỏi: { local, text }, trả lời: { local, replyIndex, shownWords }
+      // câu hỏi: { local, text }, trả lời: { local, words, shownWords }
       messageList: [],
       pendingCount: 0,
-      lastReplyIndex: null,
-      // các câu chưa dùng tới, hết thì nạp lại để không lặp liên tục
-      remainingReplies: [],
     };
   },
   computed: {
     messages() {
-      // câu trả lời chỉ lưu vị trí để đổi ngôn ngữ thì nội dung đổi theo
-      let replies = this.$t("i18nCommon.welcomeScreen.replies");
       return this.messageList.map((message) => {
         if (message.local) return message;
-        let words = replies[message.replyIndex].split(" ");
-        return { local: false, text: words.slice(0, message.shownWords).join(" ") };
+        let words = message.words.slice(0, message.shownWords);
+        return { local: false, text: words.join(" ") };
       });
     },
   },
@@ -114,35 +113,26 @@ export default {
       this.pendingCount++;
       this.isPinnedToBottom = true;
       this.$refs.input.focus();
-      this.timers.push(setTimeout(this.answer, REPLY_DELAY));
+      this.timers.push(setTimeout(() => this.answer(text), REPLY_DELAY));
     },
-    answer() {
+    async answer(question) {
+      let reply;
+      try {
+        reply = await askCheeseStickBot(question);
+      } catch (error) {
+        console.error(error);
+        reply = "Hic, em chưa tải được trí nhớ. Bạn hỏi lại giúp em nha 🧀";
+      }
+      if (this.isDestroyed) return;
       this.pendingCount--;
-      let replyIndex = this.pickReplyIndex();
-      let total = this.$t("i18nCommon.welcomeScreen.replies")[replyIndex].split(
-        " ",
-      ).length;
-      this.messageList.push({ local: false, replyIndex, shownWords: 1 });
+      let words = reply.split(" ");
+      this.messageList.push({ local: false, words, shownWords: 1 });
       let message = this.messageList[this.messageList.length - 1];
       let timer = setInterval(() => {
         message.shownWords++;
-        if (message.shownWords >= total) clearInterval(timer);
+        if (message.shownWords >= words.length) clearInterval(timer);
       }, WORD_DELAY);
       this.timers.push(timer);
-    },
-    /**
-     * Bốc ngẫu nhiên 1 câu troll, không trùng câu vừa trả lời
-     */
-    pickReplyIndex() {
-      if (!this.remainingReplies.length) {
-        let total = this.$t("i18nCommon.welcomeScreen.replies").length;
-        this.remainingReplies = [...Array(total).keys()].filter(
-          (index) => index !== this.lastReplyIndex,
-        );
-      }
-      let position = Math.floor(Math.random() * this.remainingReplies.length);
-      this.lastReplyIndex = this.remainingReplies.splice(position, 1)[0];
-      return this.lastReplyIndex;
     },
     resizeInput() {
       let input = this.$refs.input;
@@ -167,8 +157,11 @@ export default {
   },
   mounted() {
     this.$refs.input.focus();
+    // nạp trước bộ hội thoại, lỗi thì lúc hỏi sẽ thử lại
+    loadCheeseStickBot().catch(console.error);
   },
   beforeUnmount() {
+    this.isDestroyed = true;
     // clearTimeout huỷ được cả interval
     this.timers.forEach(clearTimeout);
   },

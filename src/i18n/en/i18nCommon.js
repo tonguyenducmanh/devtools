@@ -170,18 +170,6 @@ export default {
       placeholder: "Ask something",
       send: "Send",
       thinking: "Thinking",
-      replies: [
-        "Just pick a tool from the menu on the left. I'm not an AI model.",
-        "Why type so much? I can't read any of it. The tool menu is on the left.",
-        "Let me think... done: pick a tool from the left menu yourself.",
-        "Great question. Sadly this box is just decoration. Left menu, please.",
-        "You thought this was Gemini? Nope. The left menu awaits.",
-        "Your question was forwarded to the department nobody reads. Meanwhile, try the left menu.",
-        "I have zero tokens and zero brain. The good stuff is in the left menu.",
-        "Analyzed 1,000,000 parameters. Conclusion: click the left menu.",
-        "Ask again and you'll get the same thing. Left. Menu.",
-        "Error 418: I'm a teapot, not a chatbot. Pick a tool on the left.",
-      ],
     },
     utilities: {
       title: "Utilities",
