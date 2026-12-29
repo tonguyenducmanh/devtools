@@ -811,6 +811,7 @@ export default {
       example: "Example",
     },
     TMTextEditor: {
+      clearTooltip: "Clear content",
       sortByKey: "JSON sort by key",
       deserializeAction: "JSON deserialize (recursive)",
       preview: "Preview",

@@ -15,7 +15,10 @@
     </div>
     <div
       class="textarea-wrapper"
-      :class="{ 'tm-textarea-hightlight-wrap-text': wrapText }"
+      :class="{
+        'tm-textarea-hightlight-wrap-text': wrapText,
+        'tm-textarea-clearable': !effectiveReadOnly,
+      }"
     >
       <!-- Editor area -->
       <div v-show="enableHighlight" class="highlight-layer">
@@ -25,8 +28,21 @@
             <slot name="header-main" />
           </span>
         </div>
-        <!-- Monaco mount point -->
-        <div ref="textareaWrap" class="tm-monaco-editor-wrap"></div>
+        <div class="tm-monaco-body">
+          <!-- Monaco mount point -->
+          <div ref="textareaWrap" class="tm-monaco-editor-wrap"></div>
+          <button
+            v-if="isShowClearButton"
+            type="button"
+            class="tm-textarea-clear"
+            :style="{ right: `${clearButtonOffset}px` }"
+            v-tooltip="$t('i18nCommon.TMTextEditor.clearTooltip')"
+            :aria-label="$t('i18nCommon.TMTextEditor.clearTooltip')"
+            @click="clearContent"
+          >
+            <TMIcon icon="tm-close-icon" />
+          </button>
+        </div>
         <!-- Footer — sibling của editor wrap, nằm bên dưới -->
         <div v-if="isShowFooter" class="tm-monaco-footer">
           <span class="tm-monaco-footer__group">
@@ -87,6 +103,16 @@
         autocomplete="off"
         ref="textarea"
       />
+      <button
+        v-if="!enableHighlight && isShowClearButton"
+        type="button"
+        class="tm-textarea-clear"
+        v-tooltip="$t('i18nCommon.TMTextEditor.clearTooltip')"
+        :aria-label="$t('i18nCommon.TMTextEditor.clearTooltip')"
+        @click="clearContent"
+      >
+        <TMIcon icon="tm-close-icon" />
+      </button>
     </div>
   </div>
 </template>
@@ -173,6 +199,16 @@ export default {
     effectiveReadOnly() {
       return this.isPreviewing ? true : this.readOnly;
     },
+    /**
+     * Chỉ hiện nút xoá khi được phép sửa và đang có nội dung.
+     * Monaco chỉ đồng bộ v-model khi blur nên phải theo dõi riêng nội dung editor.
+     */
+    isShowClearButton() {
+      let hasContent = this.enableHighlight
+        ? this.editorHasContent
+        : !!this.modelValue;
+      return !this.effectiveReadOnly && hasContent;
+    },
   },
   props: {
     placeHolder: {
@@ -243,6 +279,9 @@ export default {
       previewOriginalReadOnly: false,
       isProgrammaticChange: false,
       wrapText: true,
+      editorHasContent: false,
+      // khoảng cách từ nút xoá tới mép phải editor (chừa minimap + scrollbar)
+      clearButtonOffset: 8,
     };
   },
   watch: {
@@ -277,6 +316,49 @@ export default {
       if (me.$refs[me.inputId]) {
         me.$refs[me.inputId].focus();
       }
+    },
+    /**
+     * Xoá toàn bộ nội dung, vẫn hoàn tác được bằng Ctrl/Cmd + Z.
+     */
+    clearContent() {
+      if (this.effectiveReadOnly) {
+        return;
+      }
+      if (this.enableHighlight) {
+        this.clearEditorContent();
+      } else {
+        this.clearTextareaContent();
+      }
+    },
+    clearEditorContent() {
+      let model = this.editor?.getModel();
+      if (!model) {
+        return;
+      }
+      // dùng executeEdits thay cho setValue để giữ undo stack,
+      // sự kiện "change" được phát từ onDidChangeModelContent
+      this.editor.pushUndoStop();
+      this.editor.executeEdits("tm-editor-clear", [
+        { range: model.getFullModelRange(), text: "" },
+      ]);
+      this.editor.pushUndoStop();
+      this.$emit("update:modelValue", "");
+      this.editor.focus();
+    },
+    clearTextareaContent() {
+      let el = this.$refs.textarea ?? this.$refs[this.inputId];
+      if (!el) {
+        return;
+      }
+      el.focus();
+      el.select();
+      // execCommand giữ được undo của trình duyệt và tự phát sự kiện input
+      document.execCommand("delete");
+      if (el.value) {
+        el.value = "";
+        this.$emit("update:modelValue", "");
+      }
+      this.$emit("change", "");
     },
     changeInputValue(e) {
       let me = this;
@@ -349,6 +431,12 @@ export default {
 
         me.editor = monaco.editor.create(me.$refs.textareaWrap, configObject);
 
+        me.editorHasContent = !!me.editor.getValue();
+        me.updateClearButtonOffset();
+        me.editor.onDidLayoutChange(function () {
+          me.updateClearButtonOffset();
+        });
+
         // Đăng ký custom action theo language (context menu, keybinding, ...)
         me.applyMonacoActions();
 
@@ -365,6 +453,7 @@ export default {
         // Khi thay đổi nội dung bằng code (preview/in đẹp) thì không emit để tránh
         // Lan truyền sự kiện Monaco vào lưu history (gây DataCloneError IndexedDB).
         me.editor.onDidChangeModelContent(function () {
+          me.editorHasContent = me.editor.getModel().getValueLength() > 0;
           if (me.isProgrammaticChange) {
             return;
           }
@@ -409,6 +498,13 @@ export default {
       if (me.editor) {
         let editorVal = me.editor.getValue();
         me.$emit("update:modelValue", editorVal);
+      }
+    },
+    updateClearButtonOffset() {
+      let layout = this.editor?.getLayoutInfo();
+      if (layout) {
+        this.clearButtonOffset =
+          layout.minimap.minimapWidth + layout.verticalScrollbarWidth + 8;
       }
     },
     updateFooterCursorPosition(position) {
@@ -643,6 +739,7 @@ export default {
       }
       me.editor = null;
       me.editorModel = null;
+      me.editorHasContent = false;
       me.isPreviewing = false;
       me.previewOriginalValue = null;
       me.previewOriginalReadOnly = false;
@@ -691,7 +788,16 @@ export default {
       border-color: var(--focus-color);
     }
 
-    // Monaco mount point — chiếm hết chiều cao còn lại
+    // Khung chứa editor + nút xoá — chiếm hết chiều cao còn lại
+    .tm-monaco-body {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    // Monaco mount point
     .tm-monaco-editor-wrap {
       flex: 1;
       min-height: 0;
@@ -839,6 +945,42 @@ export default {
 
   .fix-size {
     resize: none;
+  }
+
+  // chừa chỗ để chữ không bị nút xoá che
+  .tm-textarea-clearable textarea {
+    padding-right: calc(var(--padding) + 32px);
+  }
+
+  .tm-textarea-clear {
+    position: absolute;
+    top: 8px;
+    right: 18px;
+    // thấp hơn find widget của Monaco để không che hộp tìm kiếm
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 25px;
+    height: 25px;
+    padding: 0;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    background-color: var(--bg-main-color);
+    color: var(--text-primary-color);
+    cursor: pointer;
+    opacity: 0.7;
+
+    &:hover,
+    &:focus-visible {
+      opacity: 1;
+      border-color: var(--focus-color);
+    }
+
+    .tm-icon {
+      width: 16px;
+      height: 16px;
+    }
   }
 }
 

@@ -807,6 +807,7 @@ export default {
       example: "Ví dụ",
     },
     TMTextEditor: {
+      clearTooltip: "Xoá nội dung",
       sortByKey: "JSON sắp xếp theo key",
       deserializeAction: "JSON deserialize đệ quy",
       preview: "Xem trước",
