@@ -53,12 +53,12 @@
           v-tooltip="$t('i18nCommon.apiTesting.downloadReponse')"
         ></TMButton>
         <TMButton
-          @click="copyCURLFromNormalMode"
-          :type="$tmEnum.buttonType.secondary"
           :noMargin="true"
-          :readOnly="!(apiUrl && httpMethod) || isLoading"
-          iconClass="tm-export-icon"
-          v-tooltip="$t('i18nCommon.apiTesting.copyCURLFromAPI')"
+          :readOnly="!responseText"
+          @click="copyMockData"
+          :type="$tmEnum.buttonType.secondary"
+          iconClass="tm-mock-data-icon"
+          v-tooltip="$t('i18nCommon.apiTesting.copyMockData')"
         ></TMButton>
         <TMButton
           v-if="currentRequestId"
@@ -112,13 +112,14 @@
                 v-tooltip="$t('i18nCommon.apiTesting.CURL')"
               >
               </TMButton>
+              <!-- tdmanh1 30/12/2026 pbi <mã> nhập và xuất cURL nằm cạnh nhau, nút tạo mock data chuyển lên hàng trên -->
               <TMButton
-                :noMargin="true"
-                :readOnly="!responseText"
-                @click="copyMockData"
+                @click="copyCURLFromNormalMode"
                 :type="$tmEnum.buttonType.secondary"
-                iconClass="tm-copy-icon"
-                v-tooltip="$t('i18nCommon.apiTesting.copyMockData')"
+                :noMargin="true"
+                :readOnly="!(apiUrl && httpMethod) || isLoading"
+                iconClass="tm-export-icon"
+                v-tooltip="$t('i18nCommon.apiTesting.copyCURLFromAPI')"
               ></TMButton>
               <TMUpload
                 v-tooltip="{
