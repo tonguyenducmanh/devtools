@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -78 1284 337" fill="currentColor" aria-hidden="true" focusable="false">
+  <path class="author-guide" pathLength="1" d="M-60 0H1324"/>
+  <path class="author-guide" pathLength="1" d="M1324 200H-60"/>
+  <g transform="translate(0 0)">
+    <path class="author-line" pathLength="1" style="--delay:0.00s" d="M0 1.5H156"/>
+    <path class="author-grow" style="--delay:0.15s;transform-origin:79px 0" d="M56 0H102V200H56Z"/>
+    <path class="author-turn" style="--delay:0.30s;transform-origin:56px 0" d="M0 0H57V56A56 56 0 0 1 0 0Z"/>
+    <circle class="author-dot" style="--delay:0.90s" cx="156" cy="1.5" r="8"/>
+  </g>
+  <g transform="translate(162 0)">
+    <g class="author-spin" style="transform-origin:100px 100px">
+    <path class="author-line" pathLength="1" style="--delay:0.20s" d="M100 1.5A98.5 98.5 0 0 1 100 198.5A98.5 98.5 0 0 1 100 1.5"/>
+    <path class="author-line" pathLength="1" style="--delay:0.35s" d="M100 1.5A46 98.5 0 0 1 100 198.5"/>
+    <path class="author-grow" style="--delay:0.35s;transform-origin:100px 0" d="M100 0A100 100 0 0 0 100 200A46 100 0 0 1 100 0Z"/>
+    <path class="author-grow author-accent" style="--delay:0.60s;transform-origin:100px 200px" d="M200 100A100 100 0 0 1 100 200A46 100 0 0 0 146 100Z"/>
+    </g>
+    <path class="author-rise author-accent" style="--delay:0.95s;transform-origin:100px -28px" d="M100 -76V-28H40Z"/>
+    <path class="author-line" pathLength="1" style="--delay:0.95s" d="M100 -76L160 -28H100"/>
+  </g>
+  <g transform="translate(434 0)">
+    <path class="author-line" pathLength="1" style="--delay:0.40s" d="M1.5 0V200"/>
+    <path class="author-grow" style="--delay:0.50s;transform-origin:0 0" d="M0 0H54L112 166L100 200Z"/>
+    <path class="author-turn author-accent" style="--delay:0.75s;transform-origin:174px 0" d="M174 0H118A56 56 0 0 0 174 56Z"/>
+    <path class="author-line" pathLength="1" style="--delay:0.65s" d="M100 200L174 0"/>
+    <path class="author-rise" style="--delay:0.60s;transform-origin:197px 200px" d="M174 0H220V200H174Z"/>
+    <circle class="author-dot" style="--delay:1.20s" cx="1.5" cy="200" r="8"/>
+  </g>
+  <g transform="translate(664 0)">
+    <path class="author-line" pathLength="1" style="--delay:0.60s" d="M100 0L10 200"/>
+    <path class="author-grow" style="--delay:0.70s;transform-origin:100px 0" d="M100 0L198 200H144L78 49Z"/>
+    <path class="author-line" pathLength="1" style="--delay:0.95s" d="M39 135H116"/>
+    <path class="author-grow author-accent" style="--delay:1.05s;transform-origin:77.5px 135px" d="M40 135A37.5 37.5 0 0 0 115 135Z"/>
+    <circle class="author-dot" style="--delay:1.35s" cx="10" cy="200" r="8"/>
+  </g>
+  <g transform="translate(880 0)">
+    <path class="author-line" pathLength="1" style="--delay:0.80s" d="M1.5 0V200"/>
+    <path class="author-grow" style="--delay:0.90s;transform-origin:0 0" d="M0 0H56L180 200H124Z"/>
+    <path class="author-line" pathLength="1" style="--delay:0.95s" d="M178.5 200V0"/>
+    <path class="author-turn author-accent" style="--delay:1.10s;transform-origin:1.5px 200px" d="M1.5 200V138A62 62 0 0 1 63.5 200Z"/>
+    <circle class="author-dot" style="--delay:1.50s" cx="178.5" cy="0" r="8"/>
+  </g>
+  <g transform="translate(1084 0)">
+    <path class="author-grow" style="--delay:1.00s;transform-origin:23px 0" d="M0 0H46V200H0Z"/>
+    <path class="author-rise" style="--delay:1.10s;transform-origin:157px 200px" d="M134 0H180V200H134Z"/>
+    <path class="author-line" pathLength="1" style="--delay:1.20s" d="M46 100H134"/>
+    <g class="author-spin" style="transform-origin:90px 100px">
+    <path class="author-rise author-accent" style="--delay:1.30s;transform-origin:90px 100px" d="M46 100A44 44 0 0 1 134 100Z"/>
+    <path class="author-line" pathLength="1" style="--delay:1.30s" d="M46 100A44 44 0 0 0 134 100"/>
+    </g>
+  </g>
+  <circle class="author-drop author-accent" cx="764" cy="240" r="17"/>
+</svg>

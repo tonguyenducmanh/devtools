@@ -165,12 +165,6 @@ export default {
     appearance: {
       title: "Appearance",
     },
-    welcomeScreen: {
-      title: "Where should we start?",
-      placeholder: "Ask something",
-      send: "Send",
-      thinking: "Thinking",
-    },
     utilities: {
       title: "Utilities",
       getCurrentDate: "Get current date",

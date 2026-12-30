@@ -166,12 +166,6 @@ export default {
     appearance: {
       title: "Giao diện",
     },
-    welcomeScreen: {
-      title: "Phô Mai Que giúp gì cho bạn nè? 🧀",
-      placeholder: "Hỏi Phô Mai Que về các tool nha",
-      send: "Gửi",
-      thinking: "Đang suy nghĩ",
-    },
     utilities: {
       title: "Tiện ích",
       getCurrentDate: "Lấy ngày hiện tại",
