@@ -19,15 +19,20 @@
   @include surface;
   @include text;
   height: var(--base-component-height);
-  transition:
-    border-color 0.15s ease,
-    box-shadow 0.15s ease;
+  transition: border-color 0.15s ease;
 }
 
 @mixin field-hover {
   border-color: color-mix(in srgb, var(--focus-color) 50%, var(--border-color));
 }
 
+// ô nhập đang focus: chỉ đổi màu viền, không có quầng bên ngoài
+@mixin field-focus {
+  outline: none;
+  border-color: var(--focus-color);
+}
+
+// nút, checkbox khi di chuyển bằng bàn phím (focus-visible), bấm chuột thì không hiện
 @mixin focus-ring {
   outline: none;
   border-color: var(--focus-color);

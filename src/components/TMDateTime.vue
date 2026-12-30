@@ -737,7 +737,7 @@ export default {
     }
     &:focus,
     &.tm-datetime-input-open {
-      @include control.focus-ring;
+      @include control.field-focus;
     }
   }
 

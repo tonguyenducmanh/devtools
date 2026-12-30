@@ -136,8 +136,8 @@ export default {
     }
 
     &:focus {
-      @include control.focus-ring;
-      // ô ghép liền với combobox thì vòng focus nằm trên viền của ô bên cạnh
+      @include control.field-focus;
+      // ô ghép liền với combobox thì viền focus nằm trên viền của ô bên cạnh
       position: relative;
       z-index: 1;
     }

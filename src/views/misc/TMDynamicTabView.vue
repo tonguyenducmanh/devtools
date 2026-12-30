@@ -850,6 +850,8 @@ export default {
 </script>
 
 <style lang="scss" scoped>
+@use "@/styles/tm_control.scss" as control;
+
 .tm-dynamic-tab-view {
   display: flex;
   flex-direction: column;
@@ -888,17 +890,16 @@ export default {
 .tm-tab-wrap {
   width: 100%;
   gap: var(--padding);
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: calc(var(--padding) / 2);
   background-color: var(--bg-layer-color);
 }
 
+// tdmanh1 30/12/2026 pbi <mã> danh sách tab dùng chung khung với cụm tab, cụm nút trong tm_control.scss
 .tm-tab-bar {
-  flex: 1;
-  display: flex;
-  flex-direction: row;
-  align-items: flex-end;
-  gap: var(--padding);
-  margin-bottom: calc(var(--padding) / 2);
-  flex-shrink: 0;
+  @include control.group;
+  min-width: 0;
   overflow-x: auto;
   overflow-y: hidden;
 }
@@ -910,25 +911,20 @@ export default {
 
 /* ── Tab item ── */
 .tm-tab-item {
+  @include control.group-item;
   position: relative;
-
   flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  padding: var(--padding);
-
+  padding: 0 var(--padding);
   cursor: pointer;
   user-select: none;
   white-space: nowrap;
-
-  border-radius: var(--border-radius);
-
-  color: var(--text-secondary-color);
+  color: var(--text-primary-color);
 
   transition:
     width 0.5s cubic-bezier(0.34, 1.56, 0.64, 1),
     padding-right 0.5s cubic-bezier(0.34, 1.56, 0.64, 1),
     color 0.2s ease,
+    background-color 0.15s ease,
     transform 0.18s ease,
     opacity 0.15s ease;
 
@@ -950,15 +946,13 @@ export default {
     z-index: 1;
   }
 
-  &:hover {
-    color: var(--text-color);
-    border-color: var(--focus-color);
+  // hover chỉ đổi màu, không thêm viền để các tab bên cạnh không bị xê dịch
+  &:hover:not(.tm-tab-active) {
+    @include control.accent-soft;
   }
 
   &.tm-tab-active {
     color: var(--selected-item-text-color);
-    border-color: unset !important;
-    border: 1px solid var(--focus-color);
     .tm-tab-bg {
       opacity: 1;
       transform: scale(1);
@@ -1023,8 +1017,9 @@ export default {
   position: relative;
   flex-shrink: 0;
   width: 1px;
+  // bù 1px bề rộng và 2px khoảng cách để lề phải của khung tab bằng lề trái
+  margin-left: -3px;
   height: 100%;
-  min-height: 28px;
   align-self: stretch;
 }
 
@@ -1032,11 +1027,6 @@ export default {
 .tm-tab-label {
   font-size: var(--font-size-medium-rare);
   transition: transform 0.2s ease;
-}
-
-.tm-tab-item:hover {
-  background-color: var(--border-color);
-  border: 1px solid var(--focus-color);
 }
 
 .tm-tab-item:hover .tm-tab-label {
@@ -1054,7 +1044,7 @@ export default {
   height: 16px;
   border: none;
   background: transparent;
-  color: var(--text-color);
+  color: inherit;
   cursor: pointer;
   opacity: 0;
   transform: translateX(8px) scale(0.8);
@@ -1065,12 +1055,14 @@ export default {
     background-color 0.15s ease;
 
   .tm-icon {
-    color: var(--text-color);
+    @include control.icon;
+    flex-shrink: 0;
+    color: inherit;
   }
 }
 
 .tm-tab-item:hover .tm-tab-quick-btn {
-  width: 40px;
+  width: 36px;
 
   .tm-icon {
     opacity: 0.5;
@@ -1096,35 +1088,31 @@ export default {
 
 /* ── Exit button ── */
 .tm-tab-exit-btn {
+  @include control.surface;
   display: flex;
+  flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  width: 28px;
-  height: 28px;
-  flex-shrink: 0;
-  margin-left: auto;
-  margin-right: 4px;
-  align-self: center;
-  border: 1px solid var(--border-color);
-  background-color: var(--bg-main-color);
-  color: var(--text-color);
+  width: var(--base-component-height);
+  height: var(--base-component-height);
+  border-radius: var(--border-radius-component);
   cursor: pointer;
-  border-radius: var(--border-radius);
   transition:
     background-color 0.15s ease,
-    color 0.15s ease;
+    color 0.15s ease,
+    transform 0.1s ease;
 
   .tm-icon {
-    color: var(--text-color);
+    @include control.icon;
   }
 
   &:hover {
-    background-color: var(--focus-color);
-    color: var(--selected-item-text-color);
+    @include control.accent;
+    border-color: var(--focus-color);
+  }
 
-    .tm-icon {
-      color: var(--selected-item-text-color);
-    }
+  &:active {
+    @include control.pressed;
   }
 }
 
@@ -1278,13 +1266,13 @@ export default {
 }
 
 .tm-tab-preview-item:hover {
-  background: var(--border-color);
-  border-color: var(--text-secondary-color);
+  background: color-mix(in srgb, var(--focus-color) 12%, var(--bg-main-color));
+  color: var(--focus-color);
 }
 
 .tm-tab-preview-item--active {
   background: var(--focus-color) !important;
-  color: var(--selected-item-text-color);
+  color: var(--selected-item-text-color) !important;
   font-weight: 600;
   border-color: var(--focus-color) !important;
 }
