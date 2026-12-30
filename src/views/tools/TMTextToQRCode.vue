@@ -4,6 +4,7 @@
       <div class="flex flex-col input-section" :style="firstSectionResizeStyle">
         <div class="flex input-area">
           <TMTextEditor
+            :toolbarCacheKey="$options.name"
             :placeHolder="$t('i18nCommon.textToQRCode.input.placeholder')"
             v-model="textGenQR"
           ></TMTextEditor>

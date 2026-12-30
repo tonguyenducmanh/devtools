@@ -125,6 +125,7 @@
         </div>
 
         <TMTextEditor
+          :toolbarCacheKey="$options.name"
           v-else
           class="input-area"
           :class="{ 'input-area-result': !!decodedFile }"

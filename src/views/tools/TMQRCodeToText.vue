@@ -40,6 +40,7 @@
           </div>
         </div>
         <TMTextEditor
+          :toolbarCacheKey="$options.name"
           v-else
           class="input-area"
           :placeHolder="$t('i18nCommon.qrCodeToText.result')"

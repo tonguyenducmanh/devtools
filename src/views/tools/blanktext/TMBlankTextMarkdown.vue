@@ -40,6 +40,7 @@
       >
         <div class="flex flex-col editor-area" :style="editorSectionSizeStyle">
           <TMTextEditor
+            :toolbarCacheKey="$options.name"
             :placeHolder="$t('i18nCommon.markdownText.placeholder')"
             v-model="content"
             height="100%"

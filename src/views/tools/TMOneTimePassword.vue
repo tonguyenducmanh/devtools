@@ -95,6 +95,7 @@
         </div>
         <div class="flex tm-decoded-data">
           <TMTextEditor
+            :toolbarCacheKey="$options.name"
             v-if="isShowDecoded"
             :placeHolder="$t('i18nCommon.oneTimePassword.decodeData')"
             v-model="decodedDataString"

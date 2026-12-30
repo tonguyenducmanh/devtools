@@ -175,6 +175,7 @@
               <TMLoading />
             </div>
             <TMTextEditor
+              :toolbarCacheKey="$options.name"
               v-else
               ref="ddlEditor"
               v-model="ddlContent"

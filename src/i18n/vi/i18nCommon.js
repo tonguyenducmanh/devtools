@@ -797,9 +797,11 @@ export default {
     TMTextEditor: {
       clearTooltip: "Xoá nội dung",
       copyTooltip: "Sao chép toàn bộ nội dung",
+      downloadTooltip: "Tải nội dung xuống thành file",
       formatTooltip: "Định dạng nội dung",
       undoTooltip: "Hoàn tác",
       redoTooltip: "Khôi phục thao tác vừa hoàn tác",
+      moreActionTooltip: "Chức năng khác",
       formatNotSupported: "Ngôn ngữ này chưa hỗ trợ định dạng",
       sortByKey: "JSON sắp xếp theo key",
       deserializeAction: "JSON deserialize đệ quy",
@@ -1157,6 +1159,8 @@ export default {
     },
     tmfulltab: {
       dragToolbar: "Click và giữ để kéo thả thanh công cụ",
+      switchToVertical: "Chuyển thanh công cụ sang dạng dọc",
+      switchToHorizontal: "Chuyển thanh công cụ sang dạng ngang",
     },
     cimbar: {
       tab: {

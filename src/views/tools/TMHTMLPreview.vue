@@ -3,6 +3,7 @@
     <div class="flex flex-col flex-one overflow-hidden main-content">
       <div class="flex input-container">
         <TMTextEditor
+          :toolbarCacheKey="$options.name"
           :placeHolder="$t('i18nCommon.htmlPreview.inputHTML')"
           v-model="inputHtml"
           height="100%"

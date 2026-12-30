@@ -3,6 +3,7 @@
     <div class="flex flex-col tm-text-gen-container">
       <div class="tm-text-gen-result">
         <TMTextEditor
+          :toolbarCacheKey="$options.name"
           :placeHolder="$t('i18nCommon.textgenerator.resultPlaceholder')"
           v-model="randomTextGenerated"
           :readOnly="true"

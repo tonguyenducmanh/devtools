@@ -22,6 +22,7 @@
         </div>
         <div class="panel right-panel">
           <TMTextEditor
+            :toolbarCacheKey="$options.name"
             isLabelTop
             :label="$t('i18nCommon.imageToBase64.output')"
             :placeHolder="$t('i18nCommon.imageToBase64.placeHolder')"

@@ -3,6 +3,7 @@
     <div class="flex flex-col main-area">
       <div class="flex io-section">
         <TMTextEditor
+          :toolbarCacheKey="$options.name"
           isLabelTop
           :enableHighlight="true"
           language="json"

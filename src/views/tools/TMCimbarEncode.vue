@@ -4,6 +4,7 @@
       <div class="flex flex-col input-section" :style="inputSectionStyle">
         <div class="flex input-area">
           <TMTextEditor
+            :toolbarCacheKey="$options.name"
             v-if="currentConfigLayout.sourceType === 'text'"
             :modelValue="textSource"
             :placeHolder="$t('i18nCommon.cimbar.encode.textPlaceholder')"

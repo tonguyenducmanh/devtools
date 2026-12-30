@@ -5,10 +5,12 @@
       <div class="paste-box">
         <div class="flex compress-input">
           <TMTextEditor
+            :toolbarCacheKey="$options.name + '_input'"
             :placeHolder="$t('i18nCommon.textCompress.input.compress')"
             v-model="inputSource"
           ></TMTextEditor>
           <TMTextEditor
+            :toolbarCacheKey="$options.name + '_output'"
             :placeHolder="$t('i18nCommon.textCompress.input.decompress')"
             v-model="outputSource"
           ></TMTextEditor>

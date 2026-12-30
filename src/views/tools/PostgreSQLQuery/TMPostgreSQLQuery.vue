@@ -27,7 +27,7 @@
       </div>
       <!-- editor SQL Monaco (chiếm phần trên, có thể kéo resize) -->
       <div class="flex flex-one tm-pg-query-editor" :style="editorSectionSizeStyle">
-        <TMTextEditor ref="sqlEditor" v-model="sqlText" language="pgsql" :enableHighlight="true"
+        <TMTextEditor :toolbarCacheKey="$options.name" ref="sqlEditor" v-model="sqlText" language="pgsql" :enableHighlight="true"
           :placeHolder="$t('i18nCommon.postgreSQLQuery.sqlEditorPlaceholder')"
           :label="$t('i18nCommon.postgreSQLQuery.sqlEditorLabel')" :isLabelTop="true" height="100%" width="100%"
           :monacoOptions="monacoOptions" @keydown.ctrl.enter.prevent="handleRunQuery"

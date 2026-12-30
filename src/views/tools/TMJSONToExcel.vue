@@ -5,6 +5,7 @@
       <div class="input-area" :style="inputSectionStyle">
         <template v-if="!currentConfigLayout.enableFileUpload">
           <TMTextEditor
+            :toolbarCacheKey="$options.name"
             isLabelTop
             :label="$t('i18nCommon.jsonToExcel.inputLabel')"
             :placeHolder="$t('i18nCommon.jsonToExcel.inputPlaceholder')"

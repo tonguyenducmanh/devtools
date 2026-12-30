@@ -43,7 +43,9 @@
           iconClass="tm-send-icon"
           v-tooltip="$t('i18nCommon.apiTesting.send')"
         ></TMButton>
+        <!-- tdmanh1 30/12/2026 pbi <mã> đang hiện response thì ô response đã có nút tải xuống riêng -->
         <TMButton
+          v-if="!currentConfigLayout.showReponse"
           :noMargin="true"
           @click="handleDownloadReponse"
           :type="$tmEnum.buttonType.secondary"
@@ -155,6 +157,8 @@
             :style="requestSectionSizeStyle"
           >
             <TMTextEditor
+              :toolbarCacheKey="$options.name + '_request'"
+              :downloadFileName="requestName"
               v-if="
                 currentConfigLayout.currentAPIInfoOption ==
                 $tmEnum.APIInfoOption.header
@@ -162,6 +166,7 @@
               :isShowHeader="true"
               v-model="headersText"
               :enableHighlight="true"
+              :toolbarVertical="true"
               language="text/plan"
              
               :placeHolder="$t('i18nCommon.apiTesting.headersPlaceholder')"
@@ -177,6 +182,8 @@
               </template>
             </TMTextEditor>
             <TMTextEditor
+              :toolbarCacheKey="$options.name + '_request'"
+              :downloadFileName="requestName"
               v-else-if="
                 currentConfigLayout.currentAPIInfoOption ==
                 $tmEnum.APIInfoOption.body
@@ -185,6 +192,7 @@
               v-model="bodyText"
              
               :enableHighlight="true"
+              :toolbarVertical="true"
               language="json"
               :placeHolder="$t('i18nCommon.apiTesting.bodyPlaceholder')"
               :label="$t('i18nCommon.APIMocking.request')"
@@ -226,6 +234,7 @@
             :style="responseSectionSizeStyle"
           >
             <TMAPIResponse
+              :downloadFileName="requestName"
               :statusCode="statusCode"
               :responseTime="responseTime"
               :isLoading="isLoading"

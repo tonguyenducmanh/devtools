@@ -36,6 +36,7 @@
       </div>
       <div class="flex editor-container">
         <TMTextEditor
+          :toolbarCacheKey="$options.name"
           :placeHolder="$t('i18nCommon.blanktext.placeholder')"
           v-model="content"
           height="100%"

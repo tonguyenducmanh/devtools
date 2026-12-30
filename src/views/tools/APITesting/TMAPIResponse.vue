@@ -4,10 +4,13 @@
   </div>
   <div v-else class="tm-text-area-wrap">
     <TMTextEditor
+      :toolbarCacheKey="$options.name + '_response'"
+      :downloadFileName="downloadFileName"
       v-if="responsePanelOption == $tmEnum.APIInfoOption.body"
       :isShowHeader="true"
       :modelValue="responseText"
       :enableHighlight="true"
+      :toolbarVertical="true"
       language="json"
       :placeHolder="$t('i18nCommon.apiTesting.responsePlaceholder')"
       :label="$t('i18nCommon.APIMocking.response')"
@@ -33,10 +36,13 @@
       </template>
     </TMTextEditor>
     <TMTextEditor
+      :toolbarCacheKey="$options.name + '_response'"
+      :downloadFileName="downloadFileName"
       v-if="responsePanelOption == $tmEnum.APIInfoOption.header"
       :isShowHeader="true"
       :modelValue="responseHeadersTextDisplay"
       :enableHighlight="true"
+      :toolbarVertical="true"
       language="text/plan"
       :placeHolder="$t('i18nCommon.apiTesting.responseHeadersPlaceholder')"
       :label="$t('i18nCommon.APIMocking.response')"
@@ -75,6 +81,11 @@ export default {
   // Không tự sửa currentConfigLayout của cha, chỉ báo lên để cha ghi cache layout
   emits: ["change"],
   props: {
+    /** tên file khi tải response xuống */
+    downloadFileName: {
+      type: String,
+      default: null,
+    },
     responseTime: {
       type: Number,
       default: null,

@@ -4,6 +4,7 @@
       <div class="io-section">
         <div class="panel left-panel">
           <TMTextEditor
+            :toolbarCacheKey="$options.name"
             isLabelTop
             :label="$t('i18nCommon.base64ToImage.input')"
             :placeHolder="$t('i18nCommon.base64ToImage.placeHolder')"

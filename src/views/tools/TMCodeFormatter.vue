@@ -3,6 +3,7 @@
     <div class="flex flex-col container">
       <div class="flex input-container">
         <TMTextEditor
+          :toolbarCacheKey="$options.name + '_input'"
           :placeHolder="$t('i18nCommon.codeFormatter.inputCode')"
           :label="$t('i18nCommon.codeFormatter.inputCode')"
           v-model="inputSource"
@@ -12,6 +13,7 @@
           :language="language"
         ></TMTextEditor>
         <TMTextEditor
+          :toolbarCacheKey="$options.name + '_output'"
           :placeHolder="$t('i18nCommon.codeFormatter.outputCode')"
           :label="$t('i18nCommon.codeFormatter.outputCode')"
           v-model="outputSource"

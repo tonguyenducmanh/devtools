@@ -8,6 +8,7 @@
   >
     <div class="flex flex-col tm-api-import-curl">
       <TMTextEditor
+        :toolbarCacheKey="$options.name"
         :isLabelTop="true"
         v-model="mockContent"
         :enableHighlight="true"

@@ -397,4 +397,10 @@ export const TMCacheConfig = {
     ExpireTime: 0,
     Note: "cache gợi ý built-in DuckDB, dùng chung cho mọi session",
   },
+  FloatingToolbarLayout: {
+    KeyFormat: "FloatingToolbarLayout_{id}",
+    CacheLevel: tmEnum.cacheType.local,
+    ExpireTime: 0,
+    Note: "hướng dọc ngang và vị trí của thanh công cụ nổi, lưu riêng theo khóa cố định của từng chỗ dùng",
+  },
 };

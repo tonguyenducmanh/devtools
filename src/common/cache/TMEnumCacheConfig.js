@@ -70,4 +70,5 @@ export const EnumCacheConfig = {
   CodeTemplateConfigLayout: 78,
   BlankTextMarkdownConfigLayout: 79,
   BlankTextMarkdownHistory: 80,
+  FloatingToolbarLayout: 81,
 };

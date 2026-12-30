@@ -125,6 +125,7 @@
           :style="requestSectionSizeStyle"
         >
           <TMTextEditor
+            :toolbarCacheKey="$options.name + '_request'"
             v-if="
               currentConfigLayout.currentAPIInfoOption ==
               $tmEnum.APIInfoOption.header
@@ -133,6 +134,7 @@
             v-model="headersText"
            
             :enableHighlight="true"
+            :toolbarVertical="true"
             language="text/plan"
             :placeHolder="$t('i18nCommon.apiTesting.headersPlaceholder')"
             :label="$t('i18nCommon.APIMocking.request')"
@@ -147,6 +149,7 @@
             </template>
           </TMTextEditor>
           <TMTextEditor
+            :toolbarCacheKey="$options.name + '_request'"
             v-else-if="
               currentConfigLayout.currentAPIInfoOption ==
               $tmEnum.APIInfoOption.body
@@ -155,6 +158,7 @@
             v-model="bodyText"
            
             :enableHighlight="true"
+            :toolbarVertical="true"
             language="json"
             :placeHolder="$t('i18nCommon.APIMocking.bodyPlaceholder')"
             :label="$t('i18nCommon.APIMocking.request')"
@@ -190,6 +194,7 @@
           :style="responseSectionSizeStyle"
         >
           <TMTextEditor
+            :toolbarCacheKey="$options.name + '_response'"
             v-if="
               currentConfigLayout.currentAPIResponseInfoOption ==
               $tmEnum.APIInfoOption.header
@@ -198,6 +203,7 @@
             v-model="responseHeadersText"
            
             :enableHighlight="true"
+            :toolbarVertical="true"
             language="text/plan"
             :placeHolder="
               $t('i18nCommon.apiTesting.responseHeadersPlaceholder')
@@ -229,6 +235,7 @@
             </template>
           </TMTextEditor>
           <TMTextEditor
+            :toolbarCacheKey="$options.name + '_response'"
             v-if="
               currentConfigLayout.currentAPIResponseInfoOption ==
               $tmEnum.APIInfoOption.body
@@ -237,6 +244,7 @@
             v-model="responseText"
            
             :enableHighlight="true"
+            :toolbarVertical="true"
             language="json"
             :placeHolder="$t('i18nCommon.APIMocking.responsePlaceholder')"
             :label="$t('i18nCommon.APIMocking.response')"

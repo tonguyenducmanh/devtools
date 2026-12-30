@@ -3,6 +3,7 @@
     <div class="flex flex-col container">
       <div class="mb-medium tm-input-source">
         <TMTextEditor
+          :toolbarCacheKey="$options.name + '_input'"
           :placeHolder="$t('i18nCommon.textManipulation.inputSource')"
           v-model="inputSource"
           class="tm-input-source-textbox"
@@ -29,6 +30,7 @@
 
       <div class="mb-medium tm-input-source">
         <TMTextEditor
+          :toolbarCacheKey="$options.name + '_expression'"
           :placeHolder="$t('i18nCommon.textManipulation.expressionSource')"
           v-model="expressionSource"
           class="tm-input-source-textbox"
@@ -44,6 +46,7 @@
       </div>
       <div class="tm-input-source">
         <TMTextEditor
+          :toolbarCacheKey="$options.name + '_output'"
           :placeHolder="$t('i18nCommon.textManipulation.outputSource')"
           v-model="outputSource"
           :readOnly="true"

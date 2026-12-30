@@ -11,6 +11,7 @@
           @selected="handleFileUpload"
         />
         <TMTextEditor
+          :toolbarCacheKey="$options.name"
           isLabelTop
           :label="$t('i18nCommon.excelToJSON.outputLabel')"
           :readOnly="true"

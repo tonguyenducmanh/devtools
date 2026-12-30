@@ -327,6 +327,9 @@ export default {
   display: flex;
   gap: 4px;
   background-color: var(--bg-layer-color);
+  // tdmanh1 30/12/2026 pbi <mã> viền giống thanh công cụ nổi TMFloatingToolbar, đang dính mép trên thì bỏ viền trên
+  border: 1px solid var(--focus-color);
+  border-top: none;
   border-radius: 0 0 var(--border-radius) var(--border-radius);
   padding: 4px;
   transition: all 0.3s ease-in-out;
@@ -352,6 +355,7 @@ export default {
 
   &.toolbar-dragged {
     transform: none;
+    border-top: 1px solid var(--focus-color);
     border-radius: var(--border-radius);
     pointer-events: auto;
 

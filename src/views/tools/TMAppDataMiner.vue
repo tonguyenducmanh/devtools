@@ -25,6 +25,7 @@
     </div>
     <div class="flex tm-script-query" v-if="isServerAgentMode">
       <TMTextEditor
+        :toolbarCacheKey="$options.name"
         ref="sqlEditor"
         v-model="scriptQuery"
         :enableHighlight="true"

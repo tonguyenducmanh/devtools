@@ -75,6 +75,7 @@
         :style="editorSectionSizeStyle"
       >
         <TMTextEditor
+          :toolbarCacheKey="$options.name"
           ref="sqlEditor"
           v-model="sqlText"
           language="duckdb"

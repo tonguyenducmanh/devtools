@@ -34,6 +34,8 @@
             v-if="enableHighlight"
             :actions="toolbarActions"
             :rightOffset="toolbarRightOffset"
+            :vertical="toolbarVertical"
+            :cacheKey="toolbarCacheKey"
           />
         </div>
         <!-- Footer — sibling của editor wrap, nằm bên dưới -->
@@ -100,6 +102,8 @@
         v-if="!enableHighlight"
         :actions="toolbarActions"
         :rightOffset="18"
+        :vertical="toolbarVertical"
+        :cacheKey="toolbarCacheKey"
       />
     </div>
   </div>
@@ -199,9 +203,9 @@ export default {
       return !!this.modelValue;
     },
     /**
-     * Danh sách nút trên thanh công cụ nổi. Chế độ chỉ đọc chỉ có nút sao chép,
-     * định dạng và hoàn tác/làm lại dùng tính năng có sẵn của Monaco nên không có ở textarea thường.
-     * Created by tdmanh1 30/12/2026 pbi <mã> bổ sung nút sao chép, định dạng, hoàn tác, làm lại
+     * Danh sách nút trên thanh công cụ nổi. Chế độ chỉ đọc chỉ có nút sao chép, tải xuống và chức năng khác,
+     * định dạng, hoàn tác, làm lại và chức năng khác dùng tính năng có sẵn của Monaco nên không có ở textarea thường.
+     * Created by tdmanh1 30/12/2026 pbi <mã> bổ sung nút sao chép, tải xuống, định dạng, hoàn tác, làm lại, chức năng khác
      */
     toolbarActions() {
       let actions = [
@@ -211,6 +215,13 @@ export default {
           tooltip: this.$t("i18nCommon.TMTextEditor.copyTooltip"),
           disabled: !this.hasContent,
           run: this.copyContent,
+        },
+        {
+          key: "download",
+          icon: "tm-download-icon",
+          tooltip: this.$t("i18nCommon.TMTextEditor.downloadTooltip"),
+          disabled: !this.hasContent,
+          run: this.downloadContent,
         },
       ];
       if (!this.effectiveReadOnly) {
@@ -239,11 +250,23 @@ export default {
             },
           );
         }
+      }
+      if (this.enableHighlight) {
+        actions.push({
+          key: "more",
+          icon: "tm-more-action-icon",
+          tooltip: this.$t("i18nCommon.TMTextEditor.moreActionTooltip"),
+          disabled: !this.hasContent,
+          run: this.openEditorMenu,
+        });
+      }
+      if (!this.effectiveReadOnly) {
         actions.push({
           key: "clear",
           icon: "tm-close-icon",
           tooltip: this.$t("i18nCommon.TMTextEditor.clearTooltip"),
           disabled: !this.hasContent,
+          separated: true,
           run: this.clearContent,
         });
       }
@@ -298,6 +321,21 @@ export default {
     enableHighlight: {
       type: Boolean,
       default: false,
+    },
+    /** hướng mặc định của thanh công cụ nổi, true thì dọc, false thì ngang, người dùng tự đổi được */
+    toolbarVertical: {
+      type: Boolean,
+      default: false,
+    },
+    /** khóa cố định để lưu hướng và vị trí thanh công cụ, mỗi chỗ dùng đặt một khóa riêng, không truyền thì không lưu */
+    toolbarCacheKey: {
+      type: String,
+      default: null,
+    },
+    /** tên file khi tải nội dung xuống, không gồm đuôi file, không truyền thì lấy theo label */
+    downloadFileName: {
+      type: String,
+      default: null,
     },
     language: {
       type: String,
@@ -364,11 +402,28 @@ export default {
      * Created by tdmanh1 30/12/2026 pbi <mã> bổ sung nút sao chép
      */
     copyContent() {
-      let content = this.modelValue;
-      if (this.editor) {
-        content = this.editor.getValue();
+      this.$tmUtility.copyToClipboard(this.getDisplayedContent());
+    },
+    /**
+     * Tải toàn bộ nội dung đang hiển thị thành file txt, tên file lấy theo downloadFileName rồi tới label.
+     * Created by tdmanh1 30/12/2026 pbi <mã> bổ sung nút tải nội dung xuống
+     */
+    downloadContent() {
+      let fileName = this.downloadFileName;
+      if (!fileName) {
+        fileName = this.label;
       }
-      this.$tmUtility.copyToClipboard(content);
+      this.$tmUtility.createDownloadFileFromBuffer(
+        this.getDisplayedContent(),
+        "text/plain;charset=utf-8",
+        this.$tmUtility.createFileDownloadName(fileName, { ext: ".txt" }),
+      );
+    },
+    getDisplayedContent() {
+      if (this.editor) {
+        return this.editor.getValue();
+      }
+      return this.modelValue;
     },
     /**
      * Định dạng bằng bộ format đã đăng ký với Monaco cho ngôn ngữ hiện tại.
@@ -407,6 +462,25 @@ export default {
       this.editor.focus();
       this.editor.trigger("tm-editor-toolbar", commandId, null);
       this.updateValueFromEditor();
+    },
+    /**
+     * Mở menu chuột phải có sẵn của Monaco ngay dưới nút vừa bấm, trong menu có cả bảng lệnh F1.
+     * Lệnh editor.action.showContextMenu luôn mở tại con trỏ nhập liệu nên phải gọi thẳng contribution để truyền vị trí.
+     * Created by tdmanh1 30/12/2026 pbi <mã> bổ sung nút chức năng khác cho người dùng không biết bấm chuột phải
+     */
+    openEditorMenu(event) {
+      let menuController = this.editor?.getContribution(
+        "editor.contrib.contextmenu",
+      );
+      if (!menuController) {
+        return;
+      }
+      let buttonRect = event.currentTarget.getBoundingClientRect();
+      this.editor.focus();
+      menuController.showContextMenu({
+        x: buttonRect.left,
+        y: buttonRect.bottom + 4,
+      });
     },
     /**
      * Xoá toàn bộ nội dung, vẫn hoàn tác được bằng Ctrl/Cmd + Z.

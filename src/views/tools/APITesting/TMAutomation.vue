@@ -25,7 +25,9 @@
           iconClass="tm-send-icon"
           v-tooltip="$t('i18nCommon.apiTesting.send')"
         ></TMButton>
+        <!-- tdmanh1 30/12/2026 pbi <mã> đang hiện response thì ô response đã có nút tải xuống riêng -->
         <TMButton
+          v-if="!currentConfigLayout.showReponse"
           :noMargin="true"
           @click="handleDownloadReponse"
           :type="$tmEnum.buttonType.secondary"
@@ -79,11 +81,14 @@
             :style="requestSectionSizeStyle"
           >
             <TMTextEditor
+              :toolbarCacheKey="$options.name"
+              :downloadFileName="requestName"
               :isLabelTop="true"
               v-model="proModeSecranioCode"
               language="javascript"
              
               :enableHighlight="true"
+              :toolbarVertical="true"
               :monacoOptions="proModeMonacoOptions"
               :placeHolder="$t('i18nCommon.apiTesting.scriptExecute')"
               :label="$t('i18nCommon.apiTesting.scriptExecute')"
@@ -102,6 +107,7 @@
             :style="responseSectionSizeStyle"
           >
             <TMAPIResponse
+              :downloadFileName="requestName"
               :statusCode="statusCode"
               :responseTime="responseTime"
               :isLoading="isLoading"

@@ -21,6 +21,7 @@
     <div class="tm-preview-editor">
       <TMMarkdownViewer v-if="renderMarkdown" :source="previewValue" />
       <TMTextEditor
+        :toolbarCacheKey="$options.name"
         v-else
         :modelValue="previewValue"
         :readOnly="true"

@@ -3,6 +3,7 @@
     <div class="flex flex-col container">
       <div class="flex io-section">
         <TMTextEditor
+          :toolbarCacheKey="$options.name + '_first'"
           isLabelTop
           :label="$t('i18nCommon.cosinSimilarity.firstVector')"
           :placeHolder="$t('i18nCommon.cosinSimilarity.vectorPlaceholder')"
@@ -12,6 +13,7 @@
         ></TMTextEditor>
 
         <TMTextEditor
+          :toolbarCacheKey="$options.name + '_second'"
           isLabelTop
           :label="$t('i18nCommon.cosinSimilarity.secondVector')"
           :placeHolder="$t('i18nCommon.cosinSimilarity.vectorPlaceholder')"

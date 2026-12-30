@@ -7,6 +7,7 @@
       >
         <template v-if="!currentConfigLayout.enableFileUpload">
           <TMTextEditor
+            :toolbarCacheKey="$options.name + '_input'"
             isLabelTop
             :enableHighlight="true"
             language="json"
@@ -26,6 +27,7 @@
           </div>
         </template>
         <TMTextEditor
+          :toolbarCacheKey="$options.name + '_output'"
           isLabelTop
           :label="$t('i18nCommon.jsonToPostgreSQL.outputLabel')"
           :readOnly="true"

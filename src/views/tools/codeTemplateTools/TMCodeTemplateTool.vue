@@ -6,6 +6,7 @@
     >
       <div class="flex flex-col editor-area" :style="editorSectionSizeStyle">
         <TMTextEditor
+          :toolbarCacheKey="$options.name"
           :isLabelTop="true"
           :readOnly="true"
           :label="selectedTemplateName"

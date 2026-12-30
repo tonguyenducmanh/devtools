@@ -801,9 +801,11 @@ export default {
     TMTextEditor: {
       clearTooltip: "Clear content",
       copyTooltip: "Copy all content",
+      downloadTooltip: "Download content as a file",
       formatTooltip: "Format content",
       undoTooltip: "Undo",
       redoTooltip: "Redo",
+      moreActionTooltip: "More actions",
       formatNotSupported: "Formatting is not supported for this language",
       sortByKey: "JSON sort by key",
       deserializeAction: "JSON deserialize (recursive)",
@@ -1166,6 +1168,8 @@ export default {
     },
     tmfulltab: {
       dragToolbar: "Click and hold to drag the toolbar",
+      switchToVertical: "Switch toolbar to vertical",
+      switchToHorizontal: "Switch toolbar to horizontal",
     },
     cimbar: {
       tab: {

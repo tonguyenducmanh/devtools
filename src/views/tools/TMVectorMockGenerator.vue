@@ -3,6 +3,7 @@
     <div class="flex flex-col container">
       <div class="flex io-section">
         <TMTextEditor
+          :toolbarCacheKey="$options.name + '_input'"
           isLabelTop
           :label="$t('i18nCommon.vectorMockGenerator.textInput')"
           :placeholder="$t('i18nCommon.vectorMockGenerator.textPlaceholder')"
@@ -12,6 +13,7 @@
         ></TMTextEditor>
 
         <TMTextEditor
+          :toolbarCacheKey="$options.name + '_output'"
           isLabelTop
           :label="$t('i18nCommon.vectorMockGenerator.vectorResult')"
           :placeholder="$t('i18nCommon.vectorMockGenerator.vectorPlaceholder')"

@@ -6,6 +6,7 @@
         :class="{ 'flex-col': currentConfigLayout.splitHorizontal }"
       >
         <TMTextEditor
+          :toolbarCacheKey="$options.name + '_input'"
           isLabelTop
           :enableHighlight="true"
           language="json"
@@ -15,6 +16,7 @@
          
         ></TMTextEditor>
         <TMTextEditor
+          :toolbarCacheKey="$options.name + '_output'"
           isLabelTop
           :label="$t('i18nCommon.JSONToOneLineString.outputLabel')"
           :readOnly="true"
