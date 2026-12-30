@@ -95,18 +95,17 @@ Không được bỏ: kiểm tra dữ liệu đầu vào từ bên ngoài, xử 
 
 ## 5. Comment
 
-Mọi đoạn code đã sửa, method và class đã sửa hoặc tạo mới đều phải có: người sửa, ngày sửa theo dạng dd/MM/yyyy, mã workitem TFS, mục đích sửa.
+Mọi đoạn code đã sửa, method và class đã sửa hoặc tạo mới đều phải có: người sửa, ngày sửa theo dạng dd/MM/yyyy, mục đích sửa. Không cần mã workitem.
 
-- Chưa biết mã workitem thì hỏi user, không tự đặt.
 - Lấy ngày hiện tại từ hệ thống, không đoán.
 - Hàm có hơn 4 tham số thì bỏ phần comment tham số.
-- Mỗi đoạn code chỉ có MỘT comment mô tả tác dụng cuối cùng. Sửa nhiều lần trong cùng một workitem thì cập nhật comment đó, không thêm dòng mới.
+- Mỗi đoạn code chỉ có MỘT comment mô tả tác dụng cuối cùng. Sửa nhiều lần cho cùng một mục đích thì cập nhật comment đó, không thêm dòng mới.
 - Viết câu chữ bình thường, dễ đọc. Trong nội dung comment không dùng ký hiệu thay chữ như mũi tên, + / @ $ % ^. Cú pháp comment, ngày tháng và tên định danh trong code không tính.
 
 Khi cố ý làm cách đơn giản có giới hạn, ghi rõ giới hạn và khi nào cần nâng cấp, bắt đầu bằng `shortcut:`. Ví dụ:
 
 ```
-// tdmanh1 30/12/2026 pbi <mã> shortcut: đang xử lý tuần tự từng đơn, khi số đơn lớn gây chậm thì chuyển sang xử lý theo lô
+// tdmanh1 30/12/2026 shortcut: đang xử lý tuần tự từng đơn, khi số đơn lớn gây chậm thì chuyển sang xử lý theo lô
 ```
 
 Mẫu cho method và class:
@@ -117,7 +116,7 @@ Mẫu cho method và class:
 /// </summary>
 /// <param name="oldOrderRefid">id của đơn hàng đã tồn tại trên kế toán</param>
 /// <param name="order">thông tin chi tiết 1 đơn hàng bên shopee</param>
-/// Created by tdmanh1 02/10/2024 thi công pbi 398382
+/// Created by tdmanh1 02/10/2024
 private bool ValidateBeforeMappingDataWebhook(Guid? oldOrderRefid, ShopeeOrderDetail order)
 ```
 
@@ -133,7 +132,7 @@ Trước khi sửa, chạy `git status` và `git diff HEAD -- <file>` để bi�
 Comment code cũ lại và viết code mới ngay bên dưới, để dễ trace lịch sử.
 
 ```
-// tdmanh1 13/04/2026 fix bug 611306, sửa lỗi đã chia lô đơn hàng nhưng lại dùng list chưa chia lô để gọi api
+// tdmanh1 13/04/2026 sửa lỗi đã chia lô đơn hàng nhưng lại dùng list chưa chia lô để gọi api
 // dẫn tới quá số bản ghi 1 lô tối đa của shopee văng exception
 //ShopeeOrderDTO orders = await _shopeeService.GetOrdersDetailByOrderSNList(orderSNs, databaseConnect);
 ShopeeOrderDTO orders = await _shopeeService.GetOrdersDetailByOrderSNList(batch, databaseConnect);

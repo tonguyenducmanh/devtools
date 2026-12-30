@@ -1,5 +1,6 @@
 import utility from "@/common/TMUtility.js";
 import TMAutomation from "@/common/automation/TMAutomation.js";
+import { appState } from "@/stores/TMAppState.js";
 
 class TMAppStartup {
   constructor() {}
@@ -10,6 +11,9 @@ class TMAppStartup {
   async initialize() {
     let userSetting = await utility.getUserSettings();
     utility.userSettings = userSetting;
+    // tdmanh1 31/12/2026 nạp độ rộng sidebar và subsidebar user đã kéo lần trước
+    appState.sidebarWidth = userSetting["sidebarWidth"];
+    appState.subSidebarWidth = userSetting["subSidebarWidth"];
     let setConfig = TMAutomation.setGlobalInfoBeforeRequest({
       agentURL: userSetting["agentURL"],
     });

@@ -65,8 +65,12 @@ export default {
     rowData: "Dữ liệu dòng",
     tableData: "Dữ liệu bảng",
     subSidebar: {
-      showTooltip: "Hiển thị menu theo tool",
-      hideTooltip: "Ẩn menu theo tool",
+      // tdmanh1 31/12/2026 ẩn hiện bằng cách kéo thay cho nút bấm
+      //showTooltip: "Hiển thị menu theo tool",
+      showTooltip: "Kéo để mở menu theo tool",
+      // tdmanh1 31/12/2026 ẩn hiện bằng cách kéo thay cho nút bấm
+      //hideTooltip: "Ẩn menu theo tool",
+      hideTooltip: "Kéo để đổi độ rộng, kéo sát mép để ẩn",
     },
     shortKeyAction: {
       search: "Tìm kiếm tính năng",
@@ -152,8 +156,12 @@ export default {
       language: {
         switch: "Đổi ngôn ngữ",
       },
-      show: "Hiển thị menu công cụ",
-      hide: "Ẩn menu công cụ",
+      // tdmanh1 31/12/2026 ẩn hiện bằng cách kéo thay cho nút bấm
+      //show: "Hiển thị menu công cụ",
+      show: "Kéo để mở menu công cụ",
+      // tdmanh1 31/12/2026 ẩn hiện bằng cách kéo thay cho nút bấm
+      //hide: "Ẩn menu công cụ",
+      hide: "Kéo để đổi độ rộng, kéo sát mép để ẩn",
     },
     help: {
       title: "Trợ giúp",

@@ -2,8 +2,9 @@
   <div
     class="tm-resizer"
     :class="[`direction-${direction}`, { dragging: isDragging }]"
-    @mousedown="startDrag"
-    @touchstart="startDrag"
+    @pointerdown="startDrag"
+    @pointermove="onDrag"
+    @lostpointercapture="stopDrag"
   >
     <div class="tm-resizer-handle">
       <div class="tm-resizer-line"></div>
@@ -12,8 +13,14 @@
 </template>
 
 <script>
+/**
+ * Thanh kéo thả đổi kích thước 2 vùng cạnh nhau.
+ * tdmanh1 31/12/2026 chuyển sang pointer event kèm pointer capture để kéo ngang qua iframe
+ * không bị khựng, trả thêm số px đã kéo và sự kiện bắt đầu, kết thúc kéo
+ */
 export default {
   name: "TMResizer",
+  emits: ["resizeStart", "resize", "resizeEnd"],
   props: {
     /**
      * Hướng resize: horizontal (ngang) hoặc vertical (dọc)
@@ -56,45 +63,34 @@ export default {
   },
 
   methods: {
+    getPointerPos(e) {
+      if (this.isHorizontal) {
+        return e.clientX;
+      }
+      return e.clientY;
+    },
+
     startDrag(e) {
-      e.preventDefault();
+      // chỉ nhận chuột trái, ngón tay hoặc bút đầu tiên
+      if (e.button !== 0 || !e.isPrimary) return;
+
       this.isDragging = true;
+      this.startPos = this.getPointerPos(e);
 
-      // Lấy vị trí bắt đầu
-      this.startPos = this.isHorizontal
-        ? e.touches
-          ? e.touches[0].clientX
-          : e.clientX
-        : e.touches
-          ? e.touches[0].clientY
-          : e.clientY;
+      // Giữ con trỏ ở thanh kéo, kể cả khi rê ra ngoài hoặc đi qua iframe
+      this.$el.setPointerCapture(e.pointerId);
 
-      // Thêm event listeners
-      document.addEventListener("mousemove", this.onDrag);
-      document.addEventListener("mouseup", this.stopDrag);
-      document.addEventListener("touchmove", this.onDrag);
-      document.addEventListener("touchend", this.stopDrag);
-
-      // Thêm class vào body để tránh select text khi drag
+      // Tránh select text khi drag
       document.body.style.userSelect = "none";
-      document.body.style.cursor = this.isHorizontal
-        ? "col-resize"
-        : "row-resize";
+
+      this.$emit("resizeStart");
     },
 
     onDrag(e) {
       if (!this.isDragging) return;
 
-      e.preventDefault();
-
       // Lấy vị trí hiện tại
-      const currentPos = this.isHorizontal
-        ? e.touches
-          ? e.touches[0].clientX
-          : e.clientX
-        : e.touches
-          ? e.touches[0].clientY
-          : e.clientY;
+      const currentPos = this.getPointerPos(e);
 
       // Lấy container cha
       const container = this.$el.parentElement;
@@ -122,21 +118,16 @@ export default {
       this.$emit("resize", {
         leftSize: newSize,
         rightSize: 100 - newSize,
+        delta: currentPos - this.startPos,
       });
     },
 
     stopDrag() {
+      if (!this.isDragging) return;
+
       this.isDragging = false;
-
-      // Xóa event listeners
-      document.removeEventListener("mousemove", this.onDrag);
-      document.removeEventListener("mouseup", this.stopDrag);
-      document.removeEventListener("touchmove", this.onDrag);
-      document.removeEventListener("touchend", this.stopDrag);
-
-      // Xóa style tạm
       document.body.style.userSelect = "";
-      document.body.style.cursor = "";
+      this.$emit("resizeEnd");
     },
   },
 
@@ -156,6 +147,8 @@ export default {
   /* kéo dài hết chiều ngang vị trí để thanh kéo luôn tràn hết panel,
   nhiều nơi parent dùng align-items: center nên không set sẽ bị co lại */
   align-self: stretch;
+  /* để thao tác vuốt trên màn hình cảm ứng là kéo, không phải cuộn trang */
+  touch-action: none;
 }
 
 /* Horizontal resizer - thanh dọc, kéo theo chiều ngang */

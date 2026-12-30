@@ -16,6 +16,7 @@
       v-if="showSideBar || zenMode"
       class="tm-sidebar"
       :class="sidebarClass"
+      :style="sidebarWidthStyle"
       @mouseenter="onZenMouseEnter"
       @mouseleave="onZenMouseLeave"
     >
@@ -52,6 +53,7 @@
       </div>
     </div>
 
+    <!-- tdmanh1 31/12/2026 thay nút ẩn hiện bằng thanh kéo độ rộng, kéo nhỏ hết cỡ thì ẩn
     <TMToggleArea
       v-if="!zenMode"
       :collapsed="!showSideBar"
@@ -63,6 +65,15 @@
           : $t('i18nCommon.sidebar.show')
       "
       @toggle="toggleSidebar"
+    />
+    -->
+    <TMResizer
+      v-if="!zenMode"
+      direction="horizontal"
+      v-tooltip="resizerTooltip"
+      @resizeStart="onSidebarResizeStart"
+      @resize="onSidebarResize"
+      @resizeEnd="onSidebarResizeEnd"
     />
 
     <!-- Flyout: mở theo hướng còn chỗ (mặc định sang phải, tự lật nếu sát mép) -->
@@ -92,7 +103,9 @@
 
 <script>
 import { getSidebarItems } from "@/stores/TMToolConfigs.js";
-import TMToggleArea from "@/components/TMToggleArea.vue";
+// tdmanh1 31/12/2026 thay TMToggleArea bằng TMResizer (đăng ký global)
+//import TMToggleArea from "@/components/TMToggleArea.vue";
+import TMResizableSidebarMixin from "@/mixins/TMResizableSidebarMixin.js";
 import TMFlyoutPanel from "@/components/TMFlyoutPanel.vue";
 import { useTabManager } from "@/stores/TMTabManager.js";
 import { useFlyout } from "@/common/plugin/TMUseFlyout.js";
@@ -101,7 +114,9 @@ import { appState } from "@/stores/TMAppState.js";
 
 export default {
   name: "TMSidebar",
-  components: { TMToggleArea, TMFlyoutPanel },
+  //components: { TMToggleArea, TMFlyoutPanel },
+  components: { TMFlyoutPanel },
+  mixins: [TMResizableSidebarMixin],
 
   setup() {
     const { openTab } = useTabManager();
@@ -130,6 +145,8 @@ export default {
       showSideBar: true,
       zenHover: false,
       zenHideTimer: null,
+      sidebarWidthKey: "sidebarWidth",
+      sidebarMinWidth: 190,
     };
   },
 
@@ -145,20 +162,35 @@ export default {
     },
     containerClass() {
       return {
-        "tm-sidebar-container-collapsed": !this.showSideBar,
+        //"tm-sidebar-container-collapsed": !this.showSideBar,
+        // tdmanh1 31/12/2026 ngoài zen mode thì thanh kéo đã là khoảng cách với vùng nội dung
+        "tm-sidebar-container-collapsed": !this.showSideBar || !this.zenMode,
         "tm-sidebar-container--right": this.isRight,
       };
     },
-    /** Nút thu gọn luôn nằm ở mép trong của cột (trái với cột dọc) */
-    toggleEdge() {
-      return this.isRight ? "right" : "left";
+    // tdmanh1 31/12/2026 thay nút ẩn hiện bằng thanh kéo độ rộng
+    // /** Nút thu gọn luôn nằm ở mép trong của cột (trái với cột dọc) */
+    // toggleEdge() {
+    //   return this.isRight ? "right" : "left";
+    // },
+    // /**
+    //  * Cột bên phải đặt nút thu gọn ở đầu cột (start) cho khỏi nằm giữa
+    //  * đè lên vùng nội dung; cột bên trái giữ căn giữa như cũ.
+    //  */
+    // toggleAlign() {
+    //   return this.isRight ? "start" : "center";
+    // },
+    isSidebarOnRight() {
+      return this.isRight;
     },
-    /**
-     * Cột bên phải đặt nút thu gọn ở đầu cột (start) cho khỏi nằm giữa
-     * đè lên vùng nội dung; cột bên trái giữ căn giữa như cũ.
-     */
-    toggleAlign() {
-      return this.isRight ? "start" : "center";
+    isSidebarOpen() {
+      return this.showSideBar;
+    },
+    resizerTooltip() {
+      if (this.showSideBar) {
+        return this.$t("i18nCommon.sidebar.hide");
+      }
+      return this.$t("i18nCommon.sidebar.show");
     },
     /** Menu con mở sang trái khi cột ở bên phải, sang phải khi ở bên trái */
     flyoutPlacement() {
@@ -212,9 +244,20 @@ export default {
       me.showSideBar = await me.$tmUtility.getUserSettings("showSideBar");
     },
 
-    async toggleSidebar() {
+    // tdmanh1 31/12/2026 thay nút ẩn hiện bằng thanh kéo độ rộng
+    // async toggleSidebar() {
+    //   let me = this;
+    //   me.showSideBar = !me.showSideBar;
+    //   await me.$tmUtility.saveUserSettings("showSideBar", me.showSideBar);
+    // },
+    getSidebarMaxWidth() {
+      return window.innerWidth / 2;
+    },
+    setSidebarOpen(isOpen) {
+      this.showSideBar = isOpen;
+    },
+    async saveSidebarOpen() {
       let me = this;
-      me.showSideBar = !me.showSideBar;
       await me.$tmUtility.saveUserSettings("showSideBar", me.showSideBar);
     },
 
@@ -273,6 +316,8 @@ export default {
 <style lang="scss" scoped>
 .tm-sidebar-container {
   position: relative;
+  // tdmanh1 31/12/2026 xếp sidebar và thanh kéo cạnh nhau
+  display: flex;
   height: 100%;
   margin-right: var(--padding);
 }
@@ -283,6 +328,8 @@ export default {
 
 // Cột dọc bên phải: đảo khoảng cách so với cột bên trái
 .tm-sidebar-container--right {
+  // tdmanh1 31/12/2026 cột bên phải thì thanh kéo nằm ở mép trái
+  flex-direction: row-reverse;
   margin-right: unset;
   margin-left: var(--padding);
 
@@ -290,21 +337,21 @@ export default {
     margin-left: unset;
   }
 
-  // Nút thu gọn phải nằm ở mép TRONG của cột (bên trái, quay về phía vùng
-  // nội dung). TMToggleArea với edge="right" lại đặt nút ở mép phải của
-  // element cha, tức là lọt ra ngoài màn hình — phải kéo về mép trái.
-  // --padding bên trong nút là 10px do TMToggleArea tự set.
-  :deep(.tm-toggle-button) {
-    right: unset;
-    left: calc(-1 * var(--padding));
-  }
+  // tdmanh1 31/12/2026 không còn nút ẩn hiện nên không cần căn lại vị trí nút
+  // :deep(.tm-toggle-button) {
+  //   right: unset;
+  //   left: calc(-1 * var(--padding));
+  // }
 }
 
 .tm-sidebar {
   position: relative;
-  width: 190px;
-  min-width: 190px;
-  max-width: 190px;
+  // tdmanh1 31/12/2026 độ rộng lấy từ sidebarWidthStyle, tối đa nửa màn hình
+  // width: 190px;
+  // min-width: 190px;
+  // max-width: 190px;
+  flex-shrink: 0;
+  max-width: 50vw;
   height: 100%;
   background-color: var(--bg-main-color);
   display: flex;

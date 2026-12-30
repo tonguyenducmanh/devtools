@@ -65,8 +65,12 @@ export default {
     rowData: "Row data",
     tableData: "Table data",
     subSidebar: {
-      showTooltip: "Show menu tool",
-      hideTooltip: "Hide menu tool",
+      // tdmanh1 31/12/2026 ẩn hiện bằng cách kéo thay cho nút bấm
+      //showTooltip: "Show menu tool",
+      showTooltip: "Drag to open the tool menu",
+      // tdmanh1 31/12/2026 ẩn hiện bằng cách kéo thay cho nút bấm
+      //hideTooltip: "Hide menu tool",
+      hideTooltip: "Drag to resize, drag to the edge to hide",
     },
     shortKeyAction: {
       search: "Search feature",
@@ -151,8 +155,12 @@ export default {
       language: {
         switch: "Switch language",
       },
-      show: "Show sidebar menu",
-      hide: "Hide sidebar menu",
+      // tdmanh1 31/12/2026 ẩn hiện bằng cách kéo thay cho nút bấm
+      //show: "Show sidebar menu",
+      show: "Drag to open the sidebar menu",
+      // tdmanh1 31/12/2026 ẩn hiện bằng cách kéo thay cho nút bấm
+      //hide: "Hide sidebar menu",
+      hide: "Drag to resize, drag to the edge to hide",
     },
     help: {
       title: "Help",

@@ -248,7 +248,10 @@ export default {
 }
 
 .text-nowrap {
-  max-width: 230px;
+  // tdmanh1 31/12/2026 chữ giãn theo độ rộng sidebar thay vì cố định
+  // max-width: 230px;
+  flex: 1;
+  min-width: 0;
 
   div {
     overflow: hidden;

@@ -11,6 +11,7 @@
     Các slot (menu, main) bên trong .tm-sub-sidebar-content được cuộn theo.
   -->
   <div
+    ref="wrapper"
     class="flex flex-col tm-sub-sidebar-wrapper"
     :class="{
       'tm-sub-sidebar-wrapper--zen': zenMode,
@@ -27,14 +28,29 @@
         'tm-sub-sidebar-zen': zenMode,
       }"
     >
-      <!-- phần thanh border ngăn cách main area và sidebar area -->
+      <!-- tdmanh1 31/12/2026 thanh ngăn cách main area và sidebar area, kéo để đổi độ rộng,
+      kéo nhỏ hết cỡ thì ẩn
       <div v-show="showContent" class="divide"></div>
-      <div v-show="showContent" class="flex flex-col tm-sub-sidebar-content">
+      -->
+      <TMResizer
+        v-if="!zenMode"
+        direction="horizontal"
+        v-tooltip="resizerTooltip"
+        @resizeStart="onSidebarResizeStart"
+        @resize="onSidebarResize"
+        @resizeEnd="onSidebarResizeEnd"
+      />
+      <div
+        v-show="showContent"
+        class="flex flex-col tm-sub-sidebar-content"
+        :style="sidebarWidthStyle"
+      >
         <div v-show="$slots.menu" class="tm-sidebar-menu">
           <slot name="menu" />
         </div>
         <slot name="main" />
       </div>
+      <!-- tdmanh1 31/12/2026 thay nút ẩn hiện bằng TMResizer ở trên
       <TMToggleArea
         v-if="!zenMode"
         :class="{ 'tm-sub-sidebar-collaspe-toggle': !modelValue }"
@@ -43,17 +59,21 @@
         edge="right"
         @toggle="toggleSidebar"
       />
+      -->
     </div>
     <!-- hết phần nội dung sidebar -->
   </div>
 </template>
 
 <script>
-import TMToggleArea from "@/components/TMToggleArea.vue";
+// tdmanh1 31/12/2026 thay TMToggleArea bằng TMResizer (đăng ký global)
+//import TMToggleArea from "@/components/TMToggleArea.vue";
+import TMResizableSidebarMixin from "@/mixins/TMResizableSidebarMixin.js";
 import { appState } from "@/stores/TMAppState.js";
 export default {
   name: "TMSubSidebar",
-  components: { TMToggleArea },
+  //components: { TMToggleArea },
+  mixins: [TMResizableSidebarMixin],
   emits: ["update:modelValue", "toggleSidebar"],
   props: {
     modelValue: {
@@ -74,6 +94,9 @@ export default {
       open: false,
       zenHover: false,
       zenHideTimer: null,
+      sidebarWidthKey: "subSidebarWidth",
+      sidebarMinWidth: 300,
+      isSidebarOnRight: true,
     };
   },
   beforeUnmount() {
@@ -90,10 +113,21 @@ export default {
         this.zenHover = false;
       }, 400);
     },
-    async toggleSidebar() {
-      let me = this;
-      me.$emit("update:modelValue", !me.modelValue);
-      me.$emit("toggleSidebar");
+    // tdmanh1 31/12/2026 thay nút ẩn hiện bằng thanh kéo độ rộng
+    // async toggleSidebar() {
+    //   let me = this;
+    //   me.$emit("update:modelValue", !me.modelValue);
+    //   me.$emit("toggleSidebar");
+    // },
+    getSidebarMaxWidth() {
+      return this.$refs.wrapper.parentElement.clientWidth / 2;
+    },
+    setSidebarOpen(isOpen) {
+      this.$emit("update:modelValue", isOpen);
+    },
+    saveSidebarOpen() {
+      // tool cha nghe sự kiện này để lưu currentConfigLayout
+      this.$emit("toggleSidebar");
     },
   },
   computed: {
@@ -102,6 +136,15 @@ export default {
     },
     showContent() {
       return appState.zenMode || this.modelValue;
+    },
+    isSidebarOpen() {
+      return this.modelValue;
+    },
+    resizerTooltip() {
+      if (this.modelValue) {
+        return this.computedHideTooltip;
+      }
+      return this.computedShowTooltip;
     },
     computedShowTooltip() {
       let me = this;
@@ -126,25 +169,33 @@ export default {
 <style lang="scss" scoped>
 .tm-sub-sidebar-wrapper {
   height: 100%;
+  // tdmanh1 31/12/2026 không để main area ép nhỏ, cũng không chiếm quá nửa tool khi thu nhỏ cửa sổ
+  // (cộng thêm phần lề và thanh kéo nằm ngoài độ rộng nội dung)
+  flex-shrink: 0;
+  max-width: calc(50% + 2 * var(--padding));
 }
 
 .tm-sub-sidebar {
   flex: 1;
   min-height: 0;
   position: relative;
+  max-width: 100%;
   margin-left: var(--padding);
   .tm-sub-sidebar-content {
-    width: 300px;
+    // tdmanh1 31/12/2026 độ rộng lấy từ sidebarWidthStyle
+    // width: 300px;
+    min-width: 0;
     height: 100%;
     position: relative;
     padding-left: var(--padding);
   }
-  .divide {
-    width: var(--padding);
-    height: 100%;
-    background-color: var(--bg-layer-color);
-    border-radius: var(--border-radius);
-  }
+  // tdmanh1 31/12/2026 TMResizer thay cho thanh ngăn cách cũ
+  // .divide {
+  //   width: var(--padding);
+  //   height: 100%;
+  //   background-color: var(--bg-layer-color);
+  //   border-radius: var(--border-radius);
+  // }
 }
 .tm-sub-sidebar-zen {
   margin-left: unset;
@@ -155,9 +206,10 @@ export default {
 .tm-sub-sidebar-collaspe {
   margin-left: unset;
 }
-.tm-sub-sidebar-collaspe-toggle {
-  margin-right: var(--padding);
-}
+// tdmanh1 31/12/2026 không còn nút ẩn hiện
+// .tm-sub-sidebar-collaspe-toggle {
+//   margin-right: var(--padding);
+// }
 .tm-sidebar-menu {
   width: 100%;
   // background-color: var(--bg-layer-color);
@@ -191,9 +243,10 @@ export default {
   overflow: hidden;
   padding: var(--padding);
 
-  .divide {
-    display: none;
-  }
+  // tdmanh1 31/12/2026 zen mode không render TMResizer nên không cần ẩn
+  // .divide {
+  //   display: none;
+  // }
 
   &:hover,
   &.tm-sub-sidebar-wrapper--zen-hover {
