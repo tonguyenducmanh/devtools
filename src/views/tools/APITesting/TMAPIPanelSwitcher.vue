@@ -107,6 +107,14 @@ export default {
   gap: var(--padding);
 }
 
+.tm-header-options-left {
+  flex-shrink: 0;
+}
+
+.tm-header-options-right {
+  min-width: 0;
+}
+
 .tm-header-option {
   cursor: pointer;
   color: var(--tm-monaco-text-inactive);

@@ -270,11 +270,6 @@ export default {
   border: none;
   background: transparent;
   color: inherit;
-  // nằm trong toolbar thì icon to bằng các icon cùng hàng, không theo cỡ của TMButton
-  :deep(.tm-icon) {
-    width: 20px;
-    height: 20px;
-  }
   &:hover {
     border: none;
     background: transparent;

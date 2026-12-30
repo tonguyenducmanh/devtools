@@ -73,7 +73,7 @@
             </div>
           </template>
           <template #toolbar-right>
-            <div class="flex" style="margin-left: 16px">
+            <div class="flex">
               <div
                 v-if="!isConnected && !isConnecting"
                 v-tooltip="$t('i18nCommon.ultraViewer.connect')"

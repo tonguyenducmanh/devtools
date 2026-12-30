@@ -294,6 +294,8 @@ export default {
 </script>
 
 <style scoped lang="scss">
+@use "@/styles/tm_control.scss" as control;
+
 .tm-full-tab-wrapper {
   position: relative;
   width: 100%;
@@ -325,13 +327,15 @@ export default {
   top: 0;
   left: 50%;
   display: flex;
-  gap: 4px;
-  background-color: var(--bg-layer-color);
-  // tdmanh1 30/12/2026 pbi <mã> viền giống thanh công cụ nổi TMFloatingToolbar, đang dính mép trên thì bỏ viền trên
+  gap: 2px;
+  background-color: var(--bg-main-color);
+  color: var(--text-primary-color);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  // tdmanh1 30/12/2026 pbi <mã> kích thước, màu, viền giống thanh công cụ nổi TMFloatingToolbar, đang dính mép trên thì bỏ viền trên
   border: 1px solid var(--focus-color);
   border-top: none;
   border-radius: 0 0 var(--border-radius) var(--border-radius);
-  padding: 4px;
+  padding: 2px;
   transition: all 0.3s ease-in-out;
   z-index: 1001;
   transform: translateX(-50%) translateY(calc(-100% + 8px));
@@ -343,7 +347,6 @@ export default {
   &:hover {
     opacity: 1;
     transform: translateX(-50%) translateY(0);
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
     pointer-events: auto;
   }
 
@@ -354,6 +357,7 @@ export default {
   }
 
   &.toolbar-dragged {
+    opacity: 1;
     transform: none;
     border-top: 1px solid var(--focus-color);
     border-radius: var(--border-radius);
@@ -367,18 +371,11 @@ export default {
   &.toolbar-dragging {
     transition: none;
     opacity: 1;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.6);
     pointer-events: auto;
   }
 
   .toolbar-drag-handle {
     cursor: grab;
-
-    &:hover {
-      background-color: var(--focus-color);
-      color: var(--selected-item-text-color);
-      box-shadow: inset 0 0 0 1px var(--border-color);
-    }
   }
 
   &.toolbar-dragging .toolbar-drag-handle {
@@ -386,24 +383,44 @@ export default {
   }
 
   :deep(.toolbar-btn) {
-    width: 28px;
-    height: 28px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: var(--border-radius);
+    @include control.group-item;
+    width: var(--small-component-height);
     cursor: pointer;
     pointer-events: auto;
+    transition:
+      background-color 0.15s ease,
+      color 0.15s ease,
+      transform 0.1s ease;
 
-    &:hover {
-      background-color: var(--focus-color);
-      color: var(--selected-item-text-color);
-      box-shadow: inset 0 0 0 1px var(--border-color);
+    .tm-icon {
+      @include control.icon;
+    }
+
+    &:hover:not(.toolbar-btn-disabled) {
+      @include control.accent;
+    }
+
+    &:active:not(.toolbar-btn-disabled):not(.toolbar-drag-handle) {
+      @include control.pressed;
+    }
+  }
+
+  :deep(.toolbar-btn-disabled) {
+    opacity: 0.4;
+    cursor: default;
+
+    .tm-icon {
+      cursor: default;
+    }
+
+    // nút TMUpload bên trong cũng tự mờ khi bị khóa, bỏ đi để không mờ hai lần
+    .tm-button-readonly {
+      opacity: 1;
     }
   }
 
   .tm-toolbar-utility-area {
-    gap: var(--padding);
+    gap: 2px;
     pointer-events: auto;
   }
 }

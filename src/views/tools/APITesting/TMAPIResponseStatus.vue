@@ -1,7 +1,11 @@
 <template>
-  <div>
+  <div class="status-wrap">
     <div class="status-info" v-if="statusCode">
-      <div class="status-badge" :class="statusClass">
+      <div
+        class="status-badge"
+        :class="statusClass"
+        v-tooltip="statusText"
+      >
         {{ statusText }}
       </div>
       <div class="response-time" v-if="responseTime">{{ responseTime }}ms</div>
@@ -83,38 +87,52 @@ export default {
 </script>
 
 <style scoped lang="scss">
+// tdmanh1 30/12/2026 pbi <mã> nhãn trạng thái nhuộm nhạt giống nút chính, vừa trong thanh header 22px
+.status-wrap,
+.status-info {
+  min-width: 0;
+}
+
 .status-info {
   display: flex;
   align-items: center;
   gap: var(--padding);
-  background-color: var(--bg-secondary);
-  border-radius: var(--border-radius-component);
+  font-size: var(--font-size-small);
+  line-height: 16px;
+  white-space: nowrap;
 }
 
 .status-badge {
-  border-radius: var(--border-radius-component);
-  padding: 0 var(--padding);
+  --status-color: var(--text-secondary-color);
+  // ô hẹp thì rút gọn tên trạng thái, luôn giữ lại thời gian chạy
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 0 6px;
+  border-radius: 4px;
+  background-color: color-mix(in srgb, var(--status-color) 18%, transparent);
+  // pha với màu chữ của theme để đủ tương phản ở cả theme sáng và tối
+  color: color-mix(in srgb, var(--status-color) 60%, var(--text-primary-color));
   font-weight: 600;
-  color: white;
 }
 
 .status-badge.success {
-  background-color: #10b981;
+  --status-color: #10b981;
 }
 
 .status-badge.redirect {
-  background-color: #3b82f6;
+  --status-color: #3b82f6;
 }
 
 .status-badge.client-error {
-  background-color: #f59e0b;
+  --status-color: #f59e0b;
 }
 
 .status-badge.server-error {
-  background-color: #ef4444;
+  --status-color: #ef4444;
 }
 
 .response-time {
-  color: var(--text-secondary);
+  flex-shrink: 0;
+  color: var(--text-secondary-color);
 }
 </style>
