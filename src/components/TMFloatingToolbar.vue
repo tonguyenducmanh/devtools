@@ -154,9 +154,9 @@ export default {
   width: max-content;
   max-width: calc(100% - 8px);
   padding: 2px;
-  border: 1px solid var(--border-color);
+  border: 1px solid var(--focus-color);
   border-radius: var(--border-radius);
-  background-color: var(--bg-layer-color);
+  background-color: var(--bg-main-color);
   color: var(--text-primary-color);
   user-select: none;
 }
