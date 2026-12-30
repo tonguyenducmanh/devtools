@@ -9,6 +9,7 @@
     :style="toolbarStyle"
   >
     <div
+      ref="dragHandle"
       class="tm-floating-toolbar__btn tm-floating-toolbar__drag-handle"
       v-tooltip="dragTooltip"
       @pointerdown="startDrag"
@@ -92,6 +93,8 @@ export default {
       // null nghĩa là chưa kéo, thanh công cụ nằm ở góc trên bên phải, dạng dọc thì góc trên bên trái
       position: null,
       isDragging: false,
+      // tdmanh1 31/12/2026 người dùng chủ động kéo tràn cạnh dưới hoặc cạnh phải của khung
+      isOverflow: false,
       isVertical: this.vertical,
       // đọc cache xong mới hiện để thanh công cụ không nháy từ mặc định sang hướng và vị trí đã lưu
       isLayoutLoaded: false,
@@ -149,7 +152,8 @@ export default {
     this.loadLayout();
   },
   mounted() {
-    // khung chứa hoặc thanh công cụ đổi kích thước thì kéo thanh công cụ về trong khung
+    // khung chứa hoặc thanh công cụ đổi kích thước thì kéo thanh công cụ về trong khung,
+    // tdmanh1 31/12/2026 nếu người dùng đã chủ động kéo tràn thì chỉ giữ cho nút kéo còn hiện
     this.resizeObserver = new ResizeObserver(() => {
       if (this.position) {
         this.moveTo(this.position.left, this.position.top);
@@ -183,6 +187,7 @@ export default {
         let position = layout?.position;
         if (Number.isFinite(position?.left) && Number.isFinite(position?.top)) {
           this.position = { left: position.left, top: position.top };
+          this.isOverflow = layout.isOverflow === true;
         }
       } catch (error) {
         console.error("Load toolbar layout failed:", error);
@@ -201,7 +206,12 @@ export default {
       try {
         await this.$tmCache.set(
           this.$tmEnum.cacheConfig.FloatingToolbarLayout,
-          { isVertical: this.isVertical, position: this.position },
+          //{ isVertical: this.isVertical, position: this.position },
+          {
+            isVertical: this.isVertical,
+            position: this.position,
+            isOverflow: this.isOverflow,
+          },
           { id: this.cacheKey },
         );
       } catch (error) {
@@ -243,10 +253,13 @@ export default {
         return;
       }
       let parentRect = this.$el.parentElement.getBoundingClientRect();
+      // đang kéo thì cho tràn, vị trí mới quyết định có còn tràn hay không
+      this.isOverflow = true;
       this.moveTo(
         e.clientX - parentRect.left - this.dragOffsetX,
         e.clientY - parentRect.top - this.dragOffsetY,
       );
+      this.isOverflow = this.isOutOfParent();
     },
     stopDrag() {
       if (!this.isDragging) {
@@ -256,7 +269,9 @@ export default {
       this.saveLayout();
     },
     /**
-     * Đặt vị trí thanh công cụ, luôn giới hạn trong khung chứa
+     * Đặt vị trí thanh công cụ, luôn giới hạn trong khung chứa.
+     * tdmanh1 31/12/2026 khi isOverflow thì được tràn cạnh dưới và cạnh phải giống cửa sổ Windows,
+     * chỉ cần nút kéo còn nằm trọn trong khung để kéo ngược lại được
      */
     moveTo(left, top) {
       let parentEl = this.$el.parentElement;
@@ -264,12 +279,35 @@ export default {
       if (!parentEl?.clientWidth || !this.$el.offsetWidth) {
         return;
       }
-      let maxLeft = parentEl.clientWidth - this.$el.offsetWidth - EDGE_GAP;
-      let maxTop = parentEl.clientHeight - this.$el.offsetHeight - EDGE_GAP;
+      //let maxLeft = parentEl.clientWidth - this.$el.offsetWidth - EDGE_GAP;
+      //let maxTop = parentEl.clientHeight - this.$el.offsetHeight - EDGE_GAP;
+      let visibleWidth = this.$el.offsetWidth;
+      let visibleHeight = this.$el.offsetHeight;
+      if (this.isOverflow) {
+        let handleEl = this.$refs.dragHandle;
+        visibleWidth = handleEl.offsetLeft + handleEl.offsetWidth;
+        visibleHeight = handleEl.offsetTop + handleEl.offsetHeight;
+      }
+      let maxLeft = parentEl.clientWidth - visibleWidth - EDGE_GAP;
+      let maxTop = parentEl.clientHeight - visibleHeight - EDGE_GAP;
       this.position = {
         left: Math.max(EDGE_GAP, Math.min(left, maxLeft)),
         top: Math.max(EDGE_GAP, Math.min(top, maxTop)),
       };
+    },
+    /**
+     * Vị trí hiện tại có làm thanh công cụ tràn ra ngoài khung chứa không
+     * Created by tdmanh1 31/12/2026
+     */
+    isOutOfParent() {
+      let parentEl = this.$el.parentElement;
+      if (!parentEl || !this.position) {
+        return false;
+      }
+      return (
+        this.position.left + this.$el.offsetWidth > parentEl.clientWidth ||
+        this.position.top + this.$el.offsetHeight > parentEl.clientHeight
+      );
     },
   },
 };

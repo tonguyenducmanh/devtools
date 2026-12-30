@@ -969,6 +969,8 @@ export default {
   }
   .textarea-wrapper {
     position: relative;
+    // tdmanh1 31/12/2026 cắt phần thanh công cụ nổi kéo tràn, dùng clip để không sinh vùng cuộn
+    overflow: clip;
     width: 100%;
     height: 100%;
   }
@@ -997,6 +999,8 @@ export default {
       display: flex;
       flex-direction: column;
       position: relative;
+      // tdmanh1 31/12/2026 cắt phần thanh công cụ nổi kéo tràn để không đè lên footer
+      overflow: clip;
     }
 
     // Monaco mount point
