@@ -799,7 +799,7 @@ export default {
       copyTooltip: "Sao chép toàn bộ nội dung",
       formatTooltip: "Định dạng nội dung",
       undoTooltip: "Hoàn tác",
-      redoTooltip: "Làm lại",
+      redoTooltip: "Khôi phục thao tác vừa hoàn tác",
       formatNotSupported: "Ngôn ngữ này chưa hỗ trợ định dạng",
       sortByKey: "JSON sắp xếp theo key",
       deserializeAction: "JSON deserialize đệ quy",

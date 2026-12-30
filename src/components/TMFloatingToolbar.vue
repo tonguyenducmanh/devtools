@@ -1,5 +1,6 @@
 <template>
   <div
+    v-show="hasActiveAction"
     class="tm-floating-toolbar"
     :class="{ 'tm-floating-toolbar-dragging': isDragging }"
     :style="toolbarStyle"
@@ -64,6 +65,13 @@ export default {
     };
   },
   computed: {
+    /**
+     * Còn ít nhất một nút bấm được thì mới hiện thanh công cụ.
+     * Created by tdmanh1 30/12/2026 pbi <mã> ẩn thanh công cụ khi mọi nút đều bị vô hiệu hóa
+     */
+    hasActiveAction() {
+      return this.actions.some((action) => !action.disabled);
+    },
     dragTooltip() {
       // đang kéo thì ẩn tooltip để không che nội dung
       if (this.isDragging) {
@@ -158,11 +166,9 @@ export default {
   border-radius: var(--border-radius);
   background-color: var(--bg-main-color);
   color: var(--text-primary-color);
+  // tdmanh1 30/12/2026 pbi <mã> đổ bóng giống tooltip trong tm_tooltip.scss
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
   user-select: none;
-}
-
-.tm-floating-toolbar-dragging {
-  box-shadow: var(--box-shadow);
 }
 
 .tm-floating-toolbar__btn {
