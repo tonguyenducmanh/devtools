@@ -45,6 +45,20 @@
   color: var(--selected-item-text-color);
 }
 
+// nút chính lúc bình thường: chỉ nhuộm nhạt để còn chỗ cho hover và bấm khác biệt rõ
+@mixin accent-soft {
+  border-color: color-mix(in srgb, var(--focus-color) 40%, var(--border-color));
+  background-color: color-mix(in srgb, var(--focus-color) 12%, var(--bg-main-color));
+  color: var(--focus-color);
+}
+
+// đang nhấn giữ: đậm hơn hover và lún xuống
+@mixin pressed {
+  background-color: color-mix(in srgb, var(--focus-color) 75%, #000);
+  color: var(--selected-item-text-color);
+  transform: scale(0.94);
+}
+
 // khung gom nhiều nút hoặc nhiều tab, cao đúng bằng một ô nhập
 @mixin group {
   @include surface;

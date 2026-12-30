@@ -266,7 +266,6 @@ export default {
           icon: "tm-close-icon",
           tooltip: this.$t("i18nCommon.TMTextEditor.clearTooltip"),
           disabled: !this.hasContent,
-          separated: true,
           run: this.clearContent,
         });
       }
@@ -1086,8 +1085,6 @@ export default {
     width: 100%;
     height: 100%;
     padding: var(--padding);
-    // chừa chỗ phía trên để dòng đầu không bị thanh công cụ nổi che
-    padding-top: calc(var(--small-component-height) + 20px);
     background-color: var(--bg-main-color);
     color: var(--text-primary-color);
     font-size: var(--font-size-medium);

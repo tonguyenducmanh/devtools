@@ -84,15 +84,14 @@ export default {
   height: var(--base-component-height);
   margin: var(--padding);
   padding: 0 var(--padding-x-medium);
-  border-color: transparent;
-  background-color: var(--btn-primary-bg);
-  color: var(--selected-item-text-color);
+  @include control.accent-soft;
   white-space: nowrap;
   cursor: pointer;
   transition:
     background-color 0.15s ease,
     border-color 0.15s ease,
-    color 0.15s ease;
+    color 0.15s ease,
+    transform 0.1s ease;
 }
 
 .tm-button-secondary {
@@ -106,9 +105,8 @@ export default {
   border-color: var(--focus-color);
 }
 
-// nút chính vốn đã là màu nhấn nên hover thì đậm hơn một chút
-.tm-button:not(.tm-button-secondary):hover:not(:disabled) {
-  background-color: color-mix(in srgb, var(--btn-primary-bg) 85%, #000);
+.tm-button:active:not(:disabled) {
+  @include control.pressed;
 }
 
 .tm-button:focus-visible {

@@ -271,26 +271,34 @@ export default {
   height: 100%;
   .tm-input-source-textbox {
     position: relative;
+    // chừa chỗ phía dưới để cuộn hết nội dung thì dòng cuối không nằm dưới các ô tùy chọn
+    :deep(textarea) {
+      padding-bottom: calc(var(--base-component-height) + 2 * var(--padding));
+    }
   }
   .tm-row-num {
     position: absolute;
-    top: var(--padding);
-    // tdmanh1 30/12/2026 pbi <mã> chuyển số dòng sang trái để không bị thanh công cụ của ô nhập che
+    bottom: 1px;
+    // tdmanh1 30/12/2026 pbi <mã> chuyển số dòng xuống góc dưới bên trái để không đè lên nội dung và thanh công cụ
     //right: var(--padding);
-    left: var(--padding);
-    font-size: var(--font-size-medium);
+    left: 1px;
+    padding: 0 calc(var(--padding) - 1px);
+    line-height: calc(var(--base-component-height) + 2 * var(--padding));
+    border-radius: var(--border-radius-component);
+    background-color: var(--bg-main-color);
+    font-size: var(--font-size-medium-rare);
   }
   .tm-row-num:hover {
     opacity: 0.5;
   }
   .tm-seperate {
     position: absolute;
-    bottom: 0;
-    right: 0;
+    // lùi 1px để nền không đè lên viền của ô nhập
+    bottom: 1px;
+    right: 1px;
     width: fit-content;
-    :deep(.tm-input .tm-label) {
-      font-size: var(--font-size-medium);
-    }
+    border-radius: var(--border-radius-component);
+    background-color: var(--bg-main-color);
     :deep(.tm-input .tm-label:hover) {
       opacity: 0.5;
     }

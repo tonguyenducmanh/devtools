@@ -34,7 +34,6 @@
       :key="action.key"
       type="button"
       class="tm-floating-toolbar__btn"
-      :class="{ 'tm-floating-toolbar__btn-separated': action.separated }"
       v-tooltip="getActionTooltip(action)"
       :aria-label="action.tooltip"
       :disabled="action.disabled"
@@ -59,7 +58,7 @@ const EDGE_GAP = 4;
 export default {
   name: "TMFloatingToolbar",
   props: {
-    /** danh sách nút, mỗi phần tử gồm key, icon, tooltip, disabled, run, separated (đặt cách xa nút phía trước) */
+    /** danh sách nút, mỗi phần tử gồm key, icon, tooltip, disabled, run */
     actions: {
       type: Array,
       default: () => [],
@@ -267,6 +266,8 @@ export default {
 </script>
 
 <style lang="scss" scoped>
+@use "@/styles/tm_control.scss" as control;
+
 .tm-floating-toolbar {
   position: absolute;
   top: 8px;
@@ -314,11 +315,19 @@ export default {
   background-color: transparent;
   color: inherit;
   cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease,
+    transform 0.1s ease;
 
   &:hover:not(:disabled),
   &:focus-visible {
     background-color: var(--focus-color);
     color: var(--selected-item-text-color);
+  }
+
+  &:active:not(:disabled) {
+    @include control.pressed;
   }
 
   &:disabled {
@@ -330,16 +339,6 @@ export default {
     width: 16px;
     height: 16px;
   }
-}
-
-// tdmanh1 30/12/2026 pbi <mã> tách nút dễ gây mất dữ liệu ra xa để tránh bấm nhầm
-.tm-floating-toolbar__btn-separated {
-  margin-left: 16px;
-}
-
-.tm-floating-toolbar-vertical .tm-floating-toolbar__btn-separated {
-  margin-left: 0;
-  margin-top: 16px;
 }
 
 .tm-floating-toolbar__drag-handle {
