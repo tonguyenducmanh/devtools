@@ -272,7 +272,9 @@ export default {
   .tm-row-num {
     position: absolute;
     top: var(--padding);
-    right: var(--padding);
+    // tdmanh1 30/12/2026 pbi <mã> chuyển số dòng sang trái để không bị thanh công cụ của ô nhập che
+    //right: var(--padding);
+    left: var(--padding);
     font-size: var(--font-size-medium);
   }
   .tm-row-num:hover {

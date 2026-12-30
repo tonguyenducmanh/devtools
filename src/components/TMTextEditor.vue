@@ -17,7 +17,6 @@
       class="textarea-wrapper"
       :class="{
         'tm-textarea-hightlight-wrap-text': wrapText,
-        'tm-textarea-clearable': !effectiveReadOnly,
       }"
     >
       <!-- Editor area -->
@@ -31,17 +30,11 @@
         <div class="tm-monaco-body">
           <!-- Monaco mount point -->
           <div ref="textareaWrap" class="tm-monaco-editor-wrap"></div>
-          <button
-            v-if="isShowClearButton"
-            type="button"
-            class="tm-textarea-clear"
-            :style="{ right: `${clearButtonOffset}px` }"
-            v-tooltip="$t('i18nCommon.TMTextEditor.clearTooltip')"
-            :aria-label="$t('i18nCommon.TMTextEditor.clearTooltip')"
-            @click="clearContent"
-          >
-            <TMIcon icon="tm-close-icon" />
-          </button>
+          <TMFloatingToolbar
+            v-if="enableHighlight"
+            :actions="toolbarActions"
+            :rightOffset="toolbarRightOffset"
+          />
         </div>
         <!-- Footer — sibling của editor wrap, nằm bên dưới -->
         <div v-if="isShowFooter" class="tm-monaco-footer">
@@ -103,16 +96,11 @@
         autocomplete="off"
         ref="textarea"
       />
-      <button
-        v-if="!enableHighlight && isShowClearButton"
-        type="button"
-        class="tm-textarea-clear"
-        v-tooltip="$t('i18nCommon.TMTextEditor.clearTooltip')"
-        :aria-label="$t('i18nCommon.TMTextEditor.clearTooltip')"
-        @click="clearContent"
-      >
-        <TMIcon icon="tm-close-icon" />
-      </button>
+      <TMFloatingToolbar
+        v-if="!enableHighlight"
+        :actions="toolbarActions"
+        :rightOffset="18"
+      />
     </div>
   </div>
 </template>
@@ -125,11 +113,13 @@ import { getMonacoActionsByLanguage } from "@/monarch/TMMonacoActionConfig.js";
 import { resolveLanguageFeature } from "@/monarch/TMLanguageFeatureRegistry.js";
 import { TM_DEFAULT_MONACO_LANGUAGE } from "@/monarch/TMMonacoConstants.js";
 import _ from "@/common/TMCommonFunction.js";
+import TMFloatingToolbar from "@/components/TMFloatingToolbar.vue";
 import eventBus from "@/common/event/TMEventBus.js";
 import { TMEnumEventBus } from "@/common/event/TMEnumEventBus.js";
 
 export default {
   name: "TMTextEditor",
+  components: { TMFloatingToolbar },
   mixins: [TMStylePremitiveMixin],
 
   created() {
@@ -200,14 +190,64 @@ export default {
       return this.isPreviewing ? true : this.readOnly;
     },
     /**
-     * Chỉ hiện nút xoá khi được phép sửa và đang có nội dung.
      * Monaco chỉ đồng bộ v-model khi blur nên phải theo dõi riêng nội dung editor.
      */
-    isShowClearButton() {
-      let hasContent = this.enableHighlight
-        ? this.editorHasContent
-        : !!this.modelValue;
-      return !this.effectiveReadOnly && hasContent;
+    hasContent() {
+      if (this.enableHighlight) {
+        return this.editorHasContent;
+      }
+      return !!this.modelValue;
+    },
+    /**
+     * Danh sách nút trên thanh công cụ nổi. Chế độ chỉ đọc chỉ có nút sao chép,
+     * định dạng và hoàn tác/làm lại dùng tính năng có sẵn của Monaco nên không có ở textarea thường.
+     * Created by tdmanh1 30/12/2026 pbi <mã> bổ sung nút sao chép, định dạng, hoàn tác, làm lại
+     */
+    toolbarActions() {
+      let actions = [
+        {
+          key: "copy",
+          icon: "tm-copy-icon",
+          tooltip: this.$t("i18nCommon.TMTextEditor.copyTooltip"),
+          disabled: !this.hasContent,
+          run: this.copyContent,
+        },
+      ];
+      if (!this.effectiveReadOnly) {
+        if (this.enableHighlight) {
+          actions.push(
+            {
+              key: "format",
+              icon: "tm-format-icon",
+              tooltip: this.$t("i18nCommon.TMTextEditor.formatTooltip"),
+              disabled: !this.hasContent,
+              run: this.formatContent,
+            },
+            {
+              key: "undo",
+              icon: "tm-undo-icon",
+              tooltip: this.$t("i18nCommon.TMTextEditor.undoTooltip"),
+              disabled: !this.canUndo,
+              run: this.undoContent,
+            },
+            {
+              key: "redo",
+              icon: "tm-redo-icon",
+              tooltip: this.$t("i18nCommon.TMTextEditor.redoTooltip"),
+              disabled: !this.canRedo,
+              run: this.redoContent,
+            },
+          );
+        }
+        actions.push({
+          key: "clear",
+          icon: "tm-close-icon",
+          tooltip: this.$t("i18nCommon.TMTextEditor.clearTooltip"),
+          disabled: !this.hasContent,
+          run: this.clearContent,
+        });
+      }
+      return actions;
     },
   },
   props: {
@@ -280,8 +320,10 @@ export default {
       isProgrammaticChange: false,
       wrapText: true,
       editorHasContent: false,
-      // khoảng cách từ nút xoá tới mép phải editor (chừa minimap + scrollbar)
-      clearButtonOffset: 8,
+      canUndo: false,
+      canRedo: false,
+      // khoảng cách từ thanh công cụ tới mép phải editor (chừa minimap + scrollbar)
+      toolbarRightOffset: 8,
     };
   },
   watch: {
@@ -316,6 +358,55 @@ export default {
       if (me.$refs[me.inputId]) {
         me.$refs[me.inputId].focus();
       }
+    },
+    /**
+     * Sao chép toàn bộ nội dung đang hiển thị (đang xem trước thì sao chép bản xem trước).
+     * Created by tdmanh1 30/12/2026 pbi <mã> bổ sung nút sao chép
+     */
+    copyContent() {
+      let content = this.modelValue;
+      if (this.editor) {
+        content = this.editor.getValue();
+      }
+      this.$tmUtility.copyToClipboard(content);
+    },
+    /**
+     * Định dạng bằng bộ format đã đăng ký với Monaco cho ngôn ngữ hiện tại.
+     * Created by tdmanh1 30/12/2026 pbi <mã> bổ sung nút định dạng
+     */
+    async formatContent() {
+      let formatAction = this.editor?.getAction("editor.action.formatDocument");
+      if (!formatAction?.isSupported()) {
+        this.$tmToast?.warning(
+          this.$t("i18nCommon.TMTextEditor.formatNotSupported"),
+        );
+        return;
+      }
+      try {
+        await formatAction.run();
+        this.updateValueFromEditor();
+      } catch (error) {
+        console.error("Format content failed:", error);
+        this.notifyError();
+      }
+    },
+    undoContent() {
+      this.triggerEditorCommand("undo");
+    },
+    redoContent() {
+      this.triggerEditorCommand("redo");
+    },
+    /**
+     * Chạy lệnh có sẵn của Monaco rồi đồng bộ v-model.
+     * Created by tdmanh1 30/12/2026 pbi <mã> bổ sung nút hoàn tác, làm lại
+     */
+    triggerEditorCommand(commandId) {
+      if (!this.editor) {
+        return;
+      }
+      this.editor.focus();
+      this.editor.trigger("tm-editor-toolbar", commandId, null);
+      this.updateValueFromEditor();
     },
     /**
      * Xoá toàn bộ nội dung, vẫn hoàn tác được bằng Ctrl/Cmd + Z.
@@ -432,9 +523,9 @@ export default {
         me.editor = monaco.editor.create(me.$refs.textareaWrap, configObject);
 
         me.editorHasContent = !!me.editor.getValue();
-        me.updateClearButtonOffset();
+        me.updateToolbarRightOffset();
         me.editor.onDidLayoutChange(function () {
-          me.updateClearButtonOffset();
+          me.updateToolbarRightOffset();
         });
 
         // Đăng ký custom action theo language (context menu, keybinding, ...)
@@ -453,7 +544,10 @@ export default {
         // Khi thay đổi nội dung bằng code (preview/in đẹp) thì không emit để tránh
         // Lan truyền sự kiện Monaco vào lưu history (gây DataCloneError IndexedDB).
         me.editor.onDidChangeModelContent(function () {
-          me.editorHasContent = me.editor.getModel().getValueLength() > 0;
+          let model = me.editor.getModel();
+          me.editorHasContent = model.getValueLength() > 0;
+          me.canUndo = model.canUndo();
+          me.canRedo = model.canRedo();
           if (me.isProgrammaticChange) {
             return;
           }
@@ -500,10 +594,10 @@ export default {
         me.$emit("update:modelValue", editorVal);
       }
     },
-    updateClearButtonOffset() {
+    updateToolbarRightOffset() {
       let layout = this.editor?.getLayoutInfo();
       if (layout) {
-        this.clearButtonOffset =
+        this.toolbarRightOffset =
           layout.minimap.minimapWidth + layout.verticalScrollbarWidth + 8;
       }
     },
@@ -740,6 +834,8 @@ export default {
       me.editor = null;
       me.editorModel = null;
       me.editorHasContent = false;
+      me.canUndo = false;
+      me.canRedo = false;
       me.isPreviewing = false;
       me.previewOriginalValue = null;
       me.previewOriginalReadOnly = false;
@@ -788,7 +884,7 @@ export default {
       border-color: var(--focus-color);
     }
 
-    // Khung chứa editor + nút xoá — chiếm hết chiều cao còn lại
+    // Khung chứa editor + thanh công cụ nổi — chiếm hết chiều cao còn lại
     .tm-monaco-body {
       flex: 1;
       min-height: 0;
@@ -916,6 +1012,8 @@ export default {
     width: 100%;
     height: 100%;
     padding: var(--padding);
+    // chừa chỗ phía trên để dòng đầu không bị thanh công cụ nổi che
+    padding-top: calc(var(--small-component-height) + 20px);
     background-color: var(--bg-thirt-color);
     color: var(--text-primary-color);
     font-size: var(--font-size-medium);
@@ -945,42 +1043,6 @@ export default {
 
   .fix-size {
     resize: none;
-  }
-
-  // chừa chỗ để chữ không bị nút xoá che
-  .tm-textarea-clearable textarea {
-    padding-right: calc(var(--padding) + 32px);
-  }
-
-  .tm-textarea-clear {
-    position: absolute;
-    top: 8px;
-    right: 18px;
-    // thấp hơn find widget của Monaco để không che hộp tìm kiếm
-    z-index: 5;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 25px;
-    height: 25px;
-    padding: 0;
-    border: 1px solid var(--border-color);
-    border-radius: var(--border-radius);
-    background-color: var(--bg-main-color);
-    color: var(--text-primary-color);
-    cursor: pointer;
-    opacity: 0.7;
-
-    &:hover,
-    &:focus-visible {
-      opacity: 1;
-      border-color: var(--focus-color);
-    }
-
-    .tm-icon {
-      width: 16px;
-      height: 16px;
-    }
   }
 }
 

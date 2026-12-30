@@ -800,6 +800,11 @@ export default {
     },
     TMTextEditor: {
       clearTooltip: "Clear content",
+      copyTooltip: "Copy all content",
+      formatTooltip: "Format content",
+      undoTooltip: "Undo",
+      redoTooltip: "Redo",
+      formatNotSupported: "Formatting is not supported for this language",
       sortByKey: "JSON sort by key",
       deserializeAction: "JSON deserialize (recursive)",
       preview: "Preview",

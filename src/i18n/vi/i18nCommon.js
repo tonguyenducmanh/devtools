@@ -796,6 +796,11 @@ export default {
     },
     TMTextEditor: {
       clearTooltip: "Xoá nội dung",
+      copyTooltip: "Sao chép toàn bộ nội dung",
+      formatTooltip: "Định dạng nội dung",
+      undoTooltip: "Hoàn tác",
+      redoTooltip: "Làm lại",
+      formatNotSupported: "Ngôn ngữ này chưa hỗ trợ định dạng",
       sortByKey: "JSON sắp xếp theo key",
       deserializeAction: "JSON deserialize đệ quy",
       preview: "Xem trước",
