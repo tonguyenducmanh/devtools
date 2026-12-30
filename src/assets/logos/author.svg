@@ -1,52 +1,80 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -78 1284 337" fill="currentColor" aria-hidden="true" focusable="false">
-  <path class="author-guide" pathLength="1" d="M-60 0H1324"/>
-  <path class="author-guide" pathLength="1" d="M1324 200H-60"/>
+  <clipPath id="author-ruler-x"><rect class="author-wipe-x" style="transform-origin:-100px 0" x="-100" y="-174" width="1464" height="60"/></clipPath>
+  <clipPath id="author-ruler-y"><rect class="author-wipe-y" style="transform-origin:0 -104px" x="-160" y="-104" width="80" height="404"/></clipPath>
+  <g class="author-ruler" clip-path="url(#author-ruler-x)"><path d="M-100 -132H1364M-90 -132v-6M-80 -132v-6M-70 -132v-6M-60 -132v-6M-40 -132v-6M-30 -132v-6M-20 -132v-6M-10 -132v-6M10 -132v-6M20 -132v-6M30 -132v-6M40 -132v-6M60 -132v-6M70 -132v-6M80 -132v-6M90 -132v-6M110 -132v-6M120 -132v-6M130 -132v-6M140 -132v-6M160 -132v-6M170 -132v-6M180 -132v-6M190 -132v-6M210 -132v-6M220 -132v-6M230 -132v-6M240 -132v-6M260 -132v-6M270 -132v-6M280 -132v-6M290 -132v-6M310 -132v-6M320 -132v-6M330 -132v-6M340 -132v-6M360 -132v-6M370 -132v-6M380 -132v-6M390 -132v-6M410 -132v-6M420 -132v-6M430 -132v-6M440 -132v-6M460 -132v-6M470 -132v-6M480 -132v-6M490 -132v-6M510 -132v-6M520 -132v-6M530 -132v-6M540 -132v-6M560 -132v-6M570 -132v-6M580 -132v-6M590 -132v-6M610 -132v-6M620 -132v-6M630 -132v-6M640 -132v-6M660 -132v-6M670 -132v-6M680 -132v-6M690 -132v-6M710 -132v-6M720 -132v-6M730 -132v-6M740 -132v-6M760 -132v-6M770 -132v-6M780 -132v-6M790 -132v-6M810 -132v-6M820 -132v-6M830 -132v-6M840 -132v-6M860 -132v-6M870 -132v-6M880 -132v-6M890 -132v-6M910 -132v-6M920 -132v-6M930 -132v-6M940 -132v-6M960 -132v-6M970 -132v-6M980 -132v-6M990 -132v-6M1010 -132v-6M1020 -132v-6M1030 -132v-6M1040 -132v-6M1060 -132v-6M1070 -132v-6M1080 -132v-6M1090 -132v-6M1110 -132v-6M1120 -132v-6M1130 -132v-6M1140 -132v-6M1160 -132v-6M1170 -132v-6M1180 -132v-6M1190 -132v-6M1210 -132v-6M1220 -132v-6M1230 -132v-6M1240 -132v-6M1260 -132v-6M1270 -132v-6M1280 -132v-6M1290 -132v-6M1310 -132v-6M1320 -132v-6M1330 -132v-6M1340 -132v-6M1360 -132v-6M-50 -132v-10M50 -132v-10M150 -132v-10M250 -132v-10M350 -132v-10M450 -132v-10M550 -132v-10M650 -132v-10M750 -132v-10M850 -132v-10M950 -132v-10M1050 -132v-10M1150 -132v-10M1250 -132v-10M1350 -132v-10M-100 -132v-15M0 -132v-15M100 -132v-15M200 -132v-15M300 -132v-15M400 -132v-15M500 -132v-15M600 -132v-15M700 -132v-15M800 -132v-15M900 -132v-15M1000 -132v-15M1100 -132v-15M1200 -132v-15M1300 -132v-15"/><text x="5" y="-144">0</text><text x="105" y="-144">100</text><text x="205" y="-144">200</text><text x="305" y="-144">300</text><text x="405" y="-144">400</text><text x="505" y="-144">500</text><text x="605" y="-144">600</text><text x="705" y="-144">700</text><text x="805" y="-144">800</text><text x="905" y="-144">900</text><text x="1005" y="-144">1000</text><text x="1105" y="-144">1100</text><text x="1205" y="-144">1200</text><text x="1305" y="-144">1300</text></g>
+  <g class="author-ruler" clip-path="url(#author-ruler-y)"><path d="M-88 -104V300M-88 -90h-6M-88 -80h-6M-88 -70h-6M-88 -60h-6M-88 -40h-6M-88 -30h-6M-88 -20h-6M-88 -10h-6M-88 10h-6M-88 20h-6M-88 30h-6M-88 40h-6M-88 60h-6M-88 70h-6M-88 80h-6M-88 90h-6M-88 110h-6M-88 120h-6M-88 130h-6M-88 140h-6M-88 160h-6M-88 170h-6M-88 180h-6M-88 190h-6M-88 210h-6M-88 220h-6M-88 230h-6M-88 240h-6M-88 260h-6M-88 270h-6M-88 280h-6M-88 290h-6M-88 -50h-10M-88 50h-10M-88 150h-10M-88 250h-10M-88 -100h-15M-88 0h-15M-88 100h-15M-88 200h-15M-88 300h-15"/><text x="-108" y="4" text-anchor="end">0</text><text x="-108" y="104" text-anchor="end">100</text><text x="-108" y="204" text-anchor="end">200</text></g>
+  <path class="author-guide" pathLength="1" style="--delay:0.15s" d="M1384 -28H-120"/>
+  <path class="author-guide" pathLength="1" style="--delay:0.25s" d="M-120 0H1384"/>
+  <path class="author-guide" pathLength="1" style="--delay:0.35s" d="M1384 100H-120"/>
+  <path class="author-guide" pathLength="1" style="--delay:0.45s" d="M-120 200H1384"/>
+  <path class="author-guide author-guide-accent" pathLength="1" style="--delay:0.50s" d="M0 330V-150"/>
+  <path class="author-guide author-guide-accent" pathLength="1" style="--delay:0.57s" d="M162 -150V330"/>
+  <path class="author-guide author-guide-accent" pathLength="1" style="--delay:0.64s" d="M362 330V-150"/>
+  <path class="author-guide author-guide-accent" pathLength="1" style="--delay:0.71s" d="M434 -150V330"/>
+  <path class="author-guide author-guide-accent" pathLength="1" style="--delay:0.78s" d="M654 330V-150"/>
+  <path class="author-guide author-guide-accent" pathLength="1" style="--delay:0.85s" d="M664 -150V330"/>
+  <path class="author-guide author-guide-accent" pathLength="1" style="--delay:0.92s" d="M864 330V-150"/>
+  <path class="author-guide author-guide-accent" pathLength="1" style="--delay:0.99s" d="M880 -150V330"/>
+  <path class="author-guide author-guide-accent" pathLength="1" style="--delay:1.06s" d="M1060 330V-150"/>
+  <path class="author-guide author-guide-accent" pathLength="1" style="--delay:1.13s" d="M1084 -150V330"/>
+  <path class="author-guide author-guide-accent" pathLength="1" style="--delay:1.20s" d="M1264 330V-150"/>
+  <path class="author-guide" pathLength="1" style="--delay:1.20s" d="M162 100A100 100 0 1 1 362 100A100 100 0 1 1 162 100"/>
+  <path class="author-guide" pathLength="1" style="--delay:1.40s" d="M552 0A56 56 0 1 1 664 0A56 56 0 1 1 552 0"/>
+  <path class="author-guide" pathLength="1" style="--delay:1.55s" d="M704 135A37.5 37.5 0 1 1 779 135A37.5 37.5 0 1 1 704 135"/>
+  <path class="author-guide" pathLength="1" style="--delay:1.70s" d="M819.5 200A62 62 0 1 1 943.5 200A62 62 0 1 1 819.5 200"/>
+  <path class="author-guide" pathLength="1" style="--delay:1.80s" d="M1130 100A44 44 0 1 1 1218 100A44 44 0 1 1 1130 100"/>
+  <path class="author-guide" pathLength="1" style="--delay:1.35s" d="M508.1 270L633.9 -70"/>
+  <path class="author-guide" pathLength="1" style="--delay:1.50s" d="M795.5 -70L642.5 270"/>
+  <path class="author-guide" pathLength="1" style="--delay:1.55s" d="M729.7 -70L896.3 270"/>
+  <path class="author-guide" pathLength="1" style="--delay:1.65s" d="M892.6 -70L1103.4 270"/>
+  <g class="author-frame"><rect class="author-area" style="transform-origin:-30px -104px" x="-30" y="-104" width="1324" height="388"/><rect class="author-handle" style="--delay:1.75s" x="-36" y="-110" width="12" height="12" rx="3"/><rect class="author-handle" style="--delay:1.79s" x="626" y="-110" width="12" height="12" rx="3"/><rect class="author-handle" style="--delay:1.83s" x="1288" y="-110" width="12" height="12" rx="3"/><rect class="author-handle" style="--delay:1.87s" x="1288" y="84" width="12" height="12" rx="3"/><rect class="author-handle" style="--delay:1.91s" x="1288" y="278" width="12" height="12" rx="3"/><rect class="author-handle" style="--delay:1.95s" x="626" y="278" width="12" height="12" rx="3"/><rect class="author-handle" style="--delay:1.99s" x="-36" y="278" width="12" height="12" rx="3"/><rect class="author-handle" style="--delay:2.03s" x="-36" y="84" width="12" height="12" rx="3"/><text class="author-size" x="632.0" y="312" text-anchor="middle">1324 × 388</text></g>
   <g transform="translate(0 0)">
-    <path class="author-line" pathLength="1" style="--delay:0.00s" d="M0 1.5H156"/>
-    <path class="author-grow" style="--delay:0.15s;transform-origin:79px 0" d="M56 0H102V200H56Z"/>
-    <path class="author-turn" style="--delay:0.30s;transform-origin:56px 0" d="M0 0H57V56A56 56 0 0 1 0 0Z"/>
-    <circle class="author-dot" style="--delay:0.90s" cx="156" cy="1.5" r="8"/>
+    <path class="author-line" pathLength="1" style="--delay:1.55s" d="M0 1.5H156"/>
+    <path class="author-grow" style="--delay:1.70s;transform-origin:79px 0" d="M56 0H102V200H56Z"/>
+    <path class="author-turn" style="--delay:1.85s;transform-origin:56px 0" d="M0 0H57V56A56 56 0 0 1 0 0Z"/>
+    <circle class="author-dot" style="--delay:2.45s" cx="156" cy="1.5" r="8"/>
   </g>
   <g transform="translate(162 0)">
     <g class="author-spin" style="transform-origin:100px 100px">
-    <path class="author-line" pathLength="1" style="--delay:0.20s" d="M100 1.5A98.5 98.5 0 0 1 100 198.5A98.5 98.5 0 0 1 100 1.5"/>
-    <path class="author-line" pathLength="1" style="--delay:0.35s" d="M100 1.5A46 98.5 0 0 1 100 198.5"/>
-    <path class="author-grow" style="--delay:0.35s;transform-origin:100px 0" d="M100 0A100 100 0 0 0 100 200A46 100 0 0 1 100 0Z"/>
-    <path class="author-grow author-accent" style="--delay:0.60s;transform-origin:100px 200px" d="M200 100A100 100 0 0 1 100 200A46 100 0 0 0 146 100Z"/>
+    <path class="author-line" pathLength="1" style="--delay:1.75s" d="M100 1.5A98.5 98.5 0 0 1 100 198.5A98.5 98.5 0 0 1 100 1.5"/>
+    <path class="author-line" pathLength="1" style="--delay:1.90s" d="M100 1.5A46 98.5 0 0 1 100 198.5"/>
+    <path class="author-grow" style="--delay:1.90s;transform-origin:100px 0" d="M100 0A100 100 0 0 0 100 200A46 100 0 0 1 100 0Z"/>
+    <path class="author-grow author-accent" style="--delay:2.15s;transform-origin:100px 200px" d="M200 100A100 100 0 0 1 100 200A46 100 0 0 0 146 100Z"/>
     </g>
-    <path class="author-rise author-accent" style="--delay:0.95s;transform-origin:100px -28px" d="M100 -76V-28H40Z"/>
-    <path class="author-line" pathLength="1" style="--delay:0.95s" d="M100 -76L160 -28H100"/>
+    <path class="author-rise author-accent" style="--delay:2.50s;transform-origin:100px -28px" d="M100 -76V-28H40Z"/>
+    <path class="author-line" pathLength="1" style="--delay:2.50s" d="M100 -76L160 -28H100"/>
   </g>
   <g transform="translate(434 0)">
-    <path class="author-line" pathLength="1" style="--delay:0.40s" d="M1.5 0V200"/>
-    <path class="author-grow" style="--delay:0.50s;transform-origin:0 0" d="M0 0H54L112 166L100 200Z"/>
-    <path class="author-turn author-accent" style="--delay:0.75s;transform-origin:174px 0" d="M174 0H118A56 56 0 0 0 174 56Z"/>
-    <path class="author-line" pathLength="1" style="--delay:0.65s" d="M100 200L174 0"/>
-    <path class="author-rise" style="--delay:0.60s;transform-origin:197px 200px" d="M174 0H220V200H174Z"/>
-    <circle class="author-dot" style="--delay:1.20s" cx="1.5" cy="200" r="8"/>
+    <path class="author-line" pathLength="1" style="--delay:1.95s" d="M1.5 0V200"/>
+    <path class="author-grow" style="--delay:2.05s;transform-origin:0 0" d="M0 0H54L112 166L100 200Z"/>
+    <path class="author-turn author-accent" style="--delay:2.30s;transform-origin:174px 0" d="M174 0H118A56 56 0 0 0 174 56Z"/>
+    <path class="author-line" pathLength="1" style="--delay:2.20s" d="M100 200L174 0"/>
+    <path class="author-rise" style="--delay:2.15s;transform-origin:197px 200px" d="M174 0H220V200H174Z"/>
+    <circle class="author-dot" style="--delay:2.75s" cx="1.5" cy="200" r="8"/>
   </g>
   <g transform="translate(664 0)">
-    <path class="author-line" pathLength="1" style="--delay:0.60s" d="M100 0L10 200"/>
-    <path class="author-grow" style="--delay:0.70s;transform-origin:100px 0" d="M100 0L198 200H144L78 49Z"/>
-    <path class="author-line" pathLength="1" style="--delay:0.95s" d="M39 135H116"/>
-    <path class="author-grow author-accent" style="--delay:1.05s;transform-origin:77.5px 135px" d="M40 135A37.5 37.5 0 0 0 115 135Z"/>
-    <circle class="author-dot" style="--delay:1.35s" cx="10" cy="200" r="8"/>
+    <path class="author-line" pathLength="1" style="--delay:2.15s" d="M100 0L10 200"/>
+    <path class="author-grow" style="--delay:2.25s;transform-origin:100px 0" d="M100 0L198 200H144L78 49Z"/>
+    <path class="author-line" pathLength="1" style="--delay:2.50s" d="M39 135H116"/>
+    <path class="author-grow author-accent" style="--delay:2.60s;transform-origin:77.5px 135px" d="M40 135A37.5 37.5 0 0 0 115 135Z"/>
+    <circle class="author-dot" style="--delay:2.90s" cx="10" cy="200" r="8"/>
   </g>
   <g transform="translate(880 0)">
-    <path class="author-line" pathLength="1" style="--delay:0.80s" d="M1.5 0V200"/>
-    <path class="author-grow" style="--delay:0.90s;transform-origin:0 0" d="M0 0H56L180 200H124Z"/>
-    <path class="author-line" pathLength="1" style="--delay:0.95s" d="M178.5 200V0"/>
-    <path class="author-turn author-accent" style="--delay:1.10s;transform-origin:1.5px 200px" d="M1.5 200V138A62 62 0 0 1 63.5 200Z"/>
-    <circle class="author-dot" style="--delay:1.50s" cx="178.5" cy="0" r="8"/>
+    <path class="author-line" pathLength="1" style="--delay:2.35s" d="M1.5 0V200"/>
+    <path class="author-grow" style="--delay:2.45s;transform-origin:0 0" d="M0 0H56L180 200H124Z"/>
+    <path class="author-line" pathLength="1" style="--delay:2.50s" d="M178.5 200V0"/>
+    <path class="author-turn author-accent" style="--delay:2.65s;transform-origin:1.5px 200px" d="M1.5 200V138A62 62 0 0 1 63.5 200Z"/>
+    <circle class="author-dot" style="--delay:3.05s" cx="178.5" cy="0" r="8"/>
   </g>
   <g transform="translate(1084 0)">
-    <path class="author-grow" style="--delay:1.00s;transform-origin:23px 0" d="M0 0H46V200H0Z"/>
-    <path class="author-rise" style="--delay:1.10s;transform-origin:157px 200px" d="M134 0H180V200H134Z"/>
-    <path class="author-line" pathLength="1" style="--delay:1.20s" d="M46 100H134"/>
+    <path class="author-grow" style="--delay:2.55s;transform-origin:23px 0" d="M0 0H46V200H0Z"/>
+    <path class="author-rise" style="--delay:2.65s;transform-origin:157px 200px" d="M134 0H180V200H134Z"/>
+    <path class="author-line" pathLength="1" style="--delay:2.75s" d="M46 100H134"/>
     <g class="author-spin" style="transform-origin:90px 100px">
-    <path class="author-rise author-accent" style="--delay:1.30s;transform-origin:90px 100px" d="M46 100A44 44 0 0 1 134 100Z"/>
-    <path class="author-line" pathLength="1" style="--delay:1.30s" d="M46 100A44 44 0 0 0 134 100"/>
+    <path class="author-rise author-accent" style="--delay:2.85s;transform-origin:90px 100px" d="M46 100A44 44 0 0 1 134 100Z"/>
+    <path class="author-line" pathLength="1" style="--delay:2.85s" d="M46 100A44 44 0 0 0 134 100"/>
     </g>
   </g>
   <circle class="author-drop author-accent" cx="764" cy="240" r="17"/>
+  <g transform="translate(1294 284)"><path class="author-cursor" style="--from-x:-1324px;--from-y:-388px" d="M0 0V33L9 25.5L15 39.5L21.5 36.5L15.5 23H27Z"/></g>
 </svg>

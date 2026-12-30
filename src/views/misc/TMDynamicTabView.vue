@@ -150,8 +150,8 @@ support cùng 1 tính năng được phép hiển thị thành nhiều lần
         </KeepAlive>
       </template>
 
-      <!-- zero tabs mode: show Welcome -->
-      <TMWelcome v-else />
+      <!-- zero tabs mode: show Welcome, đồng ý điều khoản rồi mới hiện -->
+      <TMWelcome v-else-if="agreementAccepted" />
     </div>
 
     <!-- Tab preview overlay (Alt+A / Alt+D / Alt+Q) -->
@@ -253,6 +253,9 @@ export default {
     };
   },
   computed: {
+    agreementAccepted() {
+      return appState.agreementAccepted;
+    },
     zenMode: {
       get() {
         return appState.zenMode;

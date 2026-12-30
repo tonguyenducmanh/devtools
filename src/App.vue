@@ -97,6 +97,7 @@ export default {
       let cacheKey = me.$tmEnum.cacheConfig.AgreementAccepted;
       let accepted = await me.$tmCache.get(cacheKey);
       if (accepted) {
+        appState.agreementAccepted = true;
         return;
       }
       await TMDialogUtil.showPopup({
@@ -104,7 +105,11 @@ export default {
         ownerForm: me,
         props: {},
         param: {},
-        callback: () => me.$tmCache.set(cacheKey, true),
+        callback: () => {
+          // tdmanh1 30/12/2026 pbi <mã> đồng ý xong mới cho màn welcome hiện ra và chạy hiệu ứng
+          appState.agreementAccepted = true;
+          me.$tmCache.set(cacheKey, true);
+        },
       });
     },
   },
