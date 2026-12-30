@@ -37,36 +37,38 @@
             ]"
           ></TMInput>
         </div>
-        <TMButton
-          v-if="currentMockId"
-          :noMargin="true"
-          @click="saveRequest"
-          iconClass="tm-save-icon"
-          v-tooltip="$t('i18nCommon.APIMocking.save')"
-        />
-        <TMButton
-          v-else
-          :noMargin="true"
-          @click="saveRequest"
-          iconClass="tm-save-icon"
-          v-tooltip="$t('i18nCommon.APIMocking.addNew')"
-        />
-        <TMButton
-          v-if="currentMockId"
-          @click="createNewMock"
-          :type="$tmEnum.buttonType.secondary"
-          :noMargin="true"
-          iconClass="tm-new-file-icon"
-          v-tooltip="$t('i18nCommon.APIMocking.createNew')"
-        ></TMButton>
-        <TMButton
-          v-if="currentMockId"
-          @click="copyCURL"
-          :type="$tmEnum.buttonType.secondary"
-          :noMargin="true"
-          iconClass="tm-copy-icon"
-          v-tooltip="$t('i18nCommon.APIMocking.copyCURL')"
-        ></TMButton>
+        <div class="tm-button-group">
+          <TMButton
+            v-if="currentMockId"
+            :noMargin="true"
+            @click="saveRequest"
+            iconClass="tm-save-icon"
+            v-tooltip="$t('i18nCommon.APIMocking.save')"
+          />
+          <TMButton
+            v-else
+            :noMargin="true"
+            @click="saveRequest"
+            iconClass="tm-save-icon"
+            v-tooltip="$t('i18nCommon.APIMocking.addNew')"
+          />
+          <TMButton
+            v-if="currentMockId"
+            @click="createNewMock"
+            :type="$tmEnum.buttonType.secondary"
+            :noMargin="true"
+            iconClass="tm-new-file-icon"
+            v-tooltip="$t('i18nCommon.APIMocking.createNew')"
+          ></TMButton>
+          <TMButton
+            v-if="currentMockId"
+            @click="copyCURL"
+            :type="$tmEnum.buttonType.secondary"
+            :noMargin="true"
+            iconClass="tm-copy-icon"
+            v-tooltip="$t('i18nCommon.APIMocking.copyCURL')"
+          ></TMButton>
+        </div>
       </div>
       <div class="flex tm-mocking-header">
         <div class="flex flex-one">
@@ -101,20 +103,22 @@
             ]"
           ></TMInput>
         </div>
-        <TMButton
-          :noMargin="true"
-          :type="$tmEnum.buttonType.secondary"
-          @click="importMock"
-          iconClass="tm-import-icon"
-          v-tooltip="$t('i18nCommon.APIMocking.tooltipImportMock')"
-        ></TMButton>
-        <TMButton
-          @click="restartMockServer"
-          :type="$tmEnum.buttonType.secondary"
-          :noMargin="true"
-          iconClass="tm-reload-icon"
-          v-tooltip="$t('i18nCommon.APIMocking.restartMock')"
-        ></TMButton>
+        <div class="tm-button-group">
+          <TMButton
+            :noMargin="true"
+            :type="$tmEnum.buttonType.secondary"
+            @click="importMock"
+            iconClass="tm-import-icon"
+            v-tooltip="$t('i18nCommon.APIMocking.tooltipImportMock')"
+          ></TMButton>
+          <TMButton
+            @click="restartMockServer"
+            :type="$tmEnum.buttonType.secondary"
+            :noMargin="true"
+            iconClass="tm-reload-icon"
+            v-tooltip="$t('i18nCommon.APIMocking.restartMock')"
+          ></TMButton>
+        </div>
       </div>
       <div
         class="flex tm-mocking-content"
@@ -822,15 +826,15 @@ export default {
 }
 
 .tm-base-url {
-  background-color: var(--bg-thirt-color);
+  background-color: var(--bg-main-color);
   height: var(--base-component-height);
   box-sizing: border-box;
   width: fit-content;
   cursor: pointer;
-  padding: var(--padding);
+  padding: 0 var(--padding);
   border: 1px solid var(--border-color);
   outline: none;
-  font-size: var(--font-size-medium);
+  font-size: var(--font-size-medium-rare);
 }
 .tm-base-url:hover {
   border: 1px solid var(--focus-color);

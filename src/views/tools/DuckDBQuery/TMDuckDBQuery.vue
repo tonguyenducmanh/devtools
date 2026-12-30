@@ -18,7 +18,7 @@
           </div>
         </div>
         <!-- nút upload file: đưa file lên nhanh không cần mở sidebar -->
-        <div class="flex header-query-btn">
+        <div class="tm-button-group">
           <div>
             <TMUpload
               icon-class="tm-upload-icon"
@@ -1741,8 +1741,5 @@ export default {
   width: auto;
   height: auto;
   min-width: unset;
-}
-.header-query-btn {
-  gap: var(--padding);
 }
 </style>

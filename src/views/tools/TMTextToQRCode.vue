@@ -8,7 +8,7 @@
             :placeHolder="$t('i18nCommon.textToQRCode.input.placeholder')"
             v-model="textGenQR"
           ></TMTextEditor>
-          <div class="flex flex-col button-generate">
+          <div class="flex-col tm-button-group button-generate">
             <TMButton
               :noMargin="true"
               :readOnly="!textGenQR || isGenerating"
@@ -707,8 +707,6 @@ export default {
   justify-content: center;
 }
 .button-generate {
-  justify-content: flex-start;
-  height: 100%;
-  gap: var(--padding);
+  align-self: flex-start;
 }
 </style>

@@ -1,0 +1,24 @@
+@use "@/styles/tm_control.scss" as control;
+
+// tdmanh1 30/12/2026 pbi <mã> cụm nút chung một khung, không scoped vì nút nằm trong nhiều component (TMButton, TMUpload)
+.tm-button-group {
+  @include control.group;
+  flex-shrink: 0;
+  align-items: center;
+
+  .tm-button.tm-button-icon {
+    @include control.group-item;
+    width: var(--small-component-height);
+    // borderRadiusStyle gán bo góc bằng style inline
+    border-radius: var(--border-radius-inner) !important;
+    border-color: transparent;
+  }
+}
+
+// các ô ghép liền nhau (combobox với input) dùng chung một đường viền
+.tm-combobox.tm-combobox-no-margin + .tm-combobox.tm-combobox-no-margin,
+.tm-combobox.tm-combobox-no-margin + .tm-input.tm-input-no-margin,
+.tm-combobox.tm-combobox-no-margin + .tm-base-url,
+.tm-base-url + .tm-input.tm-input-no-margin {
+  margin-left: -1px;
+}

@@ -12,21 +12,23 @@
               @selected="convertQRCode"
             ></TMUpload>
           </div>
-          <TMButton
-            :noMargin="true"
-            @click="convertQRCode"
-            :readOnly="isLoading"
-            iconClass="tm-send-icon"
-            v-tooltip="$t('i18nCommon.qrCodeToText.convert')"
-          ></TMButton>
-          <TMButton
-            @click="copyResult"
-            :noMargin="true"
-            :type="$tmEnum.buttonType.secondary"
-            :readOnly="isLoading"
-            iconClass="tm-copy-icon"
-            v-tooltip="$t('i18nCommon.qrCodeToText.copy')"
-          ></TMButton>
+          <div class="tm-button-group">
+            <TMButton
+              :noMargin="true"
+              @click="convertQRCode"
+              :readOnly="isLoading"
+              iconClass="tm-send-icon"
+              v-tooltip="$t('i18nCommon.qrCodeToText.convert')"
+            ></TMButton>
+            <TMButton
+              @click="copyResult"
+              :noMargin="true"
+              :type="$tmEnum.buttonType.secondary"
+              :readOnly="isLoading"
+              iconClass="tm-copy-icon"
+              v-tooltip="$t('i18nCommon.qrCodeToText.copy')"
+            ></TMButton>
+          </div>
         </div>
         <div class="flex flex-col response-loading" v-if="isLoading">
           <TMLoading />

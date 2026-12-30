@@ -10,65 +10,67 @@
             :placeHolder="$t('i18nCommon.apiTesting.scriptName')"
           ></TMInput>
         </div>
-        <TMButton
-          v-if="isLoading"
-          :noMargin="true"
-          @click="handleCancelRequest"
-          :type="$tmEnum.buttonType.secondary"
-          iconClass="tm-cancel-icon"
-          v-tooltip="$t('i18nCommon.apiTesting.cancel')"
-        />
-        <TMButton
-          v-else
-          :noMargin="true"
-          @click="handleSend"
-          iconClass="tm-send-icon"
-          v-tooltip="$t('i18nCommon.apiTesting.send')"
-        ></TMButton>
-        <!-- tdmanh1 30/12/2026 pbi <mã> đang hiện response thì ô response đã có nút tải xuống riêng -->
-        <TMButton
-          v-if="!currentConfigLayout.showReponse"
-          :noMargin="true"
-          @click="handleDownloadReponse"
-          :type="$tmEnum.buttonType.secondary"
-          iconClass="tm-download-icon"
-          v-tooltip="$t('i18nCommon.apiTesting.downloadReponse')"
-        ></TMButton>
-        <TMUpload
-          v-tooltip="{
-            text: $t('i18nCommon.apiTesting.importCollectionZipTooltip'),
-            maxWidth: '500px',
-          }"
-          iconClass="tm-upload-icon"
-          :accept="'.zip'"
-          @change="importProModeCollectionZip"
-          ref="uploadAreaProMode"
-          :isShowSelect="false"
-        />
-        <TMButton
-          v-if="currentProModeRequestId"
-          :readOnly="isLoadingCollection"
-          @click="createNewScriptRequest"
-          :type="$tmEnum.buttonType.secondary"
-          :noMargin="true"
-          iconClass="tm-new-file-icon"
-          v-tooltip="$t('i18nCommon.apiTesting.createNewRequest')"
-        ></TMButton>
-        <TMButton
-          :readOnly="isLoadingCollection || !requestName"
-          @click="saveProModeRequest"
-          :type="$tmEnum.buttonType.secondary"
-          :noMargin="true"
-          iconClass="tm-save-icon"
-          v-tooltip="$t('i18nCommon.apiTesting.save')"
-        ></TMButton>
-        <TMButton
-          :noMargin="true"
-          @click="showAIDocsPopup"
-          :type="$tmEnum.buttonType.secondary"
-          iconClass="tm-book-icon"
-          v-tooltip="$t('i18nCommon.apiTesting.showAIDocs')"
-        ></TMButton>
+        <div class="tm-button-group">
+          <TMButton
+            v-if="isLoading"
+            :noMargin="true"
+            @click="handleCancelRequest"
+            :type="$tmEnum.buttonType.secondary"
+            iconClass="tm-cancel-icon"
+            v-tooltip="$t('i18nCommon.apiTesting.cancel')"
+          />
+          <TMButton
+            v-else
+            :noMargin="true"
+            @click="handleSend"
+            iconClass="tm-send-icon"
+            v-tooltip="$t('i18nCommon.apiTesting.send')"
+          ></TMButton>
+          <!-- tdmanh1 30/12/2026 pbi <mã> đang hiện response thì ô response đã có nút tải xuống riêng -->
+          <TMButton
+            v-if="!currentConfigLayout.showReponse"
+            :noMargin="true"
+            @click="handleDownloadReponse"
+            :type="$tmEnum.buttonType.secondary"
+            iconClass="tm-download-icon"
+            v-tooltip="$t('i18nCommon.apiTesting.downloadReponse')"
+          ></TMButton>
+          <TMUpload
+            v-tooltip="{
+              text: $t('i18nCommon.apiTesting.importCollectionZipTooltip'),
+              maxWidth: '500px',
+            }"
+            iconClass="tm-upload-icon"
+            :accept="'.zip'"
+            @change="importProModeCollectionZip"
+            ref="uploadAreaProMode"
+            :isShowSelect="false"
+          />
+          <TMButton
+            v-if="currentProModeRequestId"
+            :readOnly="isLoadingCollection"
+            @click="createNewScriptRequest"
+            :type="$tmEnum.buttonType.secondary"
+            :noMargin="true"
+            iconClass="tm-new-file-icon"
+            v-tooltip="$t('i18nCommon.apiTesting.createNewRequest')"
+          ></TMButton>
+          <TMButton
+            :readOnly="isLoadingCollection || !requestName"
+            @click="saveProModeRequest"
+            :type="$tmEnum.buttonType.secondary"
+            :noMargin="true"
+            iconClass="tm-save-icon"
+            v-tooltip="$t('i18nCommon.apiTesting.save')"
+          ></TMButton>
+          <TMButton
+            :noMargin="true"
+            @click="showAIDocsPopup"
+            :type="$tmEnum.buttonType.secondary"
+            iconClass="tm-book-icon"
+            v-tooltip="$t('i18nCommon.apiTesting.showAIDocs')"
+          ></TMButton>
+        </div>
       </div>
       <!-- Content -->
       <div class="tm-api-content">

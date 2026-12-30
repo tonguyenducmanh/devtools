@@ -226,13 +226,14 @@ export default {
 </script>
 
 <style lang="scss" scoped>
+@use "@/styles/tm_control.scss" as control;
+
 .tm-slide-group {
   margin: var(--padding);
 
   .tm-slide-group-label {
     margin-bottom: var(--padding);
-    font-size: var(--font-size-l-medium);
-    color: var(--text-secondary-color);
+    @include control.label;
   }
 }
 
@@ -269,17 +270,20 @@ export default {
   }
 }
 
+// tdmanh1 30/12/2026 pbi <mã> cụm tab dùng chung khung với cụm nút, style theo tm_control.scss
 .tm-slide-group-area {
+  @include control.group;
   position: relative;
-  border-radius: var(--border-radius);
-  gap: 2px;
-  padding: 0;
+  // viền vẽ bằng box-shadow vì slider đo vị trí theo mép ngoài của khung
+  padding: 3px;
+  border: none;
+  box-shadow: inset 0 0 0 1px var(--border-color);
 
   .tm-slide-background {
     position: absolute;
     top: 0;
     left: 0;
-    border-radius: var(--border-radius);
+    border-radius: var(--border-radius-inner);
     transition:
       transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
       width 0.3s cubic-bezier(0.4, 0, 0.2, 1),
@@ -289,18 +293,21 @@ export default {
   }
 
   .tm-slide-item {
+    @include control.group-item;
+    @include control.text;
     position: relative;
-    box-sizing: border-box;
-    cursor: pointer;
-    padding: calc(var(--padding) / 2) var(--padding);
-    border-radius: var(--border-radius);
+    min-width: var(--small-component-height);
+    padding: 0 var(--padding-medium);
     z-index: 1;
+    cursor: pointer;
     transition: color 0.2s ease;
 
-    border: 1px solid transparent;
+    .tm-icon {
+      @include control.icon;
+    }
 
-    &:hover {
-      border: 1px solid var(--focus-color);
+    &:hover:not(.tm-slide-item-selected) {
+      color: var(--focus-color);
     }
   }
 
@@ -312,12 +319,21 @@ export default {
 // Horizontal layout
 .layout-horizontal .tm-slide-group-area {
   flex-direction: row;
+
+  // slider chỉ dịch theo một trục, trục còn lại lấy đúng padding của khung
+  .tm-slide-background {
+    top: 3px;
+  }
 }
 
 // Vertical layout
 .layout-vertical .tm-slide-group-area {
   flex-direction: column;
   align-items: stretch;
+
+  .tm-slide-background {
+    left: 3px;
+  }
 }
 
 .tm-slide-item-selected .tm-icon {

@@ -6,33 +6,31 @@
         <TMUpload
           :label="$t('i18nCommon.markdownText.uploadLabel')"
           :isShowSelect="false"
-          :isSmallButton="true"
           @selected="handleFileUpload"
         />
-        <TMButton
-          :noMargin="true"
-          :isSmallButton="true"
-          :type="$tmEnum.buttonType.secondary"
-          iconClass="tm-copy-icon"
-          v-tooltip="$t('i18nCommon.copy')"
-          @click="handleCopy"
-        ></TMButton>
-        <TMButton
-          :noMargin="true"
-          :isSmallButton="true"
-          :type="$tmEnum.buttonType.secondary"
-          iconClass="tm-download-icon"
-          v-tooltip="$t('i18nCommon.blanktext.download')"
-          @click="handleDownload"
-        ></TMButton>
-        <!-- nút thực hiện: render lại preview, cùng mẫu tm-send-icon với nút Run Query -->
-        <TMButton
-          :noMargin="true"
-          :isSmallButton="true"
-          iconClass="tm-send-icon"
-          v-tooltip="$t('i18nCommon.markdownText.run')"
-          @click="handleRunRender"
-        ></TMButton>
+        <div class="tm-button-group">
+          <TMButton
+            :noMargin="true"
+            :type="$tmEnum.buttonType.secondary"
+            iconClass="tm-copy-icon"
+            v-tooltip="$t('i18nCommon.copy')"
+            @click="handleCopy"
+          ></TMButton>
+          <TMButton
+            :noMargin="true"
+            :type="$tmEnum.buttonType.secondary"
+            iconClass="tm-download-icon"
+            v-tooltip="$t('i18nCommon.blanktext.download')"
+            @click="handleDownload"
+          ></TMButton>
+          <!-- nút thực hiện: render lại preview, cùng mẫu tm-send-icon với nút Run Query -->
+          <TMButton
+            :noMargin="true"
+            iconClass="tm-send-icon"
+            v-tooltip="$t('i18nCommon.markdownText.run')"
+            @click="handleRunRender"
+          ></TMButton>
+        </div>
       </div>
       <div
         class="flex main-area"

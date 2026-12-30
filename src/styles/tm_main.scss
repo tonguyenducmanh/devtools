@@ -5,6 +5,7 @@
 @use "@/styles/tm_tooltip.scss";
 @use "@/styles/tm_transition.scss";
 @use "@/styles/tm_font.scss";
+@use "@/styles/tm_button_group.scss";
 * {
   margin: 0;
   padding: 0;
@@ -13,14 +14,16 @@
 
 :root {
   --padding: 8px;
-  --base-component-height: 35px;
+  // tdmanh1 30/12/2026 pbi <mã> combobox, input, button cao bằng thanh công cụ nổi TMFloatingToolbar (nút 25px, padding 2px, viền 1px)
+  --base-component-height: 31px;
   --small-component-height: 25px;
   --placeholder-opacity: 0.5;
   --padding-medium: 4px;
   --padding-x-medium: 10px;
   --padding-large: 20px;
   --border-radius: 8px;
-  --border-radius-component: 4px;
+  --border-radius-component: 8px;
+  --border-radius-inner: 6px;
   --font-size-large: 20px;
   --font-size-l-medium: 18px;
   --font-size-medium: 16px;
@@ -32,7 +35,7 @@
     "Inter var experimental", "Inter var", Inter, -apple-system,
     BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell,
     "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
-  --box-shadow: 0 2px 2px rgba(92, 96, 93, 0.06);
+  --box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
   --text-error-color: #ef4444;
 }
 

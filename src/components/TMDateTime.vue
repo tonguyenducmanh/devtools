@@ -685,16 +685,15 @@ export default {
 </script>
 
 <style lang="scss" scoped>
+@use "@/styles/tm_control.scss" as control;
+
 .tm-datetime {
   position: relative;
   margin: var(--padding);
 
   .tm-label {
-    overflow-wrap: normal;
-    word-break: keep-all;
-    white-space: nowrap;
+    @include control.label;
     padding-right: var(--padding);
-    font-size: var(--font-size-l-medium);
   }
 
   .tm-label-top {
@@ -723,31 +722,22 @@ export default {
   }
 
   .tm-datetime-input {
+    @include control.field;
     flex: 1;
-    padding: var(--padding);
-    border: 1px solid var(--border-color);
-    background: var(--bg-thirt-color);
-    border-radius: var(--border-radius-component);
-    font-size: var(--font-size-medium);
-    color: var(--text-primary-color);
-    outline: none;
     min-width: 200px;
-    transition: all 0.2s ease;
+    padding: 0 var(--padding);
+    border-radius: var(--border-radius-component);
 
     &::placeholder {
       color: var(--text-secondary-color);
       opacity: var(--placeholder-opacity);
     }
     &:hover {
-      border-color: var(--btn-color);
+      @include control.field-hover;
     }
-    &:focus {
-      border-color: var(--btn-color);
-      box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.1);
-    }
+    &:focus,
     &.tm-datetime-input-open {
-      border-color: var(--btn-color);
-      box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.1);
+      @include control.focus-ring;
     }
   }
 

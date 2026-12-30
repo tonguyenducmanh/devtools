@@ -310,7 +310,7 @@ export default {
   height: var(--small-component-height);
   padding: 0;
   border: none;
-  border-radius: var(--border-radius);
+  border-radius: var(--border-radius-inner);
   background-color: transparent;
   color: inherit;
   cursor: pointer;

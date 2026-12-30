@@ -28,55 +28,57 @@
             ]"
           ></TMInput>
         </div>
-        <TMButton
-          v-if="isLoading"
-          :noMargin="true"
-          @click="handleCancelRequest"
-          :type="$tmEnum.buttonType.secondary"
-          iconClass="tm-cancel-icon"
-          v-tooltip="$t('i18nCommon.apiTesting.cancel')"
-        />
-        <TMButton
-          v-else
-          :noMargin="true"
-          @click="handleSend"
-          iconClass="tm-send-icon"
-          v-tooltip="$t('i18nCommon.apiTesting.send')"
-        ></TMButton>
-        <!-- tdmanh1 30/12/2026 pbi <mã> đang hiện response thì ô response đã có nút tải xuống riêng -->
-        <TMButton
-          v-if="!currentConfigLayout.showReponse"
-          :noMargin="true"
-          @click="handleDownloadReponse"
-          :type="$tmEnum.buttonType.secondary"
-          iconClass="tm-download-icon"
-          v-tooltip="$t('i18nCommon.apiTesting.downloadReponse')"
-        ></TMButton>
-        <TMButton
-          :noMargin="true"
-          :readOnly="!responseText"
-          @click="copyMockData"
-          :type="$tmEnum.buttonType.secondary"
-          iconClass="tm-mock-data-icon"
-          v-tooltip="$t('i18nCommon.apiTesting.copyMockData')"
-        ></TMButton>
-        <TMButton
-          v-if="currentRequestId"
-          :readOnly="isLoadingCollection"
-          @click="createNewRequest"
-          :type="$tmEnum.buttonType.secondary"
-          :noMargin="true"
-          iconClass="tm-new-file-icon"
-          v-tooltip="$t('i18nCommon.apiTesting.createNewRequest')"
-        ></TMButton>
-        <TMButton
-          :readOnly="isLoadingCollection || !requestName"
-          @click="saveRequest"
-          :type="$tmEnum.buttonType.secondary"
-          :noMargin="true"
-          iconClass="tm-save-icon"
-          v-tooltip="$t('i18nCommon.apiTesting.save')"
-        ></TMButton>
+        <div class="tm-button-group">
+          <TMButton
+            v-if="isLoading"
+            :noMargin="true"
+            @click="handleCancelRequest"
+            :type="$tmEnum.buttonType.secondary"
+            iconClass="tm-cancel-icon"
+            v-tooltip="$t('i18nCommon.apiTesting.cancel')"
+          />
+          <TMButton
+            v-else
+            :noMargin="true"
+            @click="handleSend"
+            iconClass="tm-send-icon"
+            v-tooltip="$t('i18nCommon.apiTesting.send')"
+          ></TMButton>
+          <!-- tdmanh1 30/12/2026 pbi <mã> đang hiện response thì ô response đã có nút tải xuống riêng -->
+          <TMButton
+            v-if="!currentConfigLayout.showReponse"
+            :noMargin="true"
+            @click="handleDownloadReponse"
+            :type="$tmEnum.buttonType.secondary"
+            iconClass="tm-download-icon"
+            v-tooltip="$t('i18nCommon.apiTesting.downloadReponse')"
+          ></TMButton>
+          <TMButton
+            :noMargin="true"
+            :readOnly="!responseText"
+            @click="copyMockData"
+            :type="$tmEnum.buttonType.secondary"
+            iconClass="tm-mock-data-icon"
+            v-tooltip="$t('i18nCommon.apiTesting.copyMockData')"
+          ></TMButton>
+          <TMButton
+            v-if="currentRequestId"
+            :readOnly="isLoadingCollection"
+            @click="createNewRequest"
+            :type="$tmEnum.buttonType.secondary"
+            :noMargin="true"
+            iconClass="tm-new-file-icon"
+            v-tooltip="$t('i18nCommon.apiTesting.createNewRequest')"
+          ></TMButton>
+          <TMButton
+            :readOnly="isLoadingCollection || !requestName"
+            @click="saveRequest"
+            :type="$tmEnum.buttonType.secondary"
+            :noMargin="true"
+            iconClass="tm-save-icon"
+            v-tooltip="$t('i18nCommon.apiTesting.save')"
+          ></TMButton>
+        </div>
       </div>
       <!-- Content -->
       <div class="tm-api-content">
@@ -102,7 +104,7 @@
                 $tmEnum.BorderRadiusPosition.BottomRight,
               ]"
             ></TMInput>
-            <div class="flex tm-import-request-group">
+            <div class="tm-button-group tm-import-request-group">
               <TMButton
                 @click="openFormImportCURL"
                 :type="$tmEnum.buttonType.secondary"
@@ -1340,7 +1342,6 @@ export default {
 }
 
 .tm-import-request-group {
-  gap: var(--padding);
   margin-left: var(--padding);
 }
 </style>

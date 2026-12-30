@@ -1088,7 +1088,7 @@ export default {
     padding: var(--padding);
     // chừa chỗ phía trên để dòng đầu không bị thanh công cụ nổi che
     padding-top: calc(var(--small-component-height) + 20px);
-    background-color: var(--bg-thirt-color);
+    background-color: var(--bg-main-color);
     color: var(--text-primary-color);
     font-size: var(--font-size-medium);
     font-family: "Meslo LG", "Consolas", "Monaco", "Courier New", monospace;
@@ -1121,13 +1121,13 @@ export default {
 }
 
 .tm-textarea-read-only textarea {
-  background-color: var(--bg-layer-color);
-  border: 1px solid transparent;
+  background-color: var(--bg-thirt-color);
+  border-color: var(--border-color);
 }
 .tm-textarea-read-only {
   .highlight-layer {
-    background-color: var(--bg-layer-color);
-    border: 1px solid transparent;
+    background-color: var(--bg-thirt-color);
+    border-color: var(--border-color);
   }
 }
 </style>

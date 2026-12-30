@@ -12,37 +12,39 @@
               @selected="handleVideoSelected"
             ></TMUpload>
           </div>
-          <TMButton
-            :noMargin="true"
-            @click="startDecode"
-            :readOnly="!videoFile || isDecoding"
-            iconClass="tm-send-icon"
-            v-tooltip="$t('i18nCommon.cimbar.decode.start')"
-          ></TMButton>
-          <TMButton
-            @click="stopDecode"
-            :noMargin="true"
-            :type="$tmEnum.buttonType.secondary"
-            :readOnly="!isDecoding"
-            iconClass="tm-cancel-icon"
-            v-tooltip="$t('i18nCommon.cimbar.decode.stop')"
-          ></TMButton>
-          <TMButton
-            @click="copyResult"
-            :noMargin="true"
-            :type="$tmEnum.buttonType.secondary"
-            :readOnly="!decodedFile || !decodedFile.text"
-            iconClass="tm-copy-icon"
-            v-tooltip="$t('i18nCommon.cimbar.decode.copyText')"
-          ></TMButton>
-          <TMButton
-            @click="downloadDecodedFile"
-            :noMargin="true"
-            :type="$tmEnum.buttonType.secondary"
-            :readOnly="!decodedFile"
-            iconClass="tm-download-icon"
-            v-tooltip="$t('i18nCommon.cimbar.decode.download')"
-          ></TMButton>
+          <div class="tm-button-group">
+            <TMButton
+              :noMargin="true"
+              @click="startDecode"
+              :readOnly="!videoFile || isDecoding"
+              iconClass="tm-send-icon"
+              v-tooltip="$t('i18nCommon.cimbar.decode.start')"
+            ></TMButton>
+            <TMButton
+              @click="stopDecode"
+              :noMargin="true"
+              :type="$tmEnum.buttonType.secondary"
+              :readOnly="!isDecoding"
+              iconClass="tm-cancel-icon"
+              v-tooltip="$t('i18nCommon.cimbar.decode.stop')"
+            ></TMButton>
+            <TMButton
+              @click="copyResult"
+              :noMargin="true"
+              :type="$tmEnum.buttonType.secondary"
+              :readOnly="!decodedFile || !decodedFile.text"
+              iconClass="tm-copy-icon"
+              v-tooltip="$t('i18nCommon.cimbar.decode.copyText')"
+            ></TMButton>
+            <TMButton
+              @click="downloadDecodedFile"
+              :noMargin="true"
+              :type="$tmEnum.buttonType.secondary"
+              :readOnly="!decodedFile"
+              iconClass="tm-download-icon"
+              v-tooltip="$t('i18nCommon.cimbar.decode.download')"
+            ></TMButton>
+          </div>
         </div>
 
         <div class="flex group-footer-input">

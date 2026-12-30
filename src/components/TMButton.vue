@@ -70,32 +70,49 @@ export default {
 };
 </script>
 <style lang="scss" scoped>
+@use "@/styles/tm_control.scss" as control;
+
+// tdmanh1 30/12/2026 pbi <mã> style theo quy tắc chung trong tm_control.scss
 .tm-button {
-  flex-shrink: 0;
-  outline: none;
+  @include control.surface;
+  @include control.text;
   display: flex;
-  flex-direction: column;
+  flex-shrink: 0;
   align-items: center;
   justify-content: center;
   width: fit-content;
   height: var(--base-component-height);
-  padding: var(--padding) var(--padding-x-medium);
   margin: var(--padding);
+  padding: 0 var(--padding-x-medium);
+  border-color: transparent;
   background-color: var(--btn-primary-bg);
   color: var(--selected-item-text-color);
-  border: none;
-  cursor: pointer;
-  font-size: 16px;
-  transition: all 0.2s ease;
-  overflow-wrap: normal;
-  /* Allows breaking long words */
-  word-break: keep-all;
-  /* For wider browser support */
   white-space: nowrap;
-  /* Ensure wrapping is enabled */
-  border: 1px solid var(--border-color);
-  box-sizing: border-box;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
+}
 
+.tm-button-secondary {
+  border-color: var(--border-color);
+  background-color: var(--bg-main-color);
+  color: var(--text-primary-color);
+}
+
+.tm-button:hover:not(:disabled) {
+  @include control.accent;
+  border-color: var(--focus-color);
+}
+
+// nút chính vốn đã là màu nhấn nên hover thì đậm hơn một chút
+.tm-button:not(.tm-button-secondary):hover:not(:disabled) {
+  background-color: color-mix(in srgb, var(--btn-primary-bg) 85%, #000);
+}
+
+.tm-button:focus-visible {
+  @include control.focus-ring;
 }
 
 .tm-button-small {
@@ -106,43 +123,21 @@ export default {
   margin: unset;
 }
 
-.tm-button:hover {
-  background-color: var(--focus-color);
-  border: 1px solid transparent;
-}
-
-.tm-button:active {
-  background-color: var(--focus-color);
-}
-
-.tm-button:focus {
-  border: 1px solid var(--focus-color);
-}
-
 .tm-button-icon {
-  padding: 0 var(--padding);
+  width: var(--base-component-height);
+  padding: 0;
+
+  .tm-icon {
+    @include control.icon;
+  }
 }
 
-.tm-button-secondary {
-  background-color: var(--btn-secondary-bg);
-  color: var(--btn-secondary-text-color);
-}
-
-.tm-button-secondary:hover {
-  background-color: var(--btn-secondary-hover-bg);
-  border: 1px solid var(--focus-color);
-}
-
-.tm-button-secondary:active {
-  background-color: var(--btn-secondary-focus-color);
-}
-
-.tm-button-secondary:focus {
-  border: 1px solid var(--btn-secondary-focus-color);
+.tm-button-icon.tm-button-small {
+  width: var(--small-component-height);
 }
 
 .tm-button-readonly {
-  opacity: 0.5;
+  opacity: 0.4;
   cursor: not-allowed;
 
   .tm-icon {

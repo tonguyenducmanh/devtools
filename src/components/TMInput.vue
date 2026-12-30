@@ -101,46 +101,54 @@ export default {
 };
 </script>
 <style lang="scss" scoped>
+@use "@/styles/tm_control.scss" as control;
+
+// tdmanh1 30/12/2026 pbi <mã> style theo quy tắc chung trong tm_control.scss
 .tm-input {
   display: flex;
-  height: 100%;
-  width: 100%;
   align-items: center;
+  width: 100%;
+  height: 100%;
   margin: var(--padding);
+
   .tm-label {
-    overflow-wrap: normal; /* Allows breaking long words */
-    word-break: keep-all; /* For wider browser support */
-    white-space: nowrap; /* Ensure wrapping is enabled */
+    @include control.label;
     padding-right: var(--padding);
   }
+
   .tm-label-top {
-    padding-bottom: var(--padding);
+    padding-bottom: var(--padding-medium);
   }
+
   input {
-    border: 1px solid var(--border-color);
+    @include control.field;
     width: 100%;
-    height: var(--base-component-height);
+    min-width: 0;
     padding: 0 var(--padding);
-    background-color: var(--bg-thirt-color);
-    color: var(--text-primary-color);
-    font-size: var(--font-size-medium);
-  }
-  input::placeholder {
-    color: var(--text-secondary-color);
-    opacity: var(--placeholder-opacity);
-  }
-  input:hover {
-    border: 1px solid var(--focus-color);
-  }
-  input:focus {
-    outline: none;
-    border: 1px solid var(--focus-color);
+
+    &::placeholder {
+      color: var(--text-secondary-color);
+      opacity: var(--placeholder-opacity);
+    }
+
+    &:hover {
+      @include control.field-hover;
+    }
+
+    &:focus {
+      @include control.focus-ring;
+      // ô ghép liền với combobox thì vòng focus nằm trên viền của ô bên cạnh
+      position: relative;
+      z-index: 1;
+    }
   }
 }
-.tm-input-read-only input {
-  border: 1px solid transparent;
-  background-color: var(--bg-layer-color);
+
+.tm-input-read-only input,
+.tm-input-read-only input:hover {
+  @include control.field-read-only;
 }
+
 .tm-input-no-margin {
   margin: unset;
 }

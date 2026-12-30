@@ -1,0 +1,77 @@
+// tdmanh1 30/12/2026 pbi <mã> quy tắc style chung cho mọi component base, file này chỉ có mixin nên không sinh css
+// - nằm trong trang: viền xám trung tính. Nổi trên nội dung (thanh công cụ nổi, toast): viền nhấn và đổ bóng
+// - màu nhấn chỉ dùng cho nút chính, mục đang chọn, focus và hover
+// - bo góc ngoài --border-radius-component, phần tử nằm bên trong khung khác dùng --border-radius-inner
+@mixin surface {
+  box-sizing: border-box;
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-main-color);
+  color: var(--text-primary-color);
+}
+
+@mixin text {
+  font-family: inherit;
+  font-size: var(--font-size-medium-rare);
+}
+
+// ô nhập và ô chọn: input, combobox, ngày giờ, upload
+@mixin field {
+  @include surface;
+  @include text;
+  height: var(--base-component-height);
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+@mixin field-hover {
+  border-color: color-mix(in srgb, var(--focus-color) 50%, var(--border-color));
+}
+
+@mixin focus-ring {
+  outline: none;
+  border-color: var(--focus-color);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--focus-color) 20%, transparent);
+}
+
+@mixin field-read-only {
+  border-color: var(--border-color);
+  background-color: var(--bg-thirt-color);
+}
+
+// mục bấm được đang hover hoặc đang chọn
+@mixin accent {
+  background-color: var(--focus-color);
+  color: var(--selected-item-text-color);
+}
+
+// khung gom nhiều nút hoặc nhiều tab, cao đúng bằng một ô nhập
+@mixin group {
+  @include surface;
+  display: flex;
+  gap: 2px;
+  width: fit-content;
+  padding: 2px;
+  border-radius: var(--border-radius-component);
+}
+
+// ô vuông chứa icon nằm trong khung
+@mixin group-item {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--small-component-height);
+  border-radius: var(--border-radius-inner);
+}
+
+@mixin icon($size: 16px) {
+  width: $size;
+  height: $size;
+}
+
+@mixin label {
+  @include text;
+  color: var(--text-primary-color);
+  white-space: nowrap;
+}

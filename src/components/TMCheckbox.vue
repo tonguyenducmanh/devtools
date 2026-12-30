@@ -109,58 +109,42 @@ export default {
 };
 </script>
 <style lang="scss" scoped>
+@use "@/styles/tm_control.scss" as control;
+
+// tdmanh1 30/12/2026 pbi <mã> style theo quy tắc chung trong tm_control.scss, trạng thái bật dùng màu nhấn
 .tm-checkbox-container {
   position: relative;
   display: flex;
   align-items: center;
+  width: 100%;
   padding: var(--padding);
   box-sizing: border-box;
-  width: 100%;
 
   .tm-label {
-    width: 100%;
-    justify-content: flex-start;
+    @include control.text;
     position: relative;
     display: flex;
     align-items: center;
+    justify-content: flex-start;
+    width: 100%;
     cursor: pointer;
   }
 
   input {
-    opacity: 0;
-    width: 0%;
     position: absolute;
-  }
-
-  .tm-checkbox {
-    top: 0;
-    left: 0;
-    transition: all 0.2s ease;
-    transform: rotate(-90deg);
-    cursor: pointer;
-    position: relative;
-    display: block;
-    width: 18px;
-    height: 18px;
-    border-radius: 4px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-sizing: border-box;
-    border: 1px solid var(--border-color);
-    background: var(--bg-main-color);
+    width: 0;
+    opacity: 0;
   }
 
   .tm-checkbox-visible {
-    justify-content: space-between;
-    width: 100%;
     align-items: center;
+    justify-content: flex-start;
     gap: var(--padding);
+    width: 100%;
 
     &.tm-switch-layout {
       display: flex;
       justify-content: space-between;
-      align-items: center;
     }
   }
 
@@ -168,77 +152,71 @@ export default {
     white-space: nowrap;
   }
 
-  // Switch styles - giống TMHeaderApp
+  .tm-checkbox {
+    @include control.surface;
+    @include control.icon;
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    cursor: pointer;
+    transition:
+      background-color 0.15s ease,
+      border-color 0.15s ease;
+  }
+
+  .tm-label:hover .tm-checkbox,
+  .tm-label:hover .tm-switch-track {
+    border-color: var(--focus-color);
+  }
+
   .tm-theme-toggle-switch {
     position: relative;
-    width: 48px;
-    height: 24px;
-    background: transparent;
-    border: none;
-    cursor: pointer;
-    padding: 0;
-    outline: none;
     flex-shrink: 0;
+    width: 36px;
+    height: 20px;
+    padding: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    cursor: pointer;
 
     .tm-switch-track {
+      @include control.surface;
+      display: block;
       position: relative;
       width: 100%;
       height: 100%;
+      border-radius: 10px;
       background-color: var(--bg-layer-color);
-      border: 1px solid var(--border-color);
-      border-radius: 12px;
-      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-      overflow: hidden;
-      display: block;
-    }
-
-    &:hover .tm-switch-track {
-      border: 1px solid var(--focus-color);
+      transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease;
     }
 
     .tm-switch-thumb {
       position: absolute;
       top: 2px;
       left: 2px;
-      width: 18px;
-      height: 18px;
-      background-color: var(--bg-main-color);
+      width: 14px;
+      height: 14px;
       border-radius: 50%;
-      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-      border: 1px solid var(--border-color);
+      background-color: var(--text-secondary-color);
+      transition:
+        transform 0.2s ease,
+        background-color 0.2s ease;
     }
 
-    // Dark mode state (checked)
     &.tm-switch-dark {
       .tm-switch-track {
-        background-color: var(--btn-secondary-color);
+        border-color: var(--focus-color);
+        background-color: var(--focus-color);
       }
 
       .tm-switch-thumb {
-        transform: translateX(24px);
-        background-color: var(--checkbox-thumb-active-color);
-        border-color: var(--btn-color);
-      }
-    }
-
-    // Hover effects
-    &:hover {
-      .tm-switch-track {
-        transform: scale(1.02);
-      }
-
-      .tm-switch-thumb {
-        box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
-      }
-    }
-
-    &:active {
-      .tm-switch-track {
-        transform: scale(0.98);
+        transform: translateX(16px);
+        background-color: var(--selected-item-text-color);
       }
     }
   }
@@ -250,83 +228,37 @@ export default {
 }
 
 .tm-label-checked .tm-checkbox {
-  border: 1px solid var(--btn-color);
-  transform: rotate(0);
+  border-color: var(--focus-color);
+  background-color: var(--focus-color);
 }
 
 .tm-checkbox-active {
-  width: 10px;
-  height: 6px;
+  width: 9px;
+  height: 5px;
   border-width: 0 0 2px 2px;
   border-style: solid;
-  border-color: var(--btn-color);
+  border-color: var(--selected-item-text-color);
   transform: rotate(-45deg) translate(1px, -1px);
 }
 
-.tm-label input:focus + .tm-checkbox-visible {
-  .tm-checkbox {
-    border-radius: 4px;
-    border: 1px solid var(--focus-color);
+.tm-label input:focus-visible + .tm-checkbox-visible {
+  .tm-checkbox,
+  .tm-switch-track {
+    @include control.focus-ring;
   }
+}
 
-  .tm-theme-toggle-switch .tm-switch-track {
-    border-color: var(--focus-color);
-  }
+.tm-theme-toggle-switch:focus-visible .tm-switch-track {
+  @include control.focus-ring;
 }
 
 .tm-checkbox-read-only {
-  .tm-checkbox {
-    background-color: var(--bg-layer-color);
-    border: 1px solid var(--bg-layer-color);
-  }
+  opacity: 0.4;
 
+  .tm-label,
+  .tm-checkbox,
   .tm-theme-toggle-switch {
-    opacity: 0.6;
     cursor: not-allowed;
-    pointer-events: none;
-  }
-}
-
-// Animation for smooth switching
-@media (prefers-reduced-motion: no-preference) {
-  .tm-theme-toggle-switch {
-    .tm-switch-thumb {
-      transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-    }
-
-    &.tm-switch-dark .tm-switch-thumb {
-      animation: switchSlide 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-    }
-  }
-}
-
-@keyframes switchSlide {
-  0% {
-    transform: translateX(0);
-  }
-  50% {
-    transform: translateX(26px) scale(1.1);
-  }
-  100% {
-    transform: translateX(24px) scale(1);
-  }
-}
-
-// Responsive
-@media (max-width: 768px) {
-  .tm-theme-toggle-switch {
-    width: 44px;
-    height: 22px;
-
-    .tm-switch-thumb {
-      width: 16px;
-      height: 16px;
-      top: 2px;
-    }
-
-    &.tm-switch-dark .tm-switch-thumb {
-      transform: translateX(20px);
-    }
   }
 }
 </style>

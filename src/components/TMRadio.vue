@@ -77,12 +77,12 @@ export default {
     transition: border-color 0.2s ease;
 
     &:hover {
-      border: 1.5px solid var(--btn-color);
+      border-color: var(--focus-color);
     }
 
     &:checked {
-      border: 1px solid var(--btn-color);
-      background-color: var(--btn-color);
+      border: 1px solid var(--focus-color);
+      background-color: var(--focus-color);
 
       &::before {
         content: "";
@@ -101,7 +101,7 @@ export default {
 
   .tm-radio-label {
     margin-left: var(--padding);
-    font-size: var(--font-size-medium);
+    font-size: var(--font-size-medium-rare);
     color: var(--text-primary-color);
     cursor: pointer; // Thêm cursor pointer cho label
   }

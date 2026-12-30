@@ -188,47 +188,44 @@ export default {
 </script>
 
 <style lang="scss" scoped>
+@use "@/styles/tm_control.scss" as control;
+
 /* ── Normal upload mode ───────────────────────────────────── */
 .tm-upload {
+  @include control.field;
   display: flex;
   align-items: stretch;
-  border: 1px solid var(--border-color);
   width: 100%;
-  height: var(--base-component-height);
+  padding: 2px;
   overflow: hidden;
-  border-radius: var(--border-radius);
-  background-color: var(--bg-main-color);
-  color: var(--text-primary-color);
-  font-size: var(--font-size-medium);
 }
 .tm-upload:hover {
-  border: 1px solid var(--focus-color);
+  @include control.field-hover;
 }
 .tm-upload-read-only {
-  background-color: var(--bg-layer-color);
+  @include control.field-read-only;
   color: var(--text-secondary-color);
-  border: 1px solid var(--border-color);
 }
+// nút chọn file nằm lọt trong ô, bo góc trong đè lên borderRadiusStyle gán inline
 .tm-upload-button {
-  box-sizing: border-box;
-  cursor: pointer;
-  padding: calc(var(--padding-medium) - 1px);
-  border-radius: var(--border-radius);
+  @include control.group-item;
+  height: 100%;
+  padding: 0 var(--padding);
+  border-radius: var(--border-radius-inner) !important;
   background-color: var(--bg-layer-color);
+  white-space: nowrap;
+  cursor: pointer;
+
+  &:hover:not(.tm-upload-btn-read-only) {
+    @include control.accent;
+  }
 }
 /* Chế độ có nhãn thu nhỏ: khớp chiều cao 25px của TMButton isSmallButton. */
 .tm-upload-small {
   height: var(--small-component-height);
-
-  .tm-upload-button {
-    padding: 0 var(--padding-medium);
-  }
 }
 .tm-upload-btn-read-only {
   cursor: unset;
-}
-.tm-upload-btn-read-only:hover {
-  background-color: unset;
 }
 .tm-upload-input {
   display: none;
@@ -239,7 +236,7 @@ export default {
   align-items: center;
   overflow: hidden;
   height: 100%;
-  padding: var(--padding);
+  padding: 0 var(--padding);
   .tm-selected-item {
     padding-left: var(--padding);
     max-width: 100%;
@@ -273,6 +270,11 @@ export default {
   border: none;
   background: transparent;
   color: inherit;
+  // nằm trong toolbar thì icon to bằng các icon cùng hàng, không theo cỡ của TMButton
+  :deep(.tm-icon) {
+    width: 20px;
+    height: 20px;
+  }
   &:hover {
     border: none;
     background: transparent;

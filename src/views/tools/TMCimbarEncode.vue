@@ -23,7 +23,7 @@
           <!-- Text: nút xếp dọc bên phải editor. File: nút xếp ngang 1 dòng
                vì ô upload chỉ cao 1 dòng. -->
           <div
-            class="flex button-generate"
+            class="tm-button-group button-generate"
             :class="
               currentConfigLayout.sourceType === 'file'
                 ? 'button-generate-row'
@@ -948,9 +948,7 @@ export default {
 }
 
 .button-generate {
-  justify-content: flex-start;
-  height: 100%;
-  gap: var(--padding);
+  align-self: flex-start;
 }
 
 /* Layout upload file: ô chọn file chỉ cao 1 dòng nên nút xếp ngang cho gọn,

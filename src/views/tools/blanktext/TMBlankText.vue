@@ -8,31 +8,29 @@
           @selected="updateConfigLayout"
           :options="methodOptions"
           :noMargin="true"
-          :isSmallButton="true"
           :placeHolder="$t('i18nCommon.blanktext.selectLanguage')"
         />
         <TMUpload
           :label="$t('i18nCommon.blanktext.uploadLabel')"
           :isShowSelect="false"
-          :isSmallButton="true"
           @selected="handleFileUpload"
         />
-        <TMButton
-          :noMargin="true"
-          :isSmallButton="true"
-          :type="$tmEnum.buttonType.secondary"
-          iconClass="tm-copy-icon"
-          v-tooltip="$t('i18nCommon.copy')"
-          @click="handleCopy"
-        ></TMButton>
-        <TMButton
-          :noMargin="true"
-          :isSmallButton="true"
-          :type="$tmEnum.buttonType.secondary"
-          iconClass="tm-download-icon"
-          v-tooltip="$t('i18nCommon.blanktext.download')"
-          @click="handleDownload"
-        ></TMButton>
+        <div class="tm-button-group">
+          <TMButton
+            :noMargin="true"
+            :type="$tmEnum.buttonType.secondary"
+            iconClass="tm-copy-icon"
+            v-tooltip="$t('i18nCommon.copy')"
+            @click="handleCopy"
+          ></TMButton>
+          <TMButton
+            :noMargin="true"
+            :type="$tmEnum.buttonType.secondary"
+            iconClass="tm-download-icon"
+            v-tooltip="$t('i18nCommon.blanktext.download')"
+            @click="handleDownload"
+          ></TMButton>
+        </div>
       </div>
       <div class="flex editor-container">
         <TMTextEditor

@@ -32,16 +32,20 @@ export default {
 </script>
 
 <style lang="scss" scoped>
+@use "@/styles/tm_control.scss" as control;
+
 .tm-combobox-option {
-  padding: var(--padding);
+  padding: var(--padding-medium) var(--padding);
+  border-radius: var(--border-radius-inner);
   cursor: pointer;
 
-  &:hover {
-    background: var(--bg-hover-color);
+  &.selected {
+    color: var(--focus-color);
+    font-weight: 600;
   }
 
-  &.selected {
-    background: var(--bg-layer-color);
+  &:hover:not(.disabled) {
+    @include control.accent;
   }
 
   &.disabled {

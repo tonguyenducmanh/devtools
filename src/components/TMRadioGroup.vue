@@ -78,8 +78,8 @@ export default {
 
   .tm-radio-group-label {
     margin-bottom: var(--padding);
-    font-size: var(--font-size-l-medium);
-    color: var(--text-secondary-color);
+    font-size: var(--font-size-medium-rare);
+    color: var(--text-primary-color);
   }
 }
 

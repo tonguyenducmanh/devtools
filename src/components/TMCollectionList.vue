@@ -2,32 +2,34 @@
   <div class="flex flex-col tm-collection">
     <!-- header: các nút icon + ô lọc item, nằm chung 1 hàng -->
     <div class="flex tm-header-collection">
-      <TMButton
-        :noMargin="true"
-        :type="$tmEnum.buttonType.secondary"
-        :label="$t('i18nCommon.collection.addGroup')"
-        iconClass="tm-plus-icon"
-        v-tooltip="$t('i18nCommon.collection.addGroup')"
-        @click="emitAddGroup"
-      />
-      <TMButton
-        :noMargin="true"
-        :type="$tmEnum.buttonType.secondary"
-        iconClass="tm-reload-icon"
-        v-tooltip="$t('i18nCommon.collection.refresh')"
-        @click="$emit('refresh')"
-      />
-      <TMButton
-        v-if="showToggleAll"
-        :noMargin="true"
-        :type="$tmEnum.buttonType.secondary"
-        :readOnly="visibleGroups.length === 0"
-        :iconClass="
-          allGroupsOpen ? 'tm-collapse-all-icon' : 'tm-expand-all-icon'
-        "
-        v-tooltip="toggleAllLabel"
-        @click="toggleAllGroups"
-      />
+      <div class="tm-button-group">
+        <TMButton
+          :noMargin="true"
+          :type="$tmEnum.buttonType.secondary"
+          :label="$t('i18nCommon.collection.addGroup')"
+          iconClass="tm-plus-icon"
+          v-tooltip="$t('i18nCommon.collection.addGroup')"
+          @click="emitAddGroup"
+        />
+        <TMButton
+          :noMargin="true"
+          :type="$tmEnum.buttonType.secondary"
+          iconClass="tm-reload-icon"
+          v-tooltip="$t('i18nCommon.collection.refresh')"
+          @click="$emit('refresh')"
+        />
+        <TMButton
+          v-if="showToggleAll"
+          :noMargin="true"
+          :type="$tmEnum.buttonType.secondary"
+          :readOnly="visibleGroups.length === 0"
+          :iconClass="
+            allGroupsOpen ? 'tm-collapse-all-icon' : 'tm-expand-all-icon'
+          "
+          v-tooltip="toggleAllLabel"
+          @click="toggleAllGroups"
+        />
+      </div>
       <!-- ô lọc item, gõ xong debounce mới lọc để không render lại liên tục -->
       <div class="flex tm-collection-filter" v-if="showFilter">
         <div class="flex-one">
@@ -511,6 +513,7 @@ export default {
 
   .tm-collection-body {
     width: 100%;
+    font-size: var(--font-size-medium-rare);
     margin-top: var(--padding);
     position: relative;
     flex: 1;
@@ -522,7 +525,7 @@ export default {
       gap: var(--padding);
       width: 100%;
       min-height: var(--base-component-height);
-      margin-bottom: var(--padding);
+      margin-bottom: var(--padding-medium);
 
       .tm-collection-header {
         position: relative;
@@ -573,10 +576,10 @@ export default {
 .tm-collection-request-item {
   cursor: pointer;
   position: relative;
-  height: 30px;
+  height: var(--base-component-height);
   justify-content: space-between;
   width: 100%;
-  padding: var(--padding);
+  padding: 0 var(--padding);
   border-radius: var(--border-radius-component);
 
   // tên item chiếm hết phần trống còn lại sau các nút icon,
@@ -627,6 +630,8 @@ export default {
 
   .tm-icon {
     flex-shrink: 0;
+    width: 16px;
+    height: 16px;
     transition:
       color 0.15s ease,
       transform 0.15s ease;

@@ -224,95 +224,86 @@ export default {
 </script>
 
 <style lang="scss" scoped>
+@use "@/styles/tm_control.scss" as control;
+
+// tdmanh1 30/12/2026 pbi <mã> style theo quy tắc chung trong tm_control.scss
 .tm-combobox {
   position: relative;
   margin: var(--padding);
+
   .tm-label {
-    overflow-wrap: normal; /* Allows breaking long words */
-    word-break: keep-all; /* For wider browser support */
-    white-space: nowrap; /* Ensure wrapping is enabled */
+    @include control.label;
     padding-right: var(--padding);
-    font-size: var(--font-size-l-medium);
   }
+
   .tm-label-top {
-    padding-bottom: var(--padding);
+    padding-bottom: var(--padding-medium);
   }
+
   .tm-combobox-wraper {
-    width: 100%;
     position: relative;
+    width: 100%;
+
     .tm-combobox-control {
-      height: var(--base-component-height);
+      @include control.field;
       position: relative;
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      padding: var(--padding);
-      border: 1px solid var(--border-color);
+      justify-content: space-between;
+      gap: var(--padding-medium);
+      padding: 0 var(--padding);
       cursor: pointer;
-      background: var(--bg-thirt-color);
 
       &:hover {
-        border-color: var(--focus-color);
+        @include control.field-hover;
       }
 
       &.readOnly {
         opacity: 0.4;
         cursor: not-allowed;
       }
+
       .tm-combobox-value {
-        flex: 1; /* Chiếm hết không gian còn lại */
-        overflow: hidden; /* Ẩn phần thừa */
-        text-overflow: ellipsis; /* Hiện dấu ... */
-        white-space: nowrap; /* Không cho xuống dòng */
+        flex: 1;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
       }
     }
+
     .arrow {
       width: 12px;
       height: 8px;
-      color: var(--border-color);
+      color: var(--text-secondary-color);
     }
+
     .tm-combobox-arrow-open {
       transform: rotate(180deg);
-      color: var(--border-color);
       transition: transform 0.2s ease;
     }
   }
 }
+
 .tm-combobox-no-margin {
   margin: unset;
 }
 
-/* Chế độ small: khớp chiều cao của TMButton isSmallButton. Phải giữ nguyên
-   chuỗi selector `.tm-combobox .tm-combobox-wraper .tm-combobox-control` rồi
-   thêm class small để đè được rule gốc (độ đặc hiệu cao hơn). */
-.tm-combobox.tm-combobox-small {
-  .tm-combobox-wraper {
-    .tm-combobox-control {
-      height: var(--small-component-height);
-      font-size: var(--font-size-medium-rare);
-    }
-  }
+/* Phải giữ nguyên chuỗi selector rồi thêm class small để đè được rule gốc */
+.tm-combobox.tm-combobox-small .tm-combobox-wraper .tm-combobox-control {
+  height: var(--small-component-height);
 }
 
 /* Danh sách option được Teleport ra body nên không còn nằm trong .tm-combobox,
    vì vậy style của nó phải để cùng cấp, không nest bên trong .tm-combobox.
    Viền/background của danh sách do .tm-combobox-flyout trong flyout.scss lo. */
 .tm-combobox-dropdown {
-  /* 100% giờ tính theo bề rộng của .tm-combobox-flyout (panel được đặt
-     min-width = bề rộng ô control), nên danh sách luôn rộng bằng ô control
-     dù nội dung option có ngắn hơn */
+  @include control.text;
+  /* 100% tính theo bề rộng của .tm-combobox-flyout (panel được đặt
+     min-width = bề rộng ô control) nên danh sách luôn rộng bằng ô control */
   min-width: 100%;
-  width: max-content; /* Tự mở rộng theo nội dung dài nhất */
-  max-width: 300px; /* Giới hạn tối đa để không tràn màn hình */
+  width: max-content;
+  max-width: 300px;
   max-height: 300px;
   overflow-y: auto;
-  .tm-dropdown-item:first-child {
-    border-radius: var(--border-radius-component) var(--border-radius-component)
-      0 0;
-  }
-  .tm-dropdown-item:last-child {
-    border-radius: 0 0 var(--border-radius-component)
-      var(--border-radius-component);
-  }
 }
 </style>
