@@ -34,8 +34,10 @@
       :key="action.key"
       type="button"
       class="tm-floating-toolbar__btn"
+      :class="{ 'tm-floating-toolbar__btn-active': action.active }"
       v-tooltip="getActionTooltip(action)"
       :aria-label="action.tooltip"
+      :aria-pressed="action.active"
       :disabled="action.disabled"
       @mousedown.prevent
       @mouseleave="clickedKey = null"
@@ -58,7 +60,10 @@ const EDGE_GAP = 4;
 export default {
   name: "TMFloatingToolbar",
   props: {
-    /** danh sách nút, mỗi phần tử gồm key, icon, tooltip, disabled, run */
+    /**
+     * danh sách nút, mỗi phần tử gồm key, icon, tooltip, disabled, run
+     * tdmanh1 31/12/2026 thêm active cho nút dạng bật tắt, nút thường thì không truyền
+     */
     actions: {
       type: Array,
       default: () => [],
@@ -128,7 +133,12 @@ export default {
       if (this.isVertical) {
         return { left: `${EDGE_GAP}px` };
       }
-      return { right: `${this.rightOffset}px` };
+      // tdmanh1 31/12/2026 trừ cả phần chừa bên phải để danh sách nút xuống hàng thay vì tràn qua mép trái
+      //return { right: `${this.rightOffset}px` };
+      return {
+        right: `${this.rightOffset}px`,
+        maxWidth: `calc(100% - ${this.rightOffset + EDGE_GAP}px)`,
+      };
     },
   },
   created() {
@@ -279,6 +289,10 @@ export default {
   box-sizing: border-box;
   width: max-content;
   max-width: calc(100% - 8px);
+  // tdmanh1 31/12/2026 khung quá nhỏ, xuống hàng hết mức vẫn không đủ chỗ thì mới cuộn
+  max-height: calc(100% - 12px);
+  overflow: auto;
+  scrollbar-width: none;
   padding: 2px;
   border: 1px solid var(--focus-color);
   border-radius: var(--border-radius);
@@ -291,15 +305,21 @@ export default {
 
 // tdmanh1 30/12/2026 pbi <mã> xếp nút theo chiều dọc, vẫn nổi và kéo được như dạng ngang
 .tm-floating-toolbar-vertical {
-  flex-direction: column;
-  flex-wrap: nowrap;
-  // khung thấp hơn danh sách nút thì cuộn được
-  max-height: calc(100% - 16px);
-  overflow-y: auto;
-  scrollbar-width: none;
+  // tdmanh1 31/12/2026 khung thấp hơn danh sách nút thì tự tách thêm cột.
+  // Dùng writing-mode thay cho flex-direction column vì với column, trình duyệt
+  // không tự nới chiều rộng của khung khi tách cột nên các nút bị tràn ra ngoài
+  // flex-direction: column;
+  // flex-wrap: nowrap;
+  // max-height: calc(100% - 16px);
+  // overflow-y: auto;
+  // scrollbar-width: none;
+  writing-mode: vertical-lr;
+  width: auto;
+  height: max-content;
 
   .tm-floating-toolbar__btn {
-    flex-shrink: 0;
+    // flex-shrink: 0;
+    writing-mode: horizontal-tb;
   }
 }
 
@@ -307,6 +327,7 @@ export default {
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
   width: var(--small-component-height);
   height: var(--small-component-height);
   padding: 0;
@@ -339,6 +360,11 @@ export default {
     width: 16px;
     height: 16px;
   }
+}
+
+// tdmanh1 31/12/2026 nút dạng bật tắt đang bật
+.tm-floating-toolbar__btn-active:not(:hover):not(:focus-visible) {
+  @include control.accent-soft;
 }
 
 .tm-floating-toolbar__drag-handle {

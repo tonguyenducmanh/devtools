@@ -136,7 +136,8 @@ export default {
     codeTemplate: {
       preview: "Preview",
     },
-    wrapText: "Wrap text",
+    // tdmanh1 31/12/2026 nút trên thanh công cụ nổi chỉ dùng tooltip nên bỏ nhãn
+    //wrapText: "Wrap text",
     changeMonacoTheme: "Change Editor Theme",
     agreementTitle: "Terms of use",
     agreementAccept: "I have read and agree",
@@ -811,7 +812,8 @@ export default {
       formatNotSupported: "Formatting is not supported for this language",
       sortByKey: "JSON sort by key",
       deserializeAction: "JSON deserialize (recursive)",
-      preview: "Preview",
+      // tdmanh1 31/12/2026 nút trên thanh công cụ nổi chỉ dùng tooltip nên bỏ nhãn
+      //preview: "Preview",
       jsonPreviewTooltip:
         "Toggle read-only preview: nested JSON strings are recursively parsed into objects and pretty-printed for easier reading.",
       wrapTooltip:

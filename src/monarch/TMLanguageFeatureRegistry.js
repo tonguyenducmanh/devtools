@@ -7,9 +7,9 @@
  * {
  *   id: string,
  *   languages: string[],
- *   footerControls?: Component,          // component render trong footer
  *   getActions?: (context) => Action[],  // action descriptor cho Monaco context menu
- *   preview?: { transform: (text) => string } // bật chế độ xem trước chỉ-đọc
+ *   // có preview thì thanh công cụ nổi hiện nút xem trước chỉ-đọc
+ *   preview?: { transform: (text) => string, tooltipKey: string }
  * }
  *
  * `context` truyền cho getActions gồm:

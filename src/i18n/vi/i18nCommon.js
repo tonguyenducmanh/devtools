@@ -137,7 +137,8 @@ export default {
     codeTemplate: {
       preview: "Xem trước",
     },
-    wrapText: "Xuống dòng",
+    // tdmanh1 31/12/2026 nút trên thanh công cụ nổi chỉ dùng tooltip nên bỏ nhãn
+    //wrapText: "Xuống dòng",
     changeMonacoTheme: "Đổi màu Editor",
     agreementTitle: "Điều khoản sử dụng",
     agreementAccept: "Đã đọc và đồng ý",
@@ -807,7 +808,8 @@ export default {
       formatNotSupported: "Ngôn ngữ này chưa hỗ trợ định dạng",
       sortByKey: "JSON sắp xếp theo key",
       deserializeAction: "JSON deserialize đệ quy",
-      preview: "Xem trước",
+      // tdmanh1 31/12/2026 nút trên thanh công cụ nổi chỉ dùng tooltip nên bỏ nhãn
+      //preview: "Xem trước",
       jsonPreviewTooltip:
         "Bật/tắt xem trước ở chế độ chỉ đọc: các chuỗi JSON lồng nhau được phân tích đệ quy thành object và in đẹp để dễ đọc.",
       wrapTooltip:

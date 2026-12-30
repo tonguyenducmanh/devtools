@@ -45,6 +45,7 @@
               {{ label.capitalize ? label.capitalize() : label }}
             </span>
             <slot name="footer-main" />
+            <!-- tdmanh1 31/12/2026 chuyển nút xuống dòng và xem trước lên thanh công cụ nổi, xem toolbarActions
             <span
               class="tm-monaco-footer__wrap-wrap"
               v-tooltip="$t('i18nCommon.TMTextEditor.wrapTooltip')"
@@ -59,13 +60,13 @@
               v-if="languageFeature?.footerControls"
               class="tm-monaco-footer__language-controls"
             >
-              <!-- Footer riêng của ngôn ngữ được inject từ registry -->
               <component
                 :is="languageFeature.footerControls"
                 :preview-active="isPreviewing"
                 @update:preview-active="setPreviewActive"
               />
             </span>
+            -->
           </span>
           <span class="tm-monaco-footer__group">
             <span class="tm-monaco-footer__language">{{ language }}</span>
@@ -224,31 +225,55 @@ export default {
           run: this.downloadContent,
         },
       ];
-      if (!this.effectiveReadOnly) {
+      // tdmanh1 31/12/2026 đang xem trước thì khóa nút thay vì bỏ khỏi danh sách,
+      // để các nút không bị xê dịch và bấm lại đúng chỗ là tắt được xem trước
+      //if (!this.effectiveReadOnly) {
+      if (!this.readOnly) {
         if (this.enableHighlight) {
           actions.push(
             {
               key: "format",
               icon: "tm-format-icon",
               tooltip: this.$t("i18nCommon.TMTextEditor.formatTooltip"),
-              disabled: !this.hasContent,
+              disabled: !this.hasContent || this.isPreviewing,
               run: this.formatContent,
             },
             {
               key: "undo",
               icon: "tm-undo-icon",
               tooltip: this.$t("i18nCommon.TMTextEditor.undoTooltip"),
-              disabled: !this.canUndo,
+              disabled: !this.canUndo || this.isPreviewing,
               run: this.undoContent,
             },
             {
               key: "redo",
               icon: "tm-redo-icon",
               tooltip: this.$t("i18nCommon.TMTextEditor.redoTooltip"),
-              disabled: !this.canRedo,
+              disabled: !this.canRedo || this.isPreviewing,
               run: this.redoContent,
             },
           );
+        }
+      }
+      // tdmanh1 31/12/2026 nút bật tắt xuống dòng và xem trước, chuyển từ footer lên
+      if (this.enableHighlight) {
+        actions.push({
+          key: "wrap",
+          icon: "tm-wrap-text-icon",
+          tooltip: this.$t("i18nCommon.TMTextEditor.wrapTooltip"),
+          active: this.wrapText,
+          disabled: !this.hasContent,
+          run: this.toggleWrapText,
+        });
+        if (this.languageFeature?.preview) {
+          actions.push({
+            key: "preview",
+            icon: "tm-preview-icon",
+            tooltip: this.$t(this.languageFeature.preview.tooltipKey),
+            active: this.isPreviewing,
+            disabled: !this.hasContent,
+            run: this.togglePreview,
+          });
         }
       }
       if (this.enableHighlight) {
@@ -260,12 +285,13 @@ export default {
           run: this.openEditorMenu,
         });
       }
-      if (!this.effectiveReadOnly) {
+      //if (!this.effectiveReadOnly) {
+      if (!this.readOnly) {
         actions.push({
           key: "clear",
           icon: "tm-close-icon",
           tooltip: this.$t("i18nCommon.TMTextEditor.clearTooltip"),
-          disabled: !this.hasContent,
+          disabled: !this.hasContent || this.isPreviewing,
           run: this.clearContent,
         });
       }
@@ -443,6 +469,13 @@ export default {
         console.error("Format content failed:", error);
         this.notifyError();
       }
+    },
+    /**
+     * Bật tắt tự xuống dòng, watch wrapText lo phần cập nhật cho Monaco
+     * Created by tdmanh1 31/12/2026
+     */
+    toggleWrapText() {
+      this.wrapText = !this.wrapText;
     },
     undoContent() {
       this.triggerEditorCommand("undo");
@@ -712,7 +745,7 @@ export default {
     },
 
     /**
-     * Bật/tắt chế độ xem trước theo trạng thái checkbox ở footer.
+     * Bật/tắt chế độ xem trước theo trạng thái nút trên thanh công cụ nổi.
      * Hàm biến đổi nội dung lấy từ language feature nên component này
      * không biết gì về JSON hay bất kỳ ngôn ngữ cụ thể nào.
      * @param {boolean} active
@@ -1062,21 +1095,22 @@ export default {
       opacity: 0.9;
     }
 
-    // Wrapper cho footer controls do language feature inject vào
-    .tm-monaco-footer__language-controls {
-      display: inline-flex;
-      align-items: center;
-      gap: var(--padding);
-      cursor: default;
-    }
+    // tdmanh1 31/12/2026 nút xuống dòng và xem trước đã chuyển lên thanh công cụ nổi
+    // // Wrapper cho footer controls do language feature inject vào
+    // .tm-monaco-footer__language-controls {
+    //   display: inline-flex;
+    //   align-items: center;
+    //   gap: var(--padding);
+    //   cursor: default;
+    // }
 
-    // Tooltip wrapper cho nút wrap text (xuống dòng)
-    .tm-monaco-footer__wrap-wrap {
-      display: inline-flex;
-      align-items: center;
-      cursor: default;
-      margin-right: var(--padding);
-    }
+    // // Tooltip wrapper cho nút wrap text (xuống dòng)
+    // .tm-monaco-footer__wrap-wrap {
+    //   display: inline-flex;
+    //   align-items: center;
+    //   cursor: default;
+    //   margin-right: var(--padding);
+    // }
   }
 
   textarea {
