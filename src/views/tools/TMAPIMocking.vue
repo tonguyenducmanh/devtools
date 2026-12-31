@@ -128,6 +128,7 @@
           class="flex flex-col tm-mock-request-section"
           :style="requestSectionSizeStyle"
         >
+          <!-- tdmanh1 31/12/2026 bỏ toolbarVertical để thanh công cụ mặc định nằm ngang, dạng dọc che mất số dòng -->
           <TMTextEditor
             :toolbarCacheKey="$options.name + '_request'"
             v-if="
@@ -138,7 +139,6 @@
             v-model="headersText"
            
             :enableHighlight="true"
-            :toolbarVertical="true"
             language="text/plan"
             :placeHolder="$t('i18nCommon.apiTesting.headersPlaceholder')"
             :label="$t('i18nCommon.APIMocking.request')"
@@ -162,7 +162,6 @@
             v-model="bodyText"
            
             :enableHighlight="true"
-            :toolbarVertical="true"
             language="json"
             :placeHolder="$t('i18nCommon.APIMocking.bodyPlaceholder')"
             :label="$t('i18nCommon.APIMocking.request')"
@@ -197,6 +196,7 @@
           class="flex flex-col tm-mock-response-section"
           :style="responseSectionSizeStyle"
         >
+          <!-- tdmanh1 31/12/2026 bỏ toolbarVertical để thanh công cụ mặc định nằm ngang, dạng dọc che mất số dòng -->
           <TMTextEditor
             :toolbarCacheKey="$options.name + '_response'"
             v-if="
@@ -207,7 +207,6 @@
             v-model="responseHeadersText"
            
             :enableHighlight="true"
-            :toolbarVertical="true"
             language="text/plan"
             :placeHolder="
               $t('i18nCommon.apiTesting.responseHeadersPlaceholder')
@@ -248,7 +247,6 @@
             v-model="responseText"
            
             :enableHighlight="true"
-            :toolbarVertical="true"
             language="json"
             :placeHolder="$t('i18nCommon.APIMocking.responsePlaceholder')"
             :label="$t('i18nCommon.APIMocking.response')"

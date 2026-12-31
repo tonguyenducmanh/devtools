@@ -82,6 +82,7 @@
             class="flex flex-col tm-api-request"
             :style="requestSectionSizeStyle"
           >
+            <!-- tdmanh1 31/12/2026 bỏ toolbarVertical để thanh công cụ mặc định nằm ngang, dạng dọc che mất số dòng -->
             <TMTextEditor
               :toolbarCacheKey="$options.name"
               :downloadFileName="requestName"
@@ -90,7 +91,6 @@
               language="javascript"
              
               :enableHighlight="true"
-              :toolbarVertical="true"
               :monacoOptions="proModeMonacoOptions"
               :placeHolder="$t('i18nCommon.apiTesting.scriptExecute')"
               :label="$t('i18nCommon.apiTesting.scriptExecute')"

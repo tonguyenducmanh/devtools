@@ -159,6 +159,7 @@
             class="flex flex-col tm-api-request"
             :style="requestSectionSizeStyle"
           >
+            <!-- tdmanh1 31/12/2026 bỏ toolbarVertical để thanh công cụ mặc định nằm ngang, dạng dọc che mất số dòng -->
             <TMTextEditor
               :toolbarCacheKey="$options.name + '_request'"
               :downloadFileName="requestName"
@@ -169,7 +170,6 @@
               :isShowHeader="true"
               v-model="headersText"
               :enableHighlight="true"
-              :toolbarVertical="true"
               language="text/plan"
              
               :placeHolder="$t('i18nCommon.apiTesting.headersPlaceholder')"
@@ -195,7 +195,6 @@
               v-model="bodyText"
              
               :enableHighlight="true"
-              :toolbarVertical="true"
               language="json"
               :placeHolder="$t('i18nCommon.apiTesting.bodyPlaceholder')"
               :label="$t('i18nCommon.APIMocking.request')"

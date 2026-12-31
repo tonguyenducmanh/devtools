@@ -3,6 +3,7 @@
     <TMLoading />
   </div>
   <div v-else class="tm-text-area-wrap">
+    <!-- tdmanh1 31/12/2026 bỏ toolbarVertical để thanh công cụ mặc định nằm ngang, dạng dọc che mất số dòng -->
     <TMTextEditor
       :toolbarCacheKey="$options.name + '_response'"
       :downloadFileName="downloadFileName"
@@ -10,7 +11,6 @@
       :isShowHeader="true"
       :modelValue="responseText"
       :enableHighlight="true"
-      :toolbarVertical="true"
       language="json"
       :placeHolder="$t('i18nCommon.apiTesting.responsePlaceholder')"
       :label="$t('i18nCommon.APIMocking.response')"
@@ -42,7 +42,6 @@
       :isShowHeader="true"
       :modelValue="responseHeadersTextDisplay"
       :enableHighlight="true"
-      :toolbarVertical="true"
       language="text/plan"
       :placeHolder="$t('i18nCommon.apiTesting.responseHeadersPlaceholder')"
       :label="$t('i18nCommon.APIMocking.response')"
