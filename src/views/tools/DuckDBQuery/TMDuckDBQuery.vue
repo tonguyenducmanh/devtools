@@ -207,7 +207,7 @@
             $tmEnum.DuckDBQuerySidebarOption.Help
           "
         >
-          <TMDuckDBQueryHelp />
+          <TMToolHelp topic="duckDBQuery" />
         </div>
 
         <!-- tab Setting -->
@@ -346,10 +346,12 @@
 </template>
 
 <script>
+import { markRaw } from "vue";
 import { format as sqlFormat } from "sql-formatter";
 import TMSubSidebar from "@/components/TMSubSidebar.vue";
 import TMToolBase from "@/views/tools/base/TMToolBase.vue";
-import TMDuckDBQueryHelp from "@/views/helps/TMDuckDBQueryHelp.vue";
+// tdmanh1 01/01/2027 dùng một component hướng dẫn chung cho mọi tool
+import TMToolHelp from "@/views/helps/TMToolHelp.vue";
 import TMServerDuckDBAPI from "@/common/api/request/AgentAPI/TMServerDuckDBAPI.js";
 import TMHistorySidebar from "@/components/TMHistorySidebar.vue";
 import TMFlyoutPanel from "@/components/TMFlyoutPanel.vue";
@@ -367,7 +369,7 @@ export default {
   mixins: [TMDuckDBIntellisenseMixin],
   components: {
     TMSubSidebar,
-    TMDuckDBQueryHelp,
+    TMToolHelp,
     TMHistorySidebar,
     TMFlyoutPanel,
   },
@@ -793,6 +795,12 @@ export default {
         let normalizedResults = me.normalizeMultiQueryResult(
           response?.data?.data,
         );
+        // tdmanh1 01/01/2027 dữ liệu trả về chỉ để xem nên không cho Vue theo dõi từng dòng, bảng lớn cuộn nhanh hơn
+        normalizedResults.forEach((result) => {
+          if (result.rows) {
+            markRaw(result.rows);
+          }
+        });
         me.queryResults = normalizedResults;
         me.activeResultIndex = 0;
 

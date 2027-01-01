@@ -23,7 +23,8 @@
           </div>
         </div>
       </div>
-      <div class="tool-footer">
+      <!-- tdmanh1 01/01/2027 thanh thao tác dùng style chung trong tm_tool.scss -->
+      <div class="tm-action-bar tm-action-bar-bottom">
         <TMButton
           @click="handleConvert"
           :label="$t('i18nCommon.base64ToImage.convert')"
@@ -45,7 +46,7 @@
       @toggleSidebar="toggleSidebar"
     >
       <template v-slot:main>
-        <TMBase64ToImageHelp />
+        <TMToolHelp topic="base64ToImage" />
       </template>
     </TMSubSidebar>
   </div>
@@ -54,11 +55,12 @@
 <script>
 import TMToolBase from "@/views/tools/base/TMToolBase.vue";
 import TMSubSidebar from "@/components/TMSubSidebar.vue";
-import TMBase64ToImageHelp from "@/views/helps/TMBase64ToImageHelp.vue";
+// tdmanh1 01/01/2027 dùng một component hướng dẫn chung cho mọi tool
+import TMToolHelp from "@/views/helps/TMToolHelp.vue";
 export default {
   extends: TMToolBase,
   name: "TMBase64ToImage",
-  components: { TMSubSidebar, TMBase64ToImageHelp },
+  components: { TMSubSidebar, TMToolHelp },
   created() {
     let me = this;
   },
@@ -193,12 +195,4 @@ export default {
 }
 
 /* ── Footer buttons ── */
-.tool-footer {
-  display: flex;
-  flex-shrink: 0;
-  align-items: center;
-  justify-content: center;
-  gap: var(--padding);
-  margin-top: var(--padding);
-}
 </style>

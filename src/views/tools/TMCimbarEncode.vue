@@ -154,7 +154,7 @@
             $tmEnum.ToolSidebarOption.Help
           "
         >
-          <TMCimbarEncodeHelp />
+          <TMToolHelp topic="cimbarEncode" />
         </div>
         <div
           class="flex flex-col tm-sub-sidebar"
@@ -246,7 +246,8 @@
 import TMToolBase from "@/views/tools/base/TMToolBase.vue";
 import TMSubSidebar from "@/components/TMSubSidebar.vue";
 import TMFullTabWrapper from "@/components/TMFullTabWrapper.vue";
-import TMCimbarEncodeHelp from "@/views/helps/TMCimbarEncodeHelp.vue";
+// tdmanh1 01/01/2027 dùng một component hướng dẫn chung cho mọi tool
+import TMToolHelp from "@/views/helps/TMToolHelp.vue";
 import {
   createCimbarEncodeWorker,
   getCimbarAssets,
@@ -283,7 +284,7 @@ export default {
   components: {
     TMSubSidebar,
     TMFullTabWrapper,
-    TMCimbarEncodeHelp,
+    TMToolHelp,
   },
 
   data() {

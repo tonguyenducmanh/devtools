@@ -59,7 +59,7 @@
       @toggleSidebar="toggleSidebar"
     >
       <template v-slot:main>
-        <TMVectorMockGeneratorHelp />
+        <TMToolHelp topic="vectorMockGenerator" />
       </template>
     </TMSubSidebar>
   </div>
@@ -68,12 +68,13 @@
 <script>
 import TMToolBase from "@/views/tools/base/TMToolBase.vue";
 import TMSubSidebar from "@/components/TMSubSidebar.vue";
-import TMVectorMockGeneratorHelp from "@/views/helps/TMVectorMockGeneratorHelp.vue";
+// tdmanh1 01/01/2027 dùng một component hướng dẫn chung cho mọi tool
+import TMToolHelp from "@/views/helps/TMToolHelp.vue";
 
 export default {
   extends: TMToolBase,
   name: "TMVectorMockGenerator",
-  components: { TMSubSidebar, TMVectorMockGeneratorHelp },
+  components: { TMSubSidebar, TMToolHelp },
   data() {
     return {
       keyCacheLayout: this.$tmEnum.cacheConfig.VectorMockGeneratorConfigLayout,

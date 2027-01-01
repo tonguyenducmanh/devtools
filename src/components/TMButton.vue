@@ -22,7 +22,9 @@ export default {
   name: "TMButton",
   mixins: [TMStylePremitiveMixin],
   created() {
-    this.debounceHandleClick = _.debounce(this.handleClick, 300);
+    // tdmanh1 01/01/2027 chạy ngay ở lần bấm đầu, chỉ chặn bấm lặp trong 300ms thay vì bắt người dùng chờ
+    //this.debounceHandleClick = _.debounce(this.handleClick, 300);
+    this.debounceHandleClick = _.debounce(this.handleClick, 300, true);
   },
   mounted() { },
   emits: ["click"],

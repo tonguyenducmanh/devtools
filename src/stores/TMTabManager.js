@@ -6,6 +6,7 @@
 import { reactive, markRaw } from "vue";
 import tmUtility from "@/common/TMUtility.js";
 import { sidebarConfig } from "@/stores/TMToolConfigs.js";
+import { loadTextEditor } from "@/common/TMTextEditorLoader.js";
 
 // biến toàn cục lưu trữ danh sách các tab đang làm việc
 // thay vì dùng viewrouter render 1 trang duy nhất
@@ -92,7 +93,9 @@ export function useTabManager() {
         return existingTab.id;
       }
     }
-    const mod = await component();
+    // tdmanh1 01/01/2027 tool có thể chứa TMTextEditor nên chờ tải xong cả hai
+    //const mod = await component();
+    let [mod] = await Promise.all([component(), loadTextEditor()]);
 
     const id = genId(mod);
 

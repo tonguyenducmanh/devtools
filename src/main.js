@@ -6,7 +6,9 @@ import tmEnum from "@/common/TMEnum.js";
 import tmUtility from "@/common/TMUtility.js";
 import TMIcon from "@/components/TMIcon.vue";
 import TMButton from "@/components/TMButton.vue";
-import TMTextEditor from "@/components/TMTextEditor.vue";
+// tdmanh1 01/01/2027 Monaco chiếm phần lớn dung lượng nên tải sau khi giao diện đã hiện
+//import TMTextEditor from "@/components/TMTextEditor.vue";
+import { loadTextEditor } from "@/common/TMTextEditorLoader.js";
 import TMLoading from "@/components/TMLoading.vue";
 import TMInput from "@/components/TMInput.vue";
 import TMCheckbox from "@/components/TMCheckbox.vue";
@@ -27,7 +29,7 @@ import TMToastPlugin from "@/common/plugin/TMToastPlugin.js";
 import TMContextMenuPlugin from "@/common/plugin/TMContextMenuPlugin.js";
 import TMClickOutside from "@/directives/TMClickOutside.js";
 import TMTooltip from "@/directives/TMTooltip.js";
-import "@/common/plugin/TMMonacoEditor.js";
+//import "@/common/plugin/TMMonacoEditor.js";
 
 // Async IIFE
 (async () => {
@@ -46,7 +48,7 @@ import "@/common/plugin/TMMonacoEditor.js";
   // add 1 vài component global
   currentApp.component("TMIcon", TMIcon);
   currentApp.component("TMButton", TMButton);
-  currentApp.component("TMTextEditor", TMTextEditor);
+  //currentApp.component("TMTextEditor", TMTextEditor);
   currentApp.component("TMLoading", TMLoading);
   currentApp.component("TMInput", TMInput);
   currentApp.component("TMCheckbox", TMCheckbox);
@@ -75,4 +77,7 @@ import "@/common/plugin/TMMonacoEditor.js";
   await loadLocaleDefault();
 
   currentApp.mount("#app");
+
+  // tdmanh1 01/01/2027 tải trước editor ngay sau khi giao diện hiện, lỗi mạng thì lúc mở tool sẽ tải lại
+  loadTextEditor(currentApp).catch((error) => console.error(error));
 })();

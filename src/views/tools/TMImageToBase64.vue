@@ -31,7 +31,8 @@
           ></TMTextEditor>
         </div>
       </div>
-      <div class="tool-footer">
+      <!-- tdmanh1 01/01/2027 thanh thao tác dùng style chung trong tm_tool.scss -->
+      <div class="tm-action-bar tm-action-bar-bottom">
         <TMButton
           ref="copy-btn"
           @click="haddleCopyEvent"
@@ -44,7 +45,7 @@
       @toggleSidebar="toggleSidebar"
     >
       <template v-slot:main>
-        <TMImageToBase64Help />
+        <TMToolHelp topic="imageToBase64" />
       </template>
     </TMSubSidebar>
   </div>
@@ -53,11 +54,12 @@
 <script>
 import TMToolBase from "@/views/tools/base/TMToolBase.vue";
 import TMSubSidebar from "@/components/TMSubSidebar.vue";
-import TMImageToBase64Help from "@/views/helps/TMImageToBase64Help.vue";
+// tdmanh1 01/01/2027 dùng một component hướng dẫn chung cho mọi tool
+import TMToolHelp from "@/views/helps/TMToolHelp.vue";
 export default {
   extends: TMToolBase,
   name: "TMImageToBase64",
-  components: { TMSubSidebar, TMImageToBase64Help },
+  components: { TMSubSidebar, TMToolHelp },
   created() {
     let me = this;
   },
@@ -223,12 +225,4 @@ export default {
 }
 
 /* ── Footer buttons ── */
-.tool-footer {
-  display: flex;
-  flex-shrink: 0;
-  align-items: center;
-  justify-content: center;
-  gap: var(--padding);
-  margin-top: var(--padding);
-}
 </style>

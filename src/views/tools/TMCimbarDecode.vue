@@ -173,7 +173,7 @@
             $tmEnum.ToolSidebarOption.Help
           "
         >
-          <TMCimbarDecodeHelp />
+          <TMToolHelp topic="cimbarDecode" />
         </div>
         <div
           class="flex flex-col tm-sub-sidebar"
@@ -219,7 +219,8 @@
 <script>
 import TMToolBase from "@/views/tools/base/TMToolBase.vue";
 import TMSubSidebar from "@/components/TMSubSidebar.vue";
-import TMCimbarDecodeHelp from "@/views/helps/TMCimbarDecodeHelp.vue";
+// tdmanh1 01/01/2027 dùng một component hướng dẫn chung cho mọi tool
+import TMToolHelp from "@/views/helps/TMToolHelp.vue";
 import {
   createCimbarDecodeWorker,
   getCimbarAssets,
@@ -290,7 +291,7 @@ function tryDecodeText(buffer) {
 export default {
   extends: TMToolBase,
   name: "TMCimbarDecode",
-  components: { TMSubSidebar, TMCimbarDecodeHelp },
+  components: { TMSubSidebar, TMToolHelp },
 
   data() {
     return {

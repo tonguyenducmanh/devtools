@@ -120,7 +120,7 @@
             $tmEnum.ToolSidebarOption.Help
           "
         >
-          <TMTextToQRCodeHelp />
+          <TMToolHelp topic="textToQRCode" />
         </div>
         <div
           class="flex flex-col tm-sub-sidebar"
@@ -208,7 +208,8 @@ import TMCompress from "@/common/compress/TMCompress.js";
 import TMSubSidebar from "@/components/TMSubSidebar.vue";
 import TMMockTextGenerate from "@/common/mock/TMMockTextGenerate.js";
 import TMToolBase from "@/views/tools/base/TMToolBase.vue";
-import TMTextToQRCodeHelp from "@/views/helps/TMTextToQRCodeHelp.vue";
+// tdmanh1 01/01/2027 dùng một component hướng dẫn chung cho mọi tool
+import TMToolHelp from "@/views/helps/TMToolHelp.vue";
 import TMFullTabWrapper from "@/components/TMFullTabWrapper.vue";
 import TMHistorySidebar from "@/components/TMHistorySidebar.vue";
 import { generateQRItems } from "@/common/qrcode/TMQRCodeWorkerClient.js";
@@ -234,7 +235,7 @@ export default {
   name: "TMTextToQRCode",
   components: {
     TMSubSidebar,
-    TMTextToQRCodeHelp,
+    TMToolHelp,
     TMFullTabWrapper,
     TMHistorySidebar,
   },

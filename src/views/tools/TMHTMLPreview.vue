@@ -38,29 +38,26 @@
           </div>
         </div>
       </div>
-      <div class="flex button-container">
-        <div class="flex">
-          <TMButton
-            @click="handlePreview"
-            :label="$t('i18nCommon.htmlPreview.preview')"
-          ></TMButton>
-          <TMButton
-            @click="applyMock"
-            :type="$tmEnum.buttonType.secondary"
-            :label="$t('i18nCommon.example')"
-          ></TMButton>
-          <TMButton
-            @click="handleCopyEvent(inputHtml)"
-            :type="$tmEnum.buttonType.secondary"
-            :label="$t('i18nCommon.htmlPreview.copyHtml')"
-          ></TMButton>
-        </div>
-        <div class="flex">
-          <TMCheckbox
-            v-model="isFullscreenPreview"
-            :label="$t('i18nCommon.htmlPreview.fullscreenPreview')"
-          ></TMCheckbox>
-        </div>
+      <!-- tdmanh1 01/01/2027 thanh thao tác dùng style chung trong tm_tool.scss -->
+      <div class="tm-action-bar tm-action-bar-bottom">
+        <TMButton
+          @click="handlePreview"
+          :label="$t('i18nCommon.htmlPreview.preview')"
+        ></TMButton>
+        <TMButton
+          @click="applyMock"
+          :type="$tmEnum.buttonType.secondary"
+          :label="$t('i18nCommon.example')"
+        ></TMButton>
+        <TMButton
+          @click="handleCopyEvent(inputHtml)"
+          :type="$tmEnum.buttonType.secondary"
+          :label="$t('i18nCommon.htmlPreview.copyHtml')"
+        ></TMButton>
+        <TMCheckbox
+          v-model="isFullscreenPreview"
+          :label="$t('i18nCommon.htmlPreview.fullscreenPreview')"
+        ></TMCheckbox>
       </div>
     </div>
     <TMSubSidebar
@@ -190,11 +187,6 @@ export default {
   height: 100%;
   border: 1px solid var(--border-color);
   border-radius: var(--border-radius);
-}
-.button-container {
-  justify-content: space-between;
-  align-items: center;
-  margin-top: var(--padding);
 }
 .preview-popup {
   position: fixed;

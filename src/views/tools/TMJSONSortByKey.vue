@@ -13,7 +13,8 @@
          
         ></TMTextEditor>
       </div>
-      <div class="flex">
+      <!-- tdmanh1 01/01/2027 thanh thao tác dùng style chung trong tm_tool.scss -->
+      <div class="tm-action-bar tm-action-bar-bottom">
         <TMButton
           :label="$t('i18nCommon.JSONSortByKey.sort')"
           @click="sortJSON"
@@ -49,7 +50,7 @@
             $tmEnum.ToolSidebarOption.Help
           "
         >
-          <TMJSONSortByKeyHelp />
+          <TMToolHelp topic="jsonSortByKey" />
         </div>
         <div
           class="flex flex-col tm-sidebar-content"
@@ -82,14 +83,15 @@
 <script>
 import TMSubSidebar from "@/components/TMSubSidebar.vue";
 import TMToolBase from "@/views/tools/base/TMToolBase.vue";
-import TMJSONSortByKeyHelp from "@/views/helps/TMJSONSortByKeyHelp.vue";
+// tdmanh1 01/01/2027 dùng một component hướng dẫn chung cho mọi tool
+import TMToolHelp from "@/views/helps/TMToolHelp.vue";
 import TMHistorySidebar from "@/components/TMHistorySidebar.vue";
 import { sortObjectByKey } from "@/monarch/json/TMJSONUtils.js";
 
 export default {
   extends: TMToolBase,
   name: "TMJSONSortByKey",
-  components: { TMSubSidebar, TMJSONSortByKeyHelp, TMHistorySidebar },
+  components: { TMSubSidebar, TMToolHelp, TMHistorySidebar },
   created() {},
   beforeUnmount() {},
   mounted() {},

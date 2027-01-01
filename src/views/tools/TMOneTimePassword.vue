@@ -166,7 +166,7 @@
             $tmEnum.ToolSidebarOption.Help
           "
         >
-          <TMOneTimePasswordHelp />
+          <TMToolHelp topic="oneTimePassword" />
         </div>
         <div
           class="flex flex-col tm-sub-sidebar"
@@ -196,11 +196,12 @@ import googleAuthen from "@/common/proto/googleAuth.js";
 import TMToolBase from "@/views/tools/base/TMToolBase.vue";
 import TMSubSidebar from "@/components/TMSubSidebar.vue";
 import TMSlideOption from "@/components/TMSlideOption.vue";
-import TMOneTimePasswordHelp from "@/views/helps/TMOneTimePasswordHelp.vue";
+// tdmanh1 01/01/2027 dùng một component hướng dẫn chung cho mọi tool
+import TMToolHelp from "@/views/helps/TMToolHelp.vue";
 export default {
   extends: TMToolBase,
   name: "TMOneTimePassword",
-  components: { TMSubSidebar, TMSlideOption, TMOneTimePasswordHelp },
+  components: { TMSubSidebar, TMSlideOption, TMToolHelp },
   created() {
     let me = this;
     me.processWhenMounted();

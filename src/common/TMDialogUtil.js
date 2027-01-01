@@ -1,4 +1,5 @@
 import { createApp } from "vue";
+import { loadTextEditor } from "@/common/TMTextEditorLoader.js";
 
 /**
  * Enum định nghĩa các loại dialog
@@ -121,7 +122,9 @@ class TMDialogUtil {
     if (!loader) {
       throw new Error(`DialogType "${dialogType}" không tồn tại`);
     }
-    const module = await loader();
+    // tdmanh1 01/01/2027 popup có thể chứa TMTextEditor nên chờ tải xong cả hai
+    //const module = await loader();
+    let [module] = await Promise.all([loader(), loadTextEditor()]);
     return module.default || module;
   }
 

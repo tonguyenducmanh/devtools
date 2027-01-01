@@ -107,7 +107,7 @@
         <div class="tm-sidebar-content" v-show="currentConfigLayout.currentSidebarOption ===
           $tmEnum.PostgreSQLQuerySidebarOption.Help
           ">
-          <TMPostgreSQLQueryHelp />
+          <TMToolHelp topic="postgreSQLQuery" />
         </div>
 
         <!-- tab Setting: cấu hình editor, intellisense, giới hạn kết quả -->
@@ -170,12 +170,14 @@
 </template>
 
 <script>
+import { markRaw } from "vue";
 import { format as sqlFormat } from "sql-formatter";
 import TMSubSidebar from "@/components/TMSubSidebar.vue";
 import TMCollectionList from "@/components/TMCollectionList.vue";
 import TMCollectionMixin from "@/mixins/TMCollectionMixin.js";
 import TMToolBase from "@/views/tools/base/TMToolBase.vue";
-import TMPostgreSQLQueryHelp from "@/views/helps/TMPostgreSQLQueryHelp.vue";
+// tdmanh1 01/01/2027 dùng một component hướng dẫn chung cho mọi tool
+import TMToolHelp from "@/views/helps/TMToolHelp.vue";
 import TMServerPostgreSQLAPI from "@/common/api/request/AgentAPI/TMServerPostgreSQLAPI.js";
 import TMDialogUtil, { TMDialogEnum } from "@/common/TMDialogUtil.js";
 import TMCache from "@/common/cache/TMCache.js";
@@ -205,7 +207,7 @@ export default {
   components: {
     TMSubSidebar,
     TMCollectionList,
-    TMPostgreSQLQueryHelp,
+    TMToolHelp,
     TMHistorySidebar,
     TMFlyoutPanel,
   },
@@ -917,6 +919,12 @@ export default {
           response?.data?.data,
         );
 
+        // tdmanh1 01/01/2027 dữ liệu trả về chỉ để xem nên không cho Vue theo dõi từng dòng, bảng lớn cuộn nhanh hơn
+        normalizedResults.forEach((result) => {
+          if (result.rows) {
+            markRaw(result.rows);
+          }
+        });
         me.queryResults = normalizedResults;
         me.activeResultIndex = normalizedResults.length > 0 ? 0 : 0;
         me.queryResult = normalizedResults[0] || null;

@@ -149,7 +149,7 @@
             $tmEnum.APISidebarOption.Help
           "
         >
-          <TMAutomationHelp />
+          <TMToolHelp topic="automation" />
         </div>
         <!-- Collection -->
         <div
@@ -234,7 +234,8 @@ import TMAPIResponse from "@/views/tools/APITesting/TMAPIResponse.vue";
 import TMDialogUtil, { TMDialogEnum } from "@/common/TMDialogUtil.js";
 import TMServerTestingAPI from "@/common/api/request/AgentAPI/TMServerTestingAPI.js";
 import TMToolBase from "@/views/tools/base/TMToolBase.vue";
-import TMAutomationHelp from "@/views/helps/TMAutomationHelp.vue";
+// tdmanh1 01/01/2027 dùng một component hướng dẫn chung cho mọi tool
+import TMToolHelp from "@/views/helps/TMToolHelp.vue";
 import { registerTmApiPromodeLanguage } from "@/monarch/apiTesting/tmApiPromodeLanguage.js";
 import { registerTmApiPromodeFormatProvider } from "@/monarch/apiTesting/tmApiPromodeFormatProvider.js";
 import { registerTmApiPromodeCompletionProvider } from "@/monarch/apiTesting/tmApiPromodeCompletionProvider.js";
@@ -251,7 +252,7 @@ export default {
     TMCollectionList,
     TMAPIResponse,
     TMHistorySidebar,
-    TMAutomationHelp,
+    TMToolHelp,
   },
 
   data() {
@@ -283,7 +284,9 @@ export default {
     };
   },
   created() {
-    this.debouncedHandleSend = _.debounce(this.handleSend, 300);
+    // tdmanh1 01/01/2027 gửi ngay ở lần bấm đầu, chỉ chặn bấm lặp trong 300ms
+    //this.debouncedHandleSend = _.debounce(this.handleSend, 300);
+    this.debouncedHandleSend = _.debounce(this.handleSend, 300, true);
   },
   async mounted() {
     let me = this;

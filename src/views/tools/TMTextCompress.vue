@@ -16,14 +16,15 @@
           ></TMTextEditor>
         </div>
       </div>
-      <div>
+      <!-- tdmanh1 01/01/2027 thanh thao tác dùng style chung trong tm_tool.scss -->
+      <div class="tm-action-bar tm-action-bar-bottom">
         <TMRadioGroup
           v-model="compressAlgorithms"
           :label="$t('i18nCommon.textCompress.input.algorithm')"
           :options="radioImports"
         />
       </div>
-      <div class="flex group-btn">
+      <div class="tm-action-bar tm-action-bar-bottom">
         <TMButton
           @click="handleCompress"
           :label="$t('i18nCommon.textCompress.buttons.compress')"
@@ -48,10 +49,10 @@
           :label="$t('i18nCommon.textCompress.buttons.copyOutput')"
         ></TMButton>
       </div>
-      <div class="flex compress-info" v-if="compressRatio">
-        <div>{{ inputLengthText }}</div>
-        <div>{{ outputLengthText }}</div>
-        <div>{{ compressRatio }}</div>
+      <div class="tm-tool-stats tm-action-bar-bottom" v-if="compressRatio">
+        <span>{{ inputLengthText }}</span>
+        <span>{{ outputLengthText }}</span>
+        <span>{{ compressRatio }}</span>
       </div>
     </div>
     <TMSubSidebar
@@ -59,7 +60,7 @@
       @toggleSidebar="toggleSidebar"
     >
       <template v-slot:main>
-        <TMTextCompressHelp />
+        <TMToolHelp topic="textCompress" />
       </template>
     </TMSubSidebar>
   </div>
@@ -68,11 +69,12 @@
 import TMCompress from "@/common/compress/TMCompress.js";
 import TMToolBase from "@/views/tools/base/TMToolBase.vue";
 import TMSubSidebar from "@/components/TMSubSidebar.vue";
-import TMTextCompressHelp from "@/views/helps/TMTextCompressHelp.vue";
+// tdmanh1 01/01/2027 dùng một component hướng dẫn chung cho mọi tool
+import TMToolHelp from "@/views/helps/TMToolHelp.vue";
 export default {
   extends: TMToolBase,
   name: "TMTextCompress",
-  components: { TMSubSidebar, TMTextCompressHelp },
+  components: { TMSubSidebar, TMToolHelp },
   created() {
     let me = this;
   },
@@ -187,12 +189,5 @@ export default {
   width: 100%;
   column-gap: var(--padding);
   height: 100%;
-}
-.group-btn {
-  justify-content: flex-start;
-}
-
-.compress-info {
-  column-gap: var(--padding);
 }
 </style>

@@ -272,6 +272,7 @@ export default {
       }, 400);
     },
 
+    // tdmanh1 01/01/2027 ba hàm mở tab dưới đây chạy ngay ở lần bấm đầu, chỉ chặn bấm lặp trong 300ms
     // Mở tất từ group
     onOpenGroup: _.debounce(async function (groupItem) {
       if (!groupItem.children || groupItem.children.length === 0) return;
@@ -284,7 +285,8 @@ export default {
         toolKey: child.name,
         component: child.component,
       });
-    }, 300),
+    //}, 300),
+    }, 300, true),
 
     // Mở tab từ group flyout item
     onOpenGroupChildTab: _.debounce(function (groupItem, child) {
@@ -296,7 +298,8 @@ export default {
         component: child.component,
       });
       this.closeFlyout();
-    }, 300),
+    //}, 300),
+    }, 300, true),
 
     // Mở tab từ standalone route item
     onOpenRouteTab: _.debounce(function (route) {
@@ -308,7 +311,8 @@ export default {
         // Standalone route dùng component trực tiếp từ route config
         component: route.component,
       });
-    }, 300),
+    //}, 300),
+    }, 300, true),
   },
 };
 </script>

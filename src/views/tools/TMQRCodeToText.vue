@@ -74,7 +74,7 @@
             $tmEnum.ToolSidebarOption.Help
           "
         >
-          <TMQRCodeToTextHelp />
+          <TMToolHelp topic="qrCodeToText" />
         </div>
         <div
           class="flex flex-col tm-sub-sidebar"
@@ -125,11 +125,12 @@ import TMCompress from "@/common/compress/TMCompress.js";
 import TMSubSidebar from "@/components/TMSubSidebar.vue";
 import TMHistorySidebar from "@/components/TMHistorySidebar.vue";
 import TMToolBase from "@/views/tools/base/TMToolBase.vue";
-import TMQRCodeToTextHelp from "@/views/helps/TMQRCodeToTextHelp.vue";
+// tdmanh1 01/01/2027 dùng một component hướng dẫn chung cho mọi tool
+import TMToolHelp from "@/views/helps/TMToolHelp.vue";
 export default {
   extends: TMToolBase,
   name: "TMQRCodeToText",
-  components: { TMSubSidebar, TMQRCodeToTextHelp, TMHistorySidebar },
+  components: { TMSubSidebar, TMToolHelp, TMHistorySidebar },
   computed: {
     sidebarOptions() {
       let options = [];

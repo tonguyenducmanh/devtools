@@ -307,7 +307,7 @@
             $tmEnum.APISidebarOption.Help
           "
         >
-          <TMAPIMockingHelp />
+          <TMToolHelp topic="apiMocking" />
         </div>
         <!-- phần bộ sưu tập các mock API.
              Dùng chung component collection, backend trả về cây group + item đã gom sẵn -->
@@ -363,7 +363,8 @@ import TMServerMockAPI from "@/common/api/request/AgentAPI/TMServerMockAPI.js";
 import TMAutomation from "@/common/automation/TMAutomation.js";
 import TMDialogUtil, { TMDialogEnum } from "@/common/TMDialogUtil.js";
 import TMToolBase from "@/views/tools/base/TMToolBase.vue";
-import TMAPIMockingHelp from "@/views/helps/TMAPIMockingHelp.vue";
+// tdmanh1 01/01/2027 dùng một component hướng dẫn chung cho mọi tool
+import TMToolHelp from "@/views/helps/TMToolHelp.vue";
 import TMAPIFormDataEditor from "@/views/tools/APITesting/TMAPIFormDataEditor.vue";
 import TMAPIPanelSwitcher from "@/views/tools/APITesting/TMAPIPanelSwitcher.vue";
 import TMAPIFormDataMixin from "@/mixins/TMAPIFormDataMixin.js";
@@ -374,7 +375,7 @@ export default {
   components: {
     TMSubSidebar,
     TMCollectionList,
-    TMAPIMockingHelp,
+    TMToolHelp,
     TMAPIFormDataEditor,
     TMAPIPanelSwitcher,
   },

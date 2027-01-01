@@ -52,7 +52,8 @@
           :readOnly="true"
         ></TMTextEditor>
       </div>
-      <div class="flex">
+      <!-- tdmanh1 01/01/2027 thanh thao tác dùng style chung trong tm_tool.scss -->
+      <div class="tm-action-bar tm-action-bar-bottom">
         <TMButton
           @click="manipulate"
           :label="$t('i18nCommon.textManipulation.manipulate')"
@@ -74,7 +75,7 @@
       @toggleSidebar="toggleSidebar"
     >
       <template v-slot:main>
-        <TMTextManipulationHelp />
+        <TMToolHelp topic="textManipulation" />
       </template>
     </TMSubSidebar>
   </div>
@@ -84,11 +85,12 @@
 import mock from "@/common/mock/TMMockTextManipulation.js";
 import TMToolBase from "@/views/tools/base/TMToolBase.vue";
 import TMSubSidebar from "@/components/TMSubSidebar.vue";
-import TMTextManipulationHelp from "@/views/helps/TMTextManipulationHelp.vue";
+// tdmanh1 01/01/2027 dùng một component hướng dẫn chung cho mọi tool
+import TMToolHelp from "@/views/helps/TMToolHelp.vue";
 export default {
   extends: TMToolBase,
   name: "TMTextManipulation",
-  components: { TMSubSidebar, TMTextManipulationHelp },
+  components: { TMSubSidebar, TMToolHelp },
   data() {
     return {
       keyCacheLayout: this.$tmEnum.cacheConfig.TextManipulationConfigLayout,

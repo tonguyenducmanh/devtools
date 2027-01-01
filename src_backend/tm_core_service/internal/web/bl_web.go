@@ -105,6 +105,11 @@ func spaHandler(fsys fs.FS) http.HandlerFunc {
 			if strings.EqualFold(filepath.Ext(cleanPath), ".wasm") {
 				w.Header().Set("Content-Type", "application/wasm")
 			}
+			// tdmanh1 01/01/2027 tên file trong assets có hash nên cho trình duyệt giữ luôn,
+			// lần mở sau không tải lại và dùng được bản mã đã biên dịch sẵn
+			if strings.HasPrefix(cleanPath, "assets/") {
+				w.Header().Set("Cache-Control", "public, max-age=31536000, immutable")
+			}
 			fileServer.ServeHTTP(w, r)
 			return
 		}

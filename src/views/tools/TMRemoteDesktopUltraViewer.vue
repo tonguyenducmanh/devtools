@@ -185,7 +185,7 @@
             $tmEnum.RemoteDesktopSidebarOption.Help
           "
         >
-          <TMRemoteDesktopUltraViewerHelp />
+          <TMToolHelp topic="ultraViewer" />
         </div>
         <!-- Kết nối: ID + mật khẩu của máy đối tác (không lưu lại) -->
         <div
@@ -316,7 +316,8 @@
 import { reactive } from "vue";
 import TMToolBase from "@/views/tools/base/TMToolBase.vue";
 import TMSubSidebar from "@/components/TMSubSidebar.vue";
-import TMRemoteDesktopUltraViewerHelp from "@/views/helps/TMRemoteDesktopUltraViewerHelp.vue";
+// tdmanh1 01/01/2027 dùng một component hướng dẫn chung cho mọi tool
+import TMToolHelp from "@/views/helps/TMToolHelp.vue";
 import TMFullTabWrapper from "@/components/TMFullTabWrapper.vue";
 import TMButton from "@/components/TMButton.vue";
 import TMCheckbox from "@/components/TMCheckbox.vue";
@@ -344,7 +345,7 @@ export default {
   mixins: [TMRemoteDesktopMixin],
   components: {
     TMSubSidebar,
-    TMRemoteDesktopUltraViewerHelp,
+    TMToolHelp,
     TMFullTabWrapper,
     TMButton,
     TMCheckbox,

@@ -66,7 +66,8 @@
       </template>
 
       <!-- toolbar: chuyển đổi / copy cho Excel / tải file / ví dụ -->
-      <div class="flex">
+      <!-- tdmanh1 01/01/2027 thanh thao tác dùng style chung trong tm_tool.scss -->
+      <div class="tm-action-bar tm-action-bar-bottom">
         <TMButton
           :label="$t('i18nCommon.jsonToExcel.convert')"
           :disabled="!hasJsonSource"
@@ -117,7 +118,7 @@
             $tmEnum.ToolSidebarOption.Help
           "
         >
-          <TMJSONToExcelHelp />
+          <TMToolHelp topic="jsonToExcel" />
         </div>
 
         <!-- tab History: danh sách JSON đã chuyển đổi -->
@@ -186,7 +187,8 @@ import ExcelJS from "exceljs";
 import TMSubSidebar from "@/components/TMSubSidebar.vue";
 import TMHistorySidebar from "@/components/TMHistorySidebar.vue";
 import TMToolBase from "@/views/tools/base/TMToolBase.vue";
-import TMJSONToExcelHelp from "@/views/helps/TMJSONToExcelHelp.vue";
+// tdmanh1 01/01/2027 dùng một component hướng dẫn chung cho mọi tool
+import TMToolHelp from "@/views/helps/TMToolHelp.vue";
 import { writeExcelToClipboard } from "@/common/TMExcelClipboardUtil.js";
 
 export default {
@@ -195,7 +197,7 @@ export default {
   components: {
     TMSubSidebar,
     TMHistorySidebar,
-    TMJSONToExcelHelp,
+    TMToolHelp,
   },
 
   computed: {

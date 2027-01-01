@@ -122,6 +122,10 @@ import TMFloatingToolbar from "@/components/TMFloatingToolbar.vue";
 import eventBus from "@/common/event/TMEventBus.js";
 import { TMEnumEventBus } from "@/common/event/TMEnumEventBus.js";
 
+// tdmanh1 01/01/2027 trạng thái đăng ký dùng chung cho mọi editor
+let registeredLanguages = new Set();
+let isThemeRegistered = false;
+
 export default {
   name: "TMTextEditor",
   components: { TMFloatingToolbar },
@@ -131,7 +135,8 @@ export default {
     // để hạn chế làm đơ trình duyệt, thêm debounce để xử lý update model value sau khi người dùng delay nhập
     // monacoeditor và v-model hoạt động song song với nhau
     this.debounceUpdateEditorVal = _.debounce(this.updateEditorVal, 100);
-    this.debounceUpdateValToEditor = _.debounce(this.updateValToEditor, 100);
+    // tdmanh1 01/01/2027 đồng bộ ngay khi rời editor nên không còn cần debounce
+    //this.debounceUpdateValToEditor = _.debounce(this.updateValToEditor, 100);
     // Đọc tùy chọn wrap text mặc định từ user setting
     this.$tmUtility.getUserSettings().then(settings => {
       if (settings && settings.wrapText !== undefined) {
@@ -160,9 +165,6 @@ export default {
     }
     if (this.debounceUpdateEditorVal?.cancel) {
       this.debounceUpdateEditorVal.cancel();
-    }
-    if (this.debounceUpdateValToEditor?.cancel) {
-      this.debounceUpdateValToEditor.cancel();
     }
     this.unmountEditor();
   },
@@ -591,10 +593,19 @@ export default {
       let me = this;
       if (me.enableHighlight) {
         me.currentTheme = await me.$tmUtility.getUserSettings("theme");
-        monaco.languages.register({ id: me.language });
+        // tdmanh1 01/01/2027 ngôn ngữ và theme là dữ liệu chung của Monaco, chỉ đăng ký một lần cho mọi editor
+        //monaco.languages.register({ id: me.language });
+        if (!registeredLanguages.has(me.language)) {
+          registeredLanguages.add(me.language);
+          monaco.languages.register({ id: me.language });
+        }
 
         // đăng ký toàn bộ theme monaco một lần
-        registerAllMonacoThemes(monaco);
+        //registerAllMonacoThemes(monaco);
+        if (!isThemeRegistered) {
+          isThemeRegistered = true;
+          registerAllMonacoThemes(monaco);
+        }
 
         // dùng theme hiện tại từ user settings
         me.monacoThemeName = me.currentTheme;
@@ -641,8 +652,13 @@ export default {
         if (me.monacoOptions && typeof me.monacoOptions.onInit === "function") {
           me.monacoOptions.onInit(me.editor, monaco);
         }
-        me.editor.onDidBlurEditorWidget(function () {
-          me.debounceUpdateValToEditor();
+        // tdmanh1 01/01/2027 đồng bộ v-model ngay khi rời editor, nút bấm nhận nội dung mới nhất mà không phải chờ.
+        // Sự kiện blur của Monaco phát trễ một nhịp nên nghe thẳng focusout của DOM
+        // me.editor.onDidBlurEditorWidget(function () {
+        //   me.debounceUpdateValToEditor();
+        // });
+        me.editor.getDomNode().addEventListener("focusout", function () {
+          me.updateValToEditor();
         });
 
         // Lắng nghe sự kiện thay đổi nội dung để notify cha biết khi đang gõ

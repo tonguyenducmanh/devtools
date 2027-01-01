@@ -28,6 +28,13 @@ export default {
   methods: {
     addToast(toast) {
       let me = this;
+      // tdmanh1 01/01/2027 thông báo giống hệt đang hiện thì không xếp chồng thêm
+      let duplicated = this.toasts.find(
+        (item) => item.type === toast.type && item.message === toast.message,
+      );
+      if (duplicated) {
+        return duplicated.id;
+      }
       const id = ++this.toastIdCounter;
       const newToast = {
         id,

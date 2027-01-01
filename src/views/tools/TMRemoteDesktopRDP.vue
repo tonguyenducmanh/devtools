@@ -156,7 +156,7 @@
             $tmEnum.RemoteDesktopSidebarOption.Help
           "
         >
-          <TMRemoteDesktopRDPHelp />
+          <TMToolHelp topic="remoteDesktop" />
         </div>
         <!-- Collection: danh sách nhóm + connection.
              Dùng chung component collection, backend trả về cây đã gom sẵn -->
@@ -245,7 +245,8 @@
 <script>
 import TMToolBase from "@/views/tools/base/TMToolBase.vue";
 import TMSubSidebar from "@/components/TMSubSidebar.vue";
-import TMRemoteDesktopRDPHelp from "@/views/helps/TMRemoteDesktopRDPHelp.vue";
+// tdmanh1 01/01/2027 dùng một component hướng dẫn chung cho mọi tool
+import TMToolHelp from "@/views/helps/TMToolHelp.vue";
 import TMServerRDPAPI from "@/common/api/request/AgentAPI/TMServerRDPAPI.js";
 import TMFullTabWrapper from "@/components/TMFullTabWrapper.vue";
 import TMDialogUtil, { TMDialogEnum } from "@/common/TMDialogUtil.js";
@@ -293,7 +294,7 @@ export default {
   components: {
     TMSubSidebar,
     TMCollectionList,
-    TMRemoteDesktopRDPHelp,
+    TMToolHelp,
     TMFullTabWrapper,
   },
 

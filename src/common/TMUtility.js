@@ -177,10 +177,13 @@ class TMUtility {
    * @param {string} value văn bản cần copy
    * @param {boolean} showNoti có bắn noti kết quả không
    */
-  copyToClipboard(value, showNoti = true) {
+  // tdmanh1 01/01/2027 chờ ghi xong mới báo kết quả, trước đây bị trình duyệt từ chối vẫn báo thành công
+  //copyToClipboard(value, showNoti = true) {
+  async copyToClipboard(value, showNoti = true) {
     let copySucess = true;
     try {
-      navigator.clipboard.writeText(value);
+      //navigator.clipboard.writeText(value);
+      await navigator.clipboard.writeText(value);
     } catch (error) {
       copySucess = false;
       console.log(error);
@@ -192,6 +195,21 @@ class TMUtility {
         toast.error(i18nData.global.t("i18nCommon.toastMessage.cannotCopy"));
       }
     }
+  }
+
+  /**
+   * Dung lượng dạng dễ đọc, ví dụ 1.5 GB
+   * Created by tdmanh1 01/01/2027
+   */
+  formatBytes(bytes) {
+    let units = ["B", "KB", "MB", "GB", "TB"];
+    let value = bytes;
+    let index = 0;
+    while (value >= 1024 && index < units.length - 1) {
+      value /= 1024;
+      index++;
+    }
+    return `${Number(value.toFixed(1))} ${units[index]}`;
   }
 
   /**
@@ -317,7 +335,9 @@ class TMUtility {
     try {
       obj = JSON.parse(source);
     } catch (error) {
-      console.error("Không thể try parse được bằng JSON" + errorSub);
+      // tdmanh1 01/01/2027 biến errorSub không tồn tại nên nhánh bắt lỗi lại văng lỗi khác
+      //console.error("Không thể try parse được bằng JSON" + errorSub);
+      console.error("Không thể try parse được bằng JSON", error);
     }
     return obj;
   }
@@ -426,7 +446,11 @@ class TMUtility {
   arrayBufferToBase64(buffer) {
     const bytes = new Uint8Array(buffer);
     let binary = "";
-    for (let b of bytes) binary += String.fromCharCode(b);
+    // tdmanh1 01/01/2027 đổi theo từng khối 32 KB, nhanh hơn nhiều so với nối từng byte
+    //for (let b of bytes) binary += String.fromCharCode(b);
+    for (let i = 0; i < bytes.length; i += 32768) {
+      binary += String.fromCharCode(...bytes.subarray(i, i + 32768));
+    }
     return btoa(binary);
   }
 

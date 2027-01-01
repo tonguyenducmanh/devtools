@@ -9,7 +9,8 @@
           :readOnly="true"
         ></TMTextEditor>
       </div>
-      <div class="flex build-area">
+      <!-- tdmanh1 01/01/2027 thanh thao tác dùng style chung trong tm_tool.scss -->
+      <div class="tm-action-bar tm-action-bar-bottom">
         <TMComboBox
           :width="120"
           :noMargin="true"
@@ -44,7 +45,7 @@
       @toggleSidebar="toggleSidebar"
     >
       <template v-slot:main>
-        <TMTextGeneratorHelp />
+        <TMToolHelp topic="textGenerator" />
       </template>
     </TMSubSidebar>
   </div>
@@ -53,11 +54,12 @@
 import TMMockTextGenerate from "@/common/mock/TMMockTextGenerate.js";
 import TMToolBase from "@/views/tools/base/TMToolBase.vue";
 import TMSubSidebar from "@/components/TMSubSidebar.vue";
-import TMTextGeneratorHelp from "@/views/helps/TMTextGeneratorHelp.vue";
+// tdmanh1 01/01/2027 dùng một component hướng dẫn chung cho mọi tool
+import TMToolHelp from "@/views/helps/TMToolHelp.vue";
 export default {
   extends: TMToolBase,
   name: "TMTextGenerator",
-  components: { TMSubSidebar, TMTextGeneratorHelp },
+  components: { TMSubSidebar, TMToolHelp },
   created() {
     let me = this;
   },
@@ -139,10 +141,6 @@ export default {
   .tm-text-gen-result {
     flex: 1;
     width: 100%;
-  }
-  .build-area {
-    width: 100%;
-    gap: var(--padding);
   }
 }
 </style>

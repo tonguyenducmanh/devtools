@@ -27,7 +27,8 @@
          
         ></TMTextEditor>
       </div>
-      <div class="flex">
+      <!-- tdmanh1 01/01/2027 thanh thao tác dùng style chung trong tm_tool.scss -->
+      <div class="tm-action-bar tm-action-bar-bottom">
         <TMButton
           :label="$t('i18nCommon.JSONToOneLineString.convert')"
           @click="convertToOneLine"
@@ -67,7 +68,7 @@
             $tmEnum.ToolSidebarOption.Help
           "
         >
-          <TMJSONToOneLineStringHelp />
+          <TMToolHelp topic="jsonToOneLineString" />
         </div>
         <div
           class="flex flex-col tm-sidebar-content"
@@ -122,7 +123,8 @@
 <script>
 import TMSubSidebar from "@/components/TMSubSidebar.vue";
 import TMToolBase from "@/views/tools/base/TMToolBase.vue";
-import TMJSONToOneLineStringHelp from "@/views/helps/TMJSONToOneLineStringHelp.vue";
+// tdmanh1 01/01/2027 dùng một component hướng dẫn chung cho mọi tool
+import TMToolHelp from "@/views/helps/TMToolHelp.vue";
 import TMHistorySidebar from "@/components/TMHistorySidebar.vue";
 
 const LANGUAGE_MODE = {
@@ -136,7 +138,7 @@ const LANGUAGE_MODE = {
 export default {
   extends: TMToolBase,
   name: "TMJSONToOneLineString",
-  components: { TMSubSidebar, TMJSONToOneLineStringHelp, TMHistorySidebar },
+  components: { TMSubSidebar, TMToolHelp, TMHistorySidebar },
   created() {},
   beforeUnmount() {},
   mounted() {},

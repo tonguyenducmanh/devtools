@@ -3,33 +3,33 @@
 // Meslo LG - font monospace (bản custom của Menlo), Apache License 2.0,
 // xem LICENSE-NOTE.txt trong src/assets/fonts/meslo-lg/. Nguồn:
 // https://github.com/andreberg/Meslo-Font (biến thể Meslo LG M).
-// Dùng NGUYÊN file gốc (.ttf) tải về, KHÔNG subset.
+// tdmanh1 01/01/2027 nén file gốc .ttf sang .woff2 (không mất dữ liệu, KHÔNG subset), giảm từ 2.4 MB còn 0.6 MB.
 
 @font-face {
   font-family: "Meslo LG";
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url("../assets/fonts/meslo-lg/MesloLGM-Regular.ttf") format("truetype");
+  src: url("../assets/fonts/meslo-lg/MesloLGM-Regular.woff2") format("woff2");
 }
 @font-face {
   font-family: "Meslo LG";
   font-style: italic;
   font-weight: 400;
   font-display: swap;
-  src: url("../assets/fonts/meslo-lg/MesloLGM-Italic.ttf") format("truetype");
+  src: url("../assets/fonts/meslo-lg/MesloLGM-Italic.woff2") format("woff2");
 }
 @font-face {
   font-family: "Meslo LG";
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url("../assets/fonts/meslo-lg/MesloLGM-Bold.ttf") format("truetype");
+  src: url("../assets/fonts/meslo-lg/MesloLGM-Bold.woff2") format("woff2");
 }
 @font-face {
   font-family: "Meslo LG";
   font-style: italic;
   font-weight: 700;
   font-display: swap;
-  src: url("../assets/fonts/meslo-lg/MesloLGM-BoldItalic.ttf") format("truetype");
+  src: url("../assets/fonts/meslo-lg/MesloLGM-BoldItalic.woff2") format("woff2");
 }

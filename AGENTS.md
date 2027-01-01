@@ -34,7 +34,7 @@ src/                            Frontend Vue 3 SPA (Vite 8 / rolldown)
                                 sqlite/, apiTesting/; logic ngôn ngữ KHÔNG nằm trong TMTextEditor (Luật 19)
   mixins/                       TMLayoutConfigMixin, TMCollectionMixin, TMDotNetWasmMixin, ...
   views/tools/                  Các tool (extends base/TMToolBase.vue); APITesting/, PostgreSQLQuery/, codeTemplateTools/
-  views/helps/                  Help component tương ứng từng tool
+  views/helps/                  TMToolHelp dùng chung, dựng help từ i18nHelp theo prop topic
   views/dialogs/                Popup (TMDialogEnum → DialogComponentMap)
   views/misc/                   Header/Sidebar/TabView/Footer/Welcome/UserSettings
   i18n/                         i18nData (không vue-i18n); en/ + vi/, mỗi locale 5 file

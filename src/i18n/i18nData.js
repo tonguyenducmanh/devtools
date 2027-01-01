@@ -1,6 +1,7 @@
 import { reactive, computed } from "vue";
 import i18nGlobal from "@/i18n/global/i18nGlobal.js";
 import utility from "@/common/TMUtility.js";
+import enumeration from "@/common/TMEnum.js";
 
 /**
  * Tự quản lý logic đa ngôn ngữ thay vì xài thư viện bên ngoài
@@ -92,11 +93,19 @@ export async function loadLocale(locale) {
   // nếu chưa có messages cho locale này thì load
   if (!state.messages[locale]) {
     // import động các tệp tin ngôn ngữ tương ứng
-    let msgs = await import(`@/i18n/${locale}/i18nCommon.js`);
-    let userSettings = await import(`@/i18n/${locale}/i18nUserSettings.js`);
-    let helps = await import(`@/i18n/${locale}/i18nHelp.js`);
-    let templates = await import(`@/i18n/${locale}/i18nTemplate.js`);
-    let tips = await import(`@/i18n/${locale}/i18nTip.js`);
+    // tdmanh1 01/01/2027 tải song song thay vì chờ lần lượt từng file
+    // let msgs = await import(`@/i18n/${locale}/i18nCommon.js`);
+    // let userSettings = await import(`@/i18n/${locale}/i18nUserSettings.js`);
+    // let helps = await import(`@/i18n/${locale}/i18nHelp.js`);
+    // let templates = await import(`@/i18n/${locale}/i18nTemplate.js`);
+    // let tips = await import(`@/i18n/${locale}/i18nTip.js`);
+    let [msgs, userSettings, helps, templates, tips] = await Promise.all([
+      import(`@/i18n/${locale}/i18nCommon.js`),
+      import(`@/i18n/${locale}/i18nUserSettings.js`),
+      import(`@/i18n/${locale}/i18nHelp.js`),
+      import(`@/i18n/${locale}/i18nTemplate.js`),
+      import(`@/i18n/${locale}/i18nTip.js`),
+    ]);
     state.messages[locale] = {
       ...i18nGlobal,
       ...msgs.default,

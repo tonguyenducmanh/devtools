@@ -61,7 +61,7 @@
                   :key="`header-${index}`"
                   class="tm-table-cell tm-table-cell-header"
                   :class="getColumnClass(column)"
-                  :style="getColumnStyle(column)"
+                  :style="columnStyles[index]"
                   @click="handleHeaderClick(column)"
                 >
                   <div class="tm-table-header-content">
@@ -142,6 +142,7 @@
                   class="tm-table-cell tm-table-cell-index tm-table-cell-sticky"
                   :class="{
                     'tm-table-cell-active':
+                      activeCellKey &&
                       activeCellKey === getCellKey(row, '__td_index__'),
                   }"
                   :style="indexStickyStyle"
@@ -162,10 +163,11 @@
                     getColumnClass(column),
                     {
                       'tm-table-cell-active':
+                        activeCellKey &&
                         activeCellKey === getCellKey(row, column.key),
                     },
                   ]"
-                  :style="getColumnStyle(column)"
+                  :style="columnStyles[colIndex]"
                   @contextmenu.prevent="onRowContextMenu(row, column, $event)"
                 >
                   <slot
@@ -306,7 +308,8 @@
 </template>
 
 <script>
-import ExcelJS from "exceljs";
+// tdmanh1 01/01/2027 exceljs gần 1 MB, chỉ tải khi bấm xuất file
+//import ExcelJS from "exceljs";
 import TMDialogUtil, { TMDialogEnum } from "@/common/TMDialogUtil.js";
 import tmEnum from "@/common/TMEnum.js";
 import TMArrow from "@/components/TMArrow.vue";
@@ -314,6 +317,8 @@ import {
   writeExcelToClipboard,
   normalizeExcelCell,
 } from "@/common/TMExcelClipboardUtil.js";
+
+const WIDTH_SAMPLE_ROWS = 1000;
 
 export default {
   name: "TMTableViewer",
@@ -476,7 +481,8 @@ export default {
       selectedRows: [],
       sortColumn: this.defaultSortColumn,
       sortDirection: this.defaultSortDirection,
-      columnWidthCache: {}, // Cache calculated widths
+      // tdmanh1 01/01/2027 style cột chuyển sang computed columnStyles nên không cần tự cache
+      //columnWidthCache: {}, // Cache calculated widths
       scrollTop: 0,
       containerHeight: 400,
 
@@ -583,7 +589,17 @@ export default {
       );
     },
 
+    // tdmanh1 01/01/2027 tính style mỗi cột một lần thay vì tính lại cho từng ô
+    columnStyles() {
+      return this.computedColumns.map((column) => this.getColumnStyle(column));
+    },
+
     processedData() {
+      // tdmanh1 01/01/2027 chỉ sao chép mảng khi cần sắp xếp
+      //let tableData = [...this.tableData];
+      if (!this.sortColumn) {
+        return this.tableData;
+      }
       let tableData = [...this.tableData];
 
       // Apply sorting
@@ -651,13 +667,14 @@ export default {
       },
       immediate: true,
     },
-    tableData: {
-      handler() {
-        // Recalculate widths when data changes
-        this.columnWidthCache = {};
-      },
-      deep: true,
-    },
+    // tdmanh1 01/01/2027 bỏ watch deep vì phải duyệt từng ô của bảng, columnStyles tự tính lại khi đổi dữ liệu
+    // tableData: {
+    //   handler() {
+    //     // Recalculate widths when data changes
+    //     this.columnWidthCache = {};
+    //   },
+    //   deep: true,
+    // },
   },
 
   mounted() {
@@ -736,34 +753,35 @@ export default {
      * Calculate the maximum content width for a column
      */
     calculateMaxContentWidth(column) {
-      // Check cache first
-      if (this.columnWidthCache[column.key]) {
-        return this.columnWidthCache[column.key];
-      }
-
       let maxLength = 0;
 
       // Check header length
       const headerText = column.label || column.key;
       maxLength = Math.max(maxLength, headerText.length);
 
-      // Check all data rows
-      this.tableData.forEach((row) => {
-        const value = this.formatCellValue(row, column);
-        const valueStr = String(value);
-        maxLength = Math.max(maxLength, valueStr.length);
-      });
+      // tdmanh1 01/01/2027 shortcut: ước lượng độ rộng theo 1000 dòng đầu, dòng phía sau dài hơn thì nội dung tự xuống dòng,
+      // khi cần vừa khít mọi dòng thì tính sẵn độ rộng trong worker
+      // // Check all data rows
+      // this.tableData.forEach((row) => {
+      //   const value = this.formatCellValue(row, column);
+      //   const valueStr = String(value);
+      //   maxLength = Math.max(maxLength, valueStr.length);
+      // });
+      let sampleSize = Math.min(this.tableData.length, WIDTH_SAMPLE_ROWS);
+      let enoughLength = this.maxColumnWidth / this.charWidthPx;
+      for (let i = 0; i < sampleSize && maxLength < enoughLength; i++) {
+        const value = this.formatCellValue(this.tableData[i], column);
+        maxLength = Math.max(maxLength, String(value).length);
+      }
 
       // Calculate width in pixels (character count * average char width + padding)
       let calculatedWidth = maxLength * this.charWidthPx + 48; // 48px for padding
 
-      // Cache the result
       if (calculatedWidth > this.maxColumnWidth) {
         calculatedWidth = this.maxColumnWidth;
       } else if (calculatedWidth < this.minColumnWidth) {
         calculatedWidth = this.minColumnWidth;
       }
-      this.columnWidthCache[column.key] = calculatedWidth;
       return calculatedWidth;
     },
 
@@ -1037,6 +1055,7 @@ export default {
         if (!rows || rows.length === 0) return;
         const headers = me.computedColumns.map((c) => c.label || c.key);
 
+        let { default: ExcelJS } = await import("exceljs");
         const workbook = new ExcelJS.Workbook();
         const worksheet = workbook.addWorksheet("Sheet1", {
           views: [{ state: "frozen", ySplit: 1 }],
@@ -1054,13 +1073,20 @@ export default {
 
         // Tự động chỉnh độ rộng cột
         worksheet.columns.forEach((col, i) => {
-          const maxLen = Math.max(
-            headers[i]?.length || 0,
-            ...worksheet
-              .getColumn(i + 1)
-              .values.slice(2)
-              .map((v) => (v != null ? String(v).length : 0)),
-          );
+          // tdmanh1 01/01/2027 bảng quá lớn thì trải mảng vào Math.max làm tràn stack nên chuyển sang duyệt từng dòng
+          // const maxLen = Math.max(
+          //   headers[i]?.length || 0,
+          //   ...worksheet
+          //     .getColumn(i + 1)
+          //     .values.slice(2)
+          //     .map((v) => (v != null ? String(v).length : 0)),
+          // );
+          let maxLen = headers[i]?.length || 0;
+          col.eachCell((cell) => {
+            if (cell.value !== null && cell.value !== undefined) {
+              maxLen = Math.max(maxLen, String(cell.value).length);
+            }
+          });
           col.width = maxLen + 2;
         });
 

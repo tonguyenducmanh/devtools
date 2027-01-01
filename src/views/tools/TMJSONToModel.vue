@@ -27,7 +27,8 @@
          
         ></TMTextEditor>
       </div>
-      <div class="flex">
+      <!-- tdmanh1 01/01/2027 thanh thao tác dùng style chung trong tm_tool.scss -->
+      <div class="tm-action-bar tm-action-bar-bottom">
         <TMButton
           :label="$t('i18nCommon.JSONToModel.convert')"
           @click="convertToModel"
@@ -68,7 +69,7 @@
             $tmEnum.ToolSidebarOption.Help
           "
         >
-          <TMJSONToModelHelp />
+          <TMToolHelp topic="jsonToModel" />
         </div>
         <div
           class="flex flex-col tm-sidebar-content"
@@ -192,7 +193,8 @@
 <script>
 import TMSubSidebar from "@/components/TMSubSidebar.vue";
 import TMToolBase from "@/views/tools/base/TMToolBase.vue";
-import TMJSONToModelHelp from "@/views/helps/TMJSONToModelHelp.vue";
+// tdmanh1 01/01/2027 dùng một component hướng dẫn chung cho mọi tool
+import TMToolHelp from "@/views/helps/TMToolHelp.vue";
 import TMHistorySidebar from "@/components/TMHistorySidebar.vue";
 
 const LANG = {
@@ -202,7 +204,7 @@ const LANG = {
 export default {
   extends: TMToolBase,
   name: "TMJSONToModel",
-  components: { TMSubSidebar, TMJSONToModelHelp, TMHistorySidebar },
+  components: { TMSubSidebar, TMToolHelp, TMHistorySidebar },
   created() {},
   beforeUnmount() {},
   mounted() {},

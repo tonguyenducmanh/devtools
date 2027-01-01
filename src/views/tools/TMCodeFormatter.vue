@@ -24,34 +24,33 @@
           :readOnly="true"
         ></TMTextEditor>
       </div>
-      <div class="flex tool-header">
+      <!-- tdmanh1 01/01/2027 thanh thao tác dùng style chung trong tm_tool.scss -->
+      <div class="tm-action-bar tm-action-bar-bottom">
         <TMComboBox
           :width="200"
           v-model="language"
           :options="methodOptions"
           :isDropTop="true"
         />
-        <div class="flex">
-          <TMButton
-            @click="handleFormat"
-            :label="$t('i18nCommon.codeFormatter.formatCode')"
-          ></TMButton>
-          <TMCheckbox
-            v-model="currentConfigLayout.enableHighlight"
-            :label="$t('i18nCommon.enableHighlight')"
-            @change="updateConfigLayout"
-          ></TMCheckbox>
-          <TMButton
-            @click="applyMock"
-            :type="$tmEnum.buttonType.secondary"
-            :label="$t('i18nCommon.example')"
-          ></TMButton>
-          <TMButton
-            @click="handleCopyEvent(outputSource)"
-            :type="$tmEnum.buttonType.secondary"
-            :label="$t('i18nCommon.codeFormatter.copyOutput')"
-          ></TMButton>
-        </div>
+        <TMButton
+          @click="handleFormat"
+          :label="$t('i18nCommon.codeFormatter.formatCode')"
+        ></TMButton>
+        <TMCheckbox
+          v-model="currentConfigLayout.enableHighlight"
+          :label="$t('i18nCommon.enableHighlight')"
+          @change="updateConfigLayout"
+        ></TMCheckbox>
+        <TMButton
+          @click="applyMock"
+          :type="$tmEnum.buttonType.secondary"
+          :label="$t('i18nCommon.example')"
+        ></TMButton>
+        <TMButton
+          @click="handleCopyEvent(outputSource)"
+          :type="$tmEnum.buttonType.secondary"
+          :label="$t('i18nCommon.codeFormatter.copyOutput')"
+        ></TMButton>
       </div>
     </div>
     <TMSubSidebar
@@ -59,7 +58,7 @@
       @toggleSidebar="toggleSidebar"
     >
       <template v-slot:main>
-        <TMCodeFormatterHelp />
+        <TMToolHelp topic="codeFormatter" />
       </template>
     </TMSubSidebar>
   </div>
@@ -69,11 +68,12 @@
 import { format as sqlFormat } from "sql-formatter";
 import TMToolBase from "@/views/tools/base/TMToolBase.vue";
 import TMSubSidebar from "@/components/TMSubSidebar.vue";
-import TMCodeFormatterHelp from "@/views/helps/TMCodeFormatterHelp.vue";
+// tdmanh1 01/01/2027 dùng một component hướng dẫn chung cho mọi tool
+import TMToolHelp from "@/views/helps/TMToolHelp.vue";
 export default {
   extends: TMToolBase,
   name: "TMCodeFormatter",
-  components: { TMSubSidebar, TMCodeFormatterHelp },
+  components: { TMSubSidebar, TMToolHelp },
   created() {
     let me = this;
   },
@@ -185,12 +185,5 @@ export default {
   flex: 1;
   column-gap: var(--padding);
   width: 100%;
-}
-.tool-header {
-  width: 100%;
-  position: relative;
-
-  align-items: center;
-  justify-content: center;
 }
 </style>

@@ -28,7 +28,8 @@
         <div class="result">{{ similarity }}</div>
       </div>
 
-      <div class="flex">
+      <!-- tdmanh1 01/01/2027 thanh thao tác dùng style chung trong tm_tool.scss -->
+      <div class="tm-action-bar tm-action-bar-bottom">
         <TMButton
           @click="calculateSimilarity"
           :label="$t('i18nCommon.cosinSimilarity.calculate')"
@@ -50,7 +51,7 @@
       @toggleSidebar="toggleSidebar"
     >
       <template v-slot:main>
-        <TMCosinSimilarityHelp />
+        <TMToolHelp topic="cosinSimilarity" />
       </template>
     </TMSubSidebar>
   </div>
@@ -59,11 +60,12 @@
 <script>
 import TMToolBase from "@/views/tools/base/TMToolBase.vue";
 import TMSubSidebar from "@/components/TMSubSidebar.vue";
-import TMCosinSimilarityHelp from "@/views/helps/TMCosinSimilarityHelp.vue";
+// tdmanh1 01/01/2027 dùng một component hướng dẫn chung cho mọi tool
+import TMToolHelp from "@/views/helps/TMToolHelp.vue";
 export default {
   extends: TMToolBase,
   name: "TMCosinSimilarity",
-  components: { TMSubSidebar, TMCosinSimilarityHelp },
+  components: { TMSubSidebar, TMToolHelp },
   data() {
     return {
       keyCacheLayout: this.$tmEnum.cacheConfig.CosinSimilarityConfigLayout,

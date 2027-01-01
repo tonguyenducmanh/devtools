@@ -1,0 +1,80 @@
+// tdmanh1 01/01/2027 bố cục chung cho mọi tool để các màn hình cùng một nhịp:
+// thanh thao tác căn trái, khoảng cách đều nhau, dòng số liệu chữ nhỏ màu phụ
+
+.tm-action-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  flex-shrink: 0;
+  gap: var(--padding);
+  width: 100%;
+
+  // khoảng cách đã do gap lo nên bỏ margin riêng của từng control
+  // lặp lại tên class để thắng style scoped của chính component
+  > .tm-button.tm-button,
+  > .tm-combobox.tm-combobox,
+  > .tm-checkbox-container.tm-checkbox-container {
+    margin: 0;
+  }
+
+  // mặc định hai component này chiếm trọn hàng hoặc trọn chiều cao
+  > .tm-checkbox-container.tm-checkbox-container {
+    width: auto;
+  }
+
+  > .tm-input.tm-input {
+    height: var(--base-component-height);
+  }
+}
+
+// thanh thao tác nằm dưới vùng nội dung
+.tm-action-bar-bottom {
+  padding-top: var(--padding);
+}
+
+.tm-tool-stats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+  flex-shrink: 0;
+  width: 100%;
+  min-height: 24px;
+  font-size: var(--font-size-small);
+  color: var(--text-secondary-color);
+
+  // chấm tròn ngăn cách các số liệu
+  > span::before {
+    content: "";
+    display: inline-block;
+    width: 5px;
+    height: 5px;
+    margin-right: 6px;
+    border-radius: 50%;
+    background-color: var(--focus-color);
+    vertical-align: middle;
+  }
+}
+
+.tm-tool-error {
+  color: var(--text-error-color);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+// khung chung của tool: cột chính bên trái, hướng dẫn bên phải
+.tm-tool {
+  display: flex;
+  width: 100%;
+  height: 100%;
+}
+
+.tm-tool-main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--padding);
+  min-width: 0;
+  height: 100%;
+}

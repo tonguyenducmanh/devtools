@@ -2,7 +2,8 @@
   <div class="flex tm-compare-code">
     <div class="flex flex-col container">
       <div class="highlight-layer" ref="textareaWrap"></div>
-      <div class="flex">
+      <!-- tdmanh1 01/01/2027 thanh thao tác dùng style chung trong tm_tool.scss -->
+      <div class="tm-action-bar tm-action-bar-bottom">
         <TMComboBox
           :width="200"
           v-model="language"
@@ -22,7 +23,7 @@
       @toggleSidebar="toggleSidebar"
     >
       <template v-slot:main>
-        <TMCompareCodeHelp />
+        <TMToolHelp topic="compareCode" />
       </template>
     </TMSubSidebar>
   </div>
@@ -33,11 +34,12 @@ import * as monaco from "monaco-editor";
 import { registerAllMonacoThemes } from "@/monarch/TMMonacoTheme.js";
 import TMToolBase from "@/views/tools/base/TMToolBase.vue";
 import TMSubSidebar from "@/components/TMSubSidebar.vue";
-import TMCompareCodeHelp from "@/views/helps/TMCompareCodeHelp.vue";
+// tdmanh1 01/01/2027 dùng một component hướng dẫn chung cho mọi tool
+import TMToolHelp from "@/views/helps/TMToolHelp.vue";
 export default {
   extends: TMToolBase,
   name: "TMCompareCode",
-  components: { TMSubSidebar, TMCompareCodeHelp },
+  components: { TMSubSidebar, TMToolHelp },
   created() {
     let me = this;
   },

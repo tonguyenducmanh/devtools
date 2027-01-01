@@ -22,7 +22,8 @@
          
         />
       </div>
-      <div class="flex flex-wrap">
+      <!-- tdmanh1 01/01/2027 thanh thao tác dùng style chung trong tm_tool.scss -->
+      <div class="tm-action-bar tm-action-bar-bottom">
         <TMButton
           :label="$t('i18nCommon.excelToJSON.downloadJSON')"
           @click="downloadJSON"
@@ -67,7 +68,7 @@
             $tmEnum.ToolSidebarOption.Help
           "
         >
-          <TMExcelToJSONHelp />
+          <TMToolHelp topic="excelToJSON" />
         </div>
         <div
           class="flex flex-col tm-sidebar-content"
@@ -117,11 +118,12 @@
 import ExcelJS from "exceljs";
 import TMSubSidebar from "@/components/TMSubSidebar.vue";
 import TMToolBase from "@/views/tools/base/TMToolBase.vue";
-import TMExcelToJSONHelp from "@/views/helps/TMExcelToJSONHelp.vue";
+// tdmanh1 01/01/2027 dùng một component hướng dẫn chung cho mọi tool
+import TMToolHelp from "@/views/helps/TMToolHelp.vue";
 export default {
   extends: TMToolBase,
   name: "TMExcelToJSON",
-  components: { TMSubSidebar, TMExcelToJSONHelp },
+  components: { TMSubSidebar, TMToolHelp },
   computed: {
     sidebarOptions() {
       let options = [];

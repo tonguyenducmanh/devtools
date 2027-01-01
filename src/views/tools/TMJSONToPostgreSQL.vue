@@ -38,7 +38,8 @@
          
         ></TMTextEditor>
       </div>
-      <div class="flex">
+      <!-- tdmanh1 01/01/2027 thanh thao tác dùng style chung trong tm_tool.scss -->
+      <div class="tm-action-bar tm-action-bar-bottom">
         <TMButton
           v-if="!currentConfigLayout.enableFileUpload"
           :label="$t('i18nCommon.jsonToPostgreSQL.convert')"
@@ -92,7 +93,7 @@
             $tmEnum.ToolSidebarOption.Help
           "
         >
-          <TMJSONToPostgreSQLHelp />
+          <TMToolHelp topic="jsonToPostgreSQL" />
         </div>
         <div
           class="flex flex-col tm-sidebar-content"
@@ -165,7 +166,8 @@
 <script>
 import TMSubSidebar from "@/components/TMSubSidebar.vue";
 import TMToolBase from "@/views/tools/base/TMToolBase.vue";
-import TMJSONToPostgreSQLHelp from "@/views/helps/TMJSONToPostgreSQLHelp.vue";
+// tdmanh1 01/01/2027 dùng một component hướng dẫn chung cho mọi tool
+import TMToolHelp from "@/views/helps/TMToolHelp.vue";
 import TMHistorySidebar from "@/components/TMHistorySidebar.vue";
 import {
   jsonToPostgreSQL,
@@ -178,7 +180,7 @@ import {
 export default {
   extends: TMToolBase,
   name: "TMJSONToPostgreSQL",
-  components: { TMSubSidebar, TMJSONToPostgreSQLHelp, TMHistorySidebar },
+  components: { TMSubSidebar, TMToolHelp, TMHistorySidebar },
   watch: {
     tableName(oldVal, newVal) {
       if (oldVal != newVal) {
